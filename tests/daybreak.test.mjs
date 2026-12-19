@@ -93,6 +93,27 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 check('toggle has daybreak button', html.includes('data-dlc="daybreak"'));
 check('share writes dlc=daybreak', html.includes("set('dlc', 'daybreak')"));
 check('loader uses script injection', html.includes('data/daybreak_data.js'));
+{
+  const fn = html.match(/function applyDataVersion\(next\) \{[\s\S]*?\n    \}/);
+  check('applyDataVersion is present', !!fn);
+  check('leaving a failed Daybreak load clears the error flag', !!fn && fn[0].includes('daybreakLoadFailed = false'));
+}
+
+{
+  const labelFn = html.match(/function additiveCountLabel\([\s\S]*?\n    \}/);
+  const match = html.match(/function countOptions\([\s\S]*?\n    \}/);
+  check('countOptions is present', !!match && !!labelFn);
+  if (match && labelFn) {
+    const countOptions = new Function(labelFn[0] + '\n' + match[0] + '; return countOptions;')();
+    const revenant = countOptions(30, 30, true, 0.5 / 30);
+    check('revenant count 30 labels +50%', /value="30" selected>\+50%</.test(revenant));
+    check('revenant count 18 labels +30%, not the stack count', /value="18">\+30%</.test(countOptions(30, 0, true, 0.5 / 30)));
+    const one = countOptions(30, 1, true, 0.5 / 30);
+    check('revenant count 1 is not labeled +1%', !one.includes('value="1" selected>+1%<'));
+    const objectives = countOptions(44, 44, true, 0.01);
+    check('objectives count 44 still labels +44%', objectives.includes('>+44%<'));
+  }
+}
 
 function loadLocale(file, globalName) {
   const sandbox = { window: {} };

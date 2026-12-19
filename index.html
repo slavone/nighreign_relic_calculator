@@ -1656,7 +1656,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           if (countRow.dataset.effectName === effect.name) return;
           countRow.dataset.effectName = effect.name;
           const max = effect.mul.maxCount;
-          countSel.innerHTML = countOptions(max, 1, !!effect.mul.additive);
+          countSel.innerHTML = countOptions(max, 1, !!effect.mul.additive, effect.mul.stepPct);
         }
 
         groupSel.addEventListener('change', () => {
@@ -1756,9 +1756,15 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function countOptions(max, chosen, additive) {
+    function additiveCountLabel(n, stepPct) {
+      const pct = n * (stepPct == null ? 0.01 : stepPct) * 100;
+      const rounded = Math.round(pct * 100) / 100;
+      return '+' + rounded + '%';
+    }
+
+    function countOptions(max, chosen, additive, stepPct) {
       return Array.from({ length: max + 1 }, (_, n) =>
-        `<option value="${n}"${n === chosen ? ' selected' : ''}>${additive ? '+' + n + '%' : n}</option>`).join('');
+        `<option value="${n}"${n === chosen ? ' selected' : ''}>${additive ? additiveCountLabel(n, stepPct) : n}</option>`).join('');
     }
 
     // Selects (relicId) or clears (null) a panel's guaranteed relic. `counts`
@@ -1801,7 +1807,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           countLabel.textContent = I18N.t('build_count_label', 'Count:');
           const countSel = document.createElement('select');
           countSel.className = 'count-select';
-          countSel.innerHTML = countOptions(max, chosen, !!effect.mul.additive);
+          countSel.innerHTML = countOptions(max, chosen, !!effect.mul.additive, effect.mul.stepPct);
           countSel.addEventListener('change', updateResult);
           countRow.append(countLabel, countSel);
           row.append(countRow);
@@ -1887,13 +1893,13 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         });
         return out;
       }
-      if (!mul?.variableCount) return [{ name, mul, desc }];
+      if (!mul?.variableCount) return [{ name, mul, desc, occurrence }];
       if (mul.stepValues) {
         if (count <= 0) return [];
         const value = mul.stepValues.slice(0, count).reduce((p, v) => p * v, 1);
-        return [{ name, mul: { ...mul, value }, desc }];
+        return [{ name, mul: { ...mul, value }, desc, occurrence }];
       }
-      return Array.from({ length: count }, () => ({ name, mul, desc }));
+      return Array.from({ length: count }, () => ({ name, mul, desc, occurrence }));
     }
 
     // Reads every selected effect across all 6 relic panels (plus any selected
@@ -2496,7 +2502,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           const chosen = !isNaN(restored) && restored >= 0 && restored <= max ? restored : 1;
           countRow.dataset.effectName = effect.name;
           const countSel = block.querySelector('.count-select');
-          countSel.innerHTML = countOptions(max, chosen, !!effect.mul.additive);
+          countSel.innerHTML = countOptions(max, chosen, !!effect.mul.additive, effect.mul.stepPct);
         }
       });
       // Re-exclude now-used groups from every row's dropdown (addBtn.click() only
@@ -2605,6 +2611,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
     function applyDataVersion(next) {
       dataVersion = next;
+      if (next !== 'daybreak') daybreakLoadFailed = false;
       document.querySelectorAll('[data-dlc]').forEach(b =>
         b.classList.toggle('active', b.dataset.dlc === dataVersion));
       updateDataNote();

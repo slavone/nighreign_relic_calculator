@@ -412,13 +412,13 @@ function countedEntries(effect, count) {
     });
     return out;
   }
-  if (!mul?.variableCount) return [{ name, mul, desc }];
+  if (!mul?.variableCount) return [{ name, mul, desc, occurrence }];
   if (mul.stepValues) {
     if (count <= 0) return [];
     const value = mul.stepValues.slice(0, count).reduce((p, v) => p * v, 1);
-    return [{ name, mul: { ...mul, value }, desc }];
+    return [{ name, mul: { ...mul, value }, desc, occurrence }];
   }
-  return Array.from({ length: count }, () => ({ name, mul, desc }));
+  return Array.from({ length: count }, () => ({ name, mul, desc, occurrence }));
 }
 
 // Duplicated from index.html (share-link decode).
@@ -1110,6 +1110,30 @@ function test(label, actual, expected, tolerance = 1e-9) {
   test('wylder toggled negation (more damage taken)', on.negationTotals.physical, 1 - (-0.2));
   test('wylder stamina part is a non-special resource conditional',
     on.conditionalTree.resource.status.some(c => !c.special && c.stat === 'maxStamina'), true);
+}
+{
+  const raider = { name: 'Raider', desc: 'd', mul: { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1.03, variableCount: true, maxCount: 10, noStack: true } };
+  test('raider count 2 on one relic stacks to 1.03^2',
+    computeBuildTotals(countedEntries(raider, 2)).damageBaseline.universal, 1.03 * 1.03);
+  test('raider count 10 on one relic stacks to 1.03^10',
+    computeBuildTotals(countedEntries(raider, 10)).damageBaseline.universal, 1.03 ** 10);
+  const twoRelics = [...countedEntries(raider, 2), ...countedEntries(raider, 4)];
+  test('raider noStack keeps only the first relic stacks',
+    computeBuildTotals(twoRelics).damageBaseline.universal, 1.03 * 1.03);
+
+  const stamina = { name: 'Undertaker stamina', desc: 'd', mul: { tier: 'baseline', bucket: 'resource', stat: 'maxStamina', value: 1.04, variableCount: true, maxCount: 10, noStack: true } };
+  test('undertaker count 2 on one relic stacks max stamina to 1.04^2',
+    computeBuildTotals(countedEntries(stamina, 2)).resourceBaseline.maxStamina, 1.04 * 1.04);
+  const twoStamina = [...countedEntries(stamina, 2), ...countedEntries(stamina, 3)];
+  test('undertaker noStack keeps only the first relic stacks',
+    computeBuildTotals(twoStamina).resourceBaseline.maxStamina, 1.04 * 1.04);
+
+  const duchess = { name: 'Duchess', desc: 'd', mul: { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1.09, variableCount: true, maxCount: 3, stepValues: [1.09, 1.23 / 1.09, 1.48 / 1.23], noStack: true } };
+  test('duchess count 3 on one relic is 1.48',
+    computeBuildTotals(countedEntries(duchess, 3)).damageBaseline.universal, 1.48);
+  const twoDuchess = [...countedEntries(duchess, 3), ...countedEntries(duchess, 1)];
+  test('duchess noStack drops the second relic',
+    computeBuildTotals(twoDuchess).damageBaseline.universal, 1.48);
 }
 
 // Share-link decode for a Regular panel's guaranteed relic: r{n}f=<relicId>
