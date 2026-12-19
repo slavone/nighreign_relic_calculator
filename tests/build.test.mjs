@@ -24,8 +24,23 @@ const FLAT_POOL_TEMPLATES = {
 // the renderer (index.html) resolves it through i18n, matching how every
 // other translated string in the output stays untranslated until render.
 
+function expandBuildParts(effects) {
+  const out = [];
+  for (const effect of effects) {
+    const m = effect.mul;
+    if (!m?.parts) { out.push(effect); continue; }
+    m.parts.forEach((part, i) => {
+      const mul = m.noStack && part.noStack !== true ? { ...part, noStack: true } : part;
+      out.push({ name: effect.name + '#' + i, mul, desc: effect.desc, sourceName: effect.sourceName || effect.name });
+    });
+  }
+  return out;
+}
+
 function computeBuildTotals(effects, enabledSpecialNames) {
   enabledSpecialNames = enabledSpecialNames || new Set();
+  effects = expandBuildParts(effects);
+  const seenNoStack = new Map();
   const damageBaseline = Object.fromEntries(AXES.map(a => [a, 1]));
   const negationBaseline = Object.fromEntries(AXES.map(a => [a, 1]));
   const categoryBaseline = { sorcery: 1, incantation: 1 };
@@ -56,6 +71,16 @@ function computeBuildTotals(effects, enabledSpecialNames) {
 
   for (const effect of effects) {
     const m = effect.mul;
+    if (m?.noStack) {
+      // Counted repeats of one selection share an occurrence stamp and must
+      // still stack with each other. A second relic with the same source
+      // name gets a different stamp and is dropped.
+      const key = effect.sourceName || effect.name;
+      const token = effect.occurrence ?? Symbol('direct');
+      const prev = seenNoStack.get(key);
+      if (prev !== undefined && prev !== token) continue;
+      if (prev === undefined) seenNoStack.set(key, token);
+    }
     if (!m) {
       const existing = otherByName.get(effect.name);
       if (existing) existing.count++;
@@ -93,8 +118,8 @@ function computeBuildTotals(effects, enabledSpecialNames) {
         if (tier) tier.count++;
         else existing.tiers.push({ value: m.value, count: 1, name: effect.name });
       } else {
-        const displayName = m.special ? effect.name : effect.name.replace(/ \+\d+$/, '');
-        conditionalByName.set(famKey, { name: displayName, ...m, count: 1, tiers: [{ value: m.value, count: 1, name: effect.name }] });
+            const displayName = m.special ? (effect.sourceName || effect.name) : effect.name.replace(/ \+\d+$/, '');
+            conditionalByName.set(famKey, { name: displayName, sourceName: effect.sourceName, ...m, count: 1, tiers: [{ value: m.value, count: 1, name: effect.name }] });
       }
       continue;
     }
@@ -108,6 +133,7 @@ function computeBuildTotals(effects, enabledSpecialNames) {
     } else {
       for (const axis of (m.axes || [])) damageBaseline[axis] *= m.value;
       if (m.category) categoryBaseline[m.category] *= m.value;
+      if (m.categories) for (const cat of m.categories) categoryBaseline[cat] *= m.value;
     }
   }
 
@@ -179,7 +205,7 @@ function computeBuildTotals(effects, enabledSpecialNames) {
 
   function specialsMultiplierFor(list, isNegation, axis) {
     return list.reduce((p, c) => {
-      if (!enabledSpecialNames.has(c.name)) return p;
+          if (!enabledSpecialNames.has(c.sourceName || c.name)) return p;
       const cAxis = c.axes[0];
       if (cAxis !== 'universal' && cAxis !== axis) return p;
       return p * Math.pow(isNegation ? (1 - c.value) : c.value, c.count);
@@ -365,8 +391,27 @@ function computeBuildTotals(effects, enabledSpecialNames) {
 // (stepValues, e.g. Glass Necklace's 1.05 → 1.065 → 1.09) instead collapse
 // into ONE entry carrying the product of the first `count` steps, so the
 // summary shows the real combined figure rather than value^count.
+let countedOccurrence = 0;
 function countedEntries(effect, count) {
   const { name, mul, desc } = effect;
+  const occurrence = ++countedOccurrence;
+  if (mul?.additive) {
+    if (count <= 0) return [];
+    return [{ name, mul: { ...mul, value: 1 + count * mul.stepPct }, desc, occurrence }];
+  }
+  if (mul?.parts) {
+    const out = [];
+    mul.parts.forEach((part, i) => {
+      const partMul = mul.noStack ? { ...part, noStack: true } : { ...part };
+      const entry = { name: name + '#' + i, mul: partMul, desc, sourceName: name, occurrence };
+      if (mul.variableCount && part.counted) {
+        for (let n = 0; n < count; n++) out.push(entry);
+      } else {
+        out.push(entry);
+      }
+    });
+    return out;
+  }
   if (!mul?.variableCount) return [{ name, mul, desc }];
   if (mul.stepValues) {
     if (count <= 0) return [];
@@ -1007,6 +1052,64 @@ function test(label, actual, expected, tolerance = 1e-9) {
   test('Evergaol ×3 → 1.05^3', computeBuildTotals(countedEntries(evergaol, 3)).damageBaseline.universal, Math.pow(1.05, 3));
   test('a non-counted effect ignores the count', countedEntries(plain, 5).length, 1);
   test('source effect mul is not mutated by collapsing', glass.mul.value, 1.05);
+}
+
+// Daybreak mul shapes: dual spell categories, additive counted percents,
+// compound parts, and noStack. Vanilla muls omit these fields.
+{
+  const dual = { tier: 'baseline', bucket: 'damage', categories: ['sorcery', 'incantation'], value: 1.06 };
+  const r = computeBuildTotals([{ name: 'Improved Sorceries and Incantations', mul: dual }]);
+  test('dual category multiplies sorcery', r.categoryBaseline.sorcery, 1.06);
+  test('dual category multiplies incantation', r.categoryBaseline.incantation, 1.06);
+  test('dual category does not touch a damage axis', r.damageBaseline.universal, 1);
+}
+{
+  const objectives = { name: 'Objectives', desc: 'd', mul: { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1, variableCount: true, maxCount: 44, additive: true, stepPct: 0.01, noStack: true } };
+  test('objectives count 0 emits nothing', countedEntries(objectives, 0).length, 0);
+  test('objectives count 44 is 1.44 not 1.01^44',
+    computeBuildTotals(countedEntries(objectives, 44)).damageBaseline.universal, 1.44);
+  const stacked = [...countedEntries(objectives, 10), ...countedEntries(objectives, 10)];
+  test('objectives noStack ignores the second relic',
+    computeBuildTotals(stacked).damageBaseline.universal, 1.10);
+}
+{
+  const church = { name: 'Church', desc: 'd', mul: { tier: 'baseline', variableCount: true, maxCount: 10, noStack: true, parts: [
+    { counted: true, tier: 'baseline', bucket: 'resource', stat: 'maxHP', value: 1.03 },
+    { counted: true, tier: 'baseline', bucket: 'negation', axes: ['universal'], value: 0.03 },
+  ] } };
+  const r = computeBuildTotals(countedEntries(church, 2));
+  test('church count 2 max HP', r.resourceBaseline.maxHP, 1.03 * 1.03);
+  test('church count 2 negation universal', r.negationBaseline.universal, (1 - 0.03) * (1 - 0.03));
+  const twice = computeBuildTotals([...countedEntries(church, 1), ...countedEntries(church, 1)]);
+  test('church noStack drops the second relic', twice.resourceBaseline.maxHP, 1.03);
+}
+{
+  const melee = { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1.05, noStack: true };
+  const r = computeBuildTotals([
+    { name: 'Improved Melee Attack Power', mul: melee },
+    { name: 'Improved Melee Attack Power', mul: melee },
+  ]);
+  test('noStack melee applies once', r.damageBaseline.universal, 1.05);
+  const stacks = { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1.05 };
+  const r2 = computeBuildTotals([
+    { name: 'Improved Melee Attack Power', mul: stacks },
+    { name: 'Improved Melee Attack Power', mul: stacks },
+  ]);
+  test('without noStack melee still stacks', r2.damageBaseline.universal, 1.05 * 1.05);
+}
+{
+  const wylder = { name: '[Wylder] Art', desc: 'd', mul: { noStack: true, parts: [
+    { tier: 'conditional', special: true, bucket: 'damage', axes: ['universal'], group: 'status', value: 1.2, condition: '40s after using ult' },
+    { tier: 'conditional', special: true, bucket: 'negation', axes: ['universal'], group: 'status', value: -0.2, condition: '40s after using ult' },
+    { tier: 'conditional', bucket: 'resource', stat: 'maxStamina', group: 'status', value: 1.2, condition: '40s after using ult' },
+  ] } };
+  const off = computeBuildTotals(countedEntries(wylder, 1));
+  test('wylder untoggled does not change damage totals physical', off.damageTotals.physical, 1);
+  const on = computeBuildTotals(countedEntries(wylder, 1), new Set(['[Wylder] Art']));
+  test('wylder toggled damage', on.damageTotals.physical, 1.2);
+  test('wylder toggled negation (more damage taken)', on.negationTotals.physical, 1 - (-0.2));
+  test('wylder stamina part is a non-special resource conditional',
+    on.conditionalTree.resource.status.some(c => !c.special && c.stat === 'maxStamina'), true);
 }
 
 // Share-link decode for a Regular panel's guaranteed relic: r{n}f=<relicId>

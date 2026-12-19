@@ -445,8 +445,23 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       arcane: () => I18N.t('build_pool_arcane', 'Arcane'),
     };
 
+    function expandBuildParts(effects) {
+      const out = [];
+      for (const effect of effects) {
+        const m = effect.mul;
+        if (!m?.parts) { out.push(effect); continue; }
+        m.parts.forEach((part, i) => {
+          const mul = m.noStack && part.noStack !== true ? { ...part, noStack: true } : part;
+          out.push({ name: effect.name + '#' + i, mul, desc: effect.desc, sourceName: effect.sourceName || effect.name });
+        });
+      }
+      return out;
+    }
+
     function computeBuildTotals(effects, enabledSpecialNames) {
       enabledSpecialNames = enabledSpecialNames || new Set();
+      effects = expandBuildParts(effects);
+      const seenNoStack = new Map();
       const damageBaseline = Object.fromEntries(BUILD_AXES.map(a => [a, 1]));
       const negationBaseline = Object.fromEntries(BUILD_AXES.map(a => [a, 1]));
       const categoryBaseline = { sorcery: 1, incantation: 1 };
@@ -478,6 +493,16 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
       for (const effect of effects) {
         const m = effect.mul;
+        if (m?.noStack) {
+          // Counted repeats of one selection share an occurrence stamp and must
+          // still stack with each other. A second relic with the same source
+          // name gets a different stamp and is dropped.
+          const key = effect.sourceName || effect.name;
+          const token = effect.occurrence ?? Symbol('direct');
+          const prev = seenNoStack.get(key);
+          if (prev !== undefined && prev !== token) continue;
+          if (prev === undefined) seenNoStack.set(key, token);
+        }
         if (!m) {
           const existing = otherByName.get(effect.name);
           if (existing) existing.count++;
@@ -523,8 +548,8 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
             // specials keep their exact name (it's the checkbox label + toggle key).
             // Each tier keeps its OWN full name (e.g. "... +1") so the per-effect
             // breakdown can still list tiers individually.
-            const displayName = m.special ? effect.name : effect.name.replace(/ \+\d+$/, '');
-            conditionalByName.set(famKey, { name: displayName, ...m, count: 1, tiers: [{ value: m.value, count: 1, name: effect.name }] });
+            const displayName = m.special ? (effect.sourceName || effect.name) : effect.name.replace(/ \+\d+$/, '');
+            conditionalByName.set(famKey, { name: displayName, sourceName: effect.sourceName, ...m, count: 1, tiers: [{ value: m.value, count: 1, name: effect.name }] });
           }
           continue;
         }
@@ -538,6 +563,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         } else {
           for (const axis of (m.axes || [])) damageBaseline[axis] *= m.value;
           if (m.category) categoryBaseline[m.category] *= m.value;
+          if (m.categories) for (const cat of m.categories) categoryBaseline[cat] *= m.value;
         }
       }
 
@@ -611,7 +637,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
       function specialsMultiplierFor(list, isNegation, axis) {
         return list.reduce((p, c) => {
-          if (!enabledSpecialNames.has(c.name)) return p;
+          if (!enabledSpecialNames.has(c.sourceName || c.name)) return p;
           const cAxis = c.axes[0];
           if (cAxis !== 'universal' && cAxis !== axis) return p;
           return p * Math.pow(isNegation ? (1 - c.value) : c.value, c.count);
@@ -1600,8 +1626,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           if (countRow.dataset.effectName === effect.name) return;
           countRow.dataset.effectName = effect.name;
           const max = effect.mul.maxCount;
-          countSel.innerHTML = Array.from({ length: max + 1 }, (_, n) =>
-            `<option value="${n}"${n === 1 ? ' selected' : ''}>${n}</option>`).join('');
+          countSel.innerHTML = countOptions(max, 1, !!effect.mul.additive);
         }
 
         groupSel.addEventListener('change', () => {
@@ -1701,9 +1726,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function countOptions(max, chosen) {
+    function countOptions(max, chosen, additive) {
       return Array.from({ length: max + 1 }, (_, n) =>
-        `<option value="${n}"${n === chosen ? ' selected' : ''}>${n}</option>`).join('');
+        `<option value="${n}"${n === chosen ? ' selected' : ''}>${additive ? '+' + n + '%' : n}</option>`).join('');
     }
 
     // Selects (relicId) or clears (null) a panel's guaranteed relic. `counts`
@@ -1746,7 +1771,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           countLabel.textContent = I18N.t('build_count_label', 'Count:');
           const countSel = document.createElement('select');
           countSel.className = 'count-select';
-          countSel.innerHTML = countOptions(max, chosen);
+          countSel.innerHTML = countOptions(max, chosen, !!effect.mul.additive);
           countSel.addEventListener('change', updateResult);
           countRow.append(countLabel, countSel);
           row.append(countRow);
@@ -1811,8 +1836,27 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
     // (stepValues, e.g. Glass Necklace's 1.05 → 1.065 → 1.09) instead collapse
     // into ONE entry carrying the product of the first `count` steps, so the
     // summary shows the real combined figure rather than value^count.
+    let countedOccurrence = 0;
     function countedEntries(effect, count) {
       const { name, mul, desc } = effect;
+      const occurrence = ++countedOccurrence;
+      if (mul?.additive) {
+        if (count <= 0) return [];
+        return [{ name, mul: { ...mul, value: 1 + count * mul.stepPct }, desc, occurrence }];
+      }
+      if (mul?.parts) {
+        const out = [];
+        mul.parts.forEach((part, i) => {
+          const partMul = mul.noStack ? { ...part, noStack: true } : { ...part };
+          const entry = { name: name + '#' + i, mul: partMul, desc, sourceName: name, occurrence };
+          if (mul.variableCount && part.counted) {
+            for (let n = 0; n < count; n++) out.push(entry);
+          } else {
+            out.push(entry);
+          }
+        });
+        return out;
+      }
       if (!mul?.variableCount) return [{ name, mul, desc }];
       if (mul.stepValues) {
         if (count <= 0) return [];
@@ -2413,8 +2457,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           const chosen = !isNaN(restored) && restored >= 0 && restored <= max ? restored : 1;
           countRow.dataset.effectName = effect.name;
           const countSel = block.querySelector('.count-select');
-          countSel.innerHTML = Array.from({ length: max + 1 }, (_, n) =>
-            `<option value="${n}"${n === chosen ? ' selected' : ''}>${n}</option>`).join('');
+          countSel.innerHTML = countOptions(max, chosen, !!effect.mul.additive);
         }
       });
       // Re-exclude now-used groups from every row's dropdown (addBtn.click() only
