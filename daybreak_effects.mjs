@@ -57,10 +57,18 @@ export const POI = {
 
 export const OBJECTIVES = {
   name: 'Attack power permanently increased for objectives felled',
-  desc: 'Additive attack power for objectives felled (max +35% Limveld / +44% Great Hollows)',
+  desc: 'Additive attack power for objectives felled (+2% Evergaol, +3% Invader, +4% Rise/Temple, +5% Mimic, +1%/+2% POI boss on Limveld/Great Hollows, +5% Tower floor)',
   mul: {
     tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1,
-    variableCount: true, maxCount: 44, additive: true, stepPct: 0.01, noStack: true,
+    additive: true, noStack: true,
+    objectives: [
+      { key: 'evergaol', stepPct: 0.02, max: 3 },
+      { key: 'invader', stepPct: 0.03, max: 2 },
+      { key: 'rise', stepPct: 0.04, max: 2 },
+      { key: 'mimic', stepPct: 0.05, max: 1 },
+      { key: 'poi', stepPct: { limveld: 0.01, gh: 0.02 }, max: { limveld: 10, gh: 5 } },
+      { key: 'tower', stepPct: 0.05, max: 3 },
+    ],
   },
 };
 

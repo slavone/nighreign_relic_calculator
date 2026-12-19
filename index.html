@@ -1873,9 +1873,22 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
     // into ONE entry carrying the product of the first `count` steps, so the
     // summary shows the real combined figure rather than value^count.
     let countedOccurrence = 0;
-    function countedEntries(effect, count) {
+    function countedEntries(effect, count, map) {
       const { name, mul, desc } = effect;
       const occurrence = ++countedOccurrence;
+      if (mul?.objectives) {
+        const chosenMap = map === 'gh' ? 'gh' : 'limveld';
+        let sum = 0;
+        for (const objective of mul.objectives) {
+          const raw = count && typeof count === 'object' ? Number(count[objective.key]) : 0;
+          const n = Number.isFinite(raw) ? raw : 0;
+          const max = typeof objective.max === 'object' ? objective.max[chosenMap] : objective.max;
+          const step = typeof objective.stepPct === 'object' ? objective.stepPct[chosenMap] : objective.stepPct;
+          sum += Math.max(0, Math.min(max, n)) * step;
+        }
+        if (sum <= 0) return [];
+        return [{ name, mul: { ...mul, value: 1 + sum }, desc, occurrence }];
+      }
       if (mul?.additive) {
         if (count <= 0) return [];
         return [{ name, mul: { ...mul, value: 1 + count * mul.stepPct }, desc, occurrence }];

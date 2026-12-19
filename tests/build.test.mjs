@@ -392,9 +392,22 @@ function computeBuildTotals(effects, enabledSpecialNames) {
 // into ONE entry carrying the product of the first `count` steps, so the
 // summary shows the real combined figure rather than value^count.
 let countedOccurrence = 0;
-function countedEntries(effect, count) {
+function countedEntries(effect, count, map) {
   const { name, mul, desc } = effect;
   const occurrence = ++countedOccurrence;
+  if (mul?.objectives) {
+    const chosenMap = map === 'gh' ? 'gh' : 'limveld';
+    let sum = 0;
+    for (const objective of mul.objectives) {
+      const raw = count && typeof count === 'object' ? Number(count[objective.key]) : 0;
+      const n = Number.isFinite(raw) ? raw : 0;
+      const max = typeof objective.max === 'object' ? objective.max[chosenMap] : objective.max;
+      const step = typeof objective.stepPct === 'object' ? objective.stepPct[chosenMap] : objective.stepPct;
+      sum += Math.max(0, Math.min(max, n)) * step;
+    }
+    if (sum <= 0) return [];
+    return [{ name, mul: { ...mul, value: 1 + sum }, desc, occurrence }];
+  }
   if (mul?.additive) {
     if (count <= 0) return [];
     return [{ name, mul: { ...mul, value: 1 + count * mul.stepPct }, desc, occurrence }];
@@ -1064,13 +1077,31 @@ function test(label, actual, expected, tolerance = 1e-9) {
   test('dual category does not touch a damage axis', r.damageBaseline.universal, 1);
 }
 {
-  const objectives = { name: 'Objectives', desc: 'd', mul: { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1, variableCount: true, maxCount: 44, additive: true, stepPct: 0.01, noStack: true } };
-  test('objectives count 0 emits nothing', countedEntries(objectives, 0).length, 0);
-  test('objectives count 44 is 1.44 not 1.01^44',
-    computeBuildTotals(countedEntries(objectives, 44)).damageBaseline.universal, 1.44);
-  const stacked = [...countedEntries(objectives, 10), ...countedEntries(objectives, 10)];
-  test('objectives noStack ignores the second relic',
-    computeBuildTotals(stacked).damageBaseline.universal, 1.10);
+  const objectives = { name: 'Objectives', desc: 'd', mul: { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1, additive: true, noStack: true, objectives: [
+    { key: 'evergaol', stepPct: 0.02, max: 3 },
+    { key: 'invader', stepPct: 0.03, max: 2 },
+    { key: 'rise', stepPct: 0.04, max: 2 },
+    { key: 'mimic', stepPct: 0.05, max: 1 },
+    { key: 'poi', stepPct: { limveld: 0.01, gh: 0.02 }, max: { limveld: 10, gh: 5 } },
+    { key: 'tower', stepPct: 0.05, max: 3 },
+  ] } };
+  const zero = { evergaol: 0, invader: 0, rise: 0, mimic: 0, poi: 0, tower: 0 };
+  test('objectives all zero emits nothing', countedEntries(objectives, zero, 'limveld').length, 0);
+  test('two evergaols and one invader on Limveld is 1.07',
+    computeBuildTotals(countedEntries(objectives, { ...zero, evergaol: 2, invader: 1 }, 'limveld')).damageBaseline.universal, 1.07);
+  const full = { evergaol: 3, invader: 2, rise: 2, mimic: 1, tower: 3 };
+  test('full Limveld clear is 1.50',
+    computeBuildTotals(countedEntries(objectives, { ...full, poi: 10 }, 'limveld')).damageBaseline.universal, 1.50);
+  test('full Great Hollows clear is 1.50',
+    computeBuildTotals(countedEntries(objectives, { ...full, poi: 5 }, 'gh')).damageBaseline.universal, 1.50);
+  test('Great Hollows clamps POI 8 to 5',
+    computeBuildTotals(countedEntries(objectives, { ...zero, poi: 8 }, 'gh')).damageBaseline.universal, 1.10);
+  const stacked = [
+    ...countedEntries(objectives, { ...zero, evergaol: 2 }, 'limveld'),
+    ...countedEntries(objectives, { ...zero, tower: 3 }, 'limveld'),
+  ];
+  test('objectives noStack ignores the second relic counts',
+    computeBuildTotals(stacked).damageBaseline.universal, 1.04);
 }
 {
   const church = { name: 'Church', desc: 'd', mul: { tier: 'baseline', variableCount: true, maxCount: 10, noStack: true, parts: [

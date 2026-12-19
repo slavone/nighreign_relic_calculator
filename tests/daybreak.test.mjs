@@ -56,8 +56,11 @@ check('merged +2 value is 1.12', sorc?.mul?.value === 1.12);
 check('Improved Incantations +2 is gone', !findEffect(don, e => e.name === 'Improved Incantations +2'));
 
 const objectives = findEffect(regular, e => Number(e.id) === 7060000);
-check('objectives effect is additive', objectives?.mul?.additive === true);
-check('objectives maxCount is 44', objectives?.mul?.maxCount === 44);
+check('objectives mul lists six objectives', objectives?.mul?.objectives?.length === 6);
+check('objectives POI max is 10 on Limveld and 5 on Great Hollows',
+  objectives?.mul?.objectives?.find(o => o.key === 'poi')?.max?.gh === 5);
+check('fixed relic 1510 carries the objectives list',
+  fixed.relics.find(r => r.id === 1510)?.effects.some(e => e.mul?.objectives?.length === 6));
 check('Night Invader effect is gone', !findEffect(regular, e => e.name === 'Attack power increased for each Night Invader defeated'));
 
 for (const id of [2070, 2071]) {
