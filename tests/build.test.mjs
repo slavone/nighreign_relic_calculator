@@ -81,6 +81,7 @@ function computeBuildTotals(effects, enabledSpecialNames) {
       if (prev !== undefined && prev !== token) continue;
       if (prev === undefined) seenNoStack.set(key, token);
     }
+    if (m?.vacant) continue;
     if (!m) {
       const existing = otherByName.get(effect.name);
       if (existing) existing.count++;
@@ -405,8 +406,10 @@ function countedEntries(effect, count, map) {
       const step = typeof objective.stepPct === 'object' ? objective.stepPct[chosenMap] : objective.stepPct;
       sum += Math.max(0, Math.min(max, n)) * step;
     }
-    if (sum <= 0) return [];
-    return [{ name, mul: { ...mul, value: 1 + sum }, desc, occurrence }];
+        // A zeroed selection still occupies the noStack slot, so a later relic
+        // cannot supply the bonus. vacant keeps the ×1 marker out of the totals.
+        if (sum <= 0) return [{ name, mul: { ...mul, value: 1, vacant: true }, desc, occurrence }];
+        return [{ name, mul: { ...mul, value: 1 + sum }, desc, occurrence }];
   }
   if (mul?.additive) {
     if (count <= 0) return [];
@@ -1086,7 +1089,8 @@ function test(label, actual, expected, tolerance = 1e-9) {
     { key: 'tower', stepPct: 0.05, max: 3 },
   ] } };
   const zero = { evergaol: 0, invader: 0, rise: 0, mimic: 0, poi: 0, tower: 0 };
-  test('objectives all zero emits nothing', countedEntries(objectives, zero, 'limveld').length, 0);
+  test('objectives all zero leaves the damage total at 1',
+    computeBuildTotals(countedEntries(objectives, zero, 'limveld')).damageBaseline.universal, 1);
   test('two evergaols and one invader on Limveld is 1.07',
     computeBuildTotals(countedEntries(objectives, { ...zero, evergaol: 2, invader: 1 }, 'limveld')).damageBaseline.universal, 1.07);
   const full = { evergaol: 3, invader: 2, rise: 2, mimic: 1, tower: 3 };
@@ -1102,6 +1106,12 @@ function test(label, actual, expected, tolerance = 1e-9) {
   ];
   test('objectives noStack ignores the second relic counts',
     computeBuildTotals(stacked).damageBaseline.universal, 1.04);
+  const zeroFirst = [
+    ...countedEntries(objectives, zero, 'limveld'),
+    ...countedEntries(objectives, { ...zero, tower: 3 }, 'limveld'),
+  ];
+  test('a zeroed first objectives relic still blocks the second relic',
+    computeBuildTotals(zeroFirst).damageBaseline.universal, 1);
 }
 {
   const church = { name: 'Church', desc: 'd', mul: { tier: 'baseline', variableCount: true, maxCount: 10, noStack: true, parts: [

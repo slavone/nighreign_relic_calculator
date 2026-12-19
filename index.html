@@ -546,6 +546,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           if (prev !== undefined && prev !== token) continue;
           if (prev === undefined) seenNoStack.set(key, token);
         }
+        if (m?.vacant) continue;
         if (!m) {
           const existing = otherByName.get(effect.name);
           if (existing) existing.count++;
@@ -2004,7 +2005,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           const step = typeof objective.stepPct === 'object' ? objective.stepPct[chosenMap] : objective.stepPct;
           sum += Math.max(0, Math.min(max, n)) * step;
         }
-        if (sum <= 0) return [];
+        // A zeroed selection still occupies the noStack slot, so a later relic
+        // cannot supply the bonus. vacant keeps the ×1 marker out of the totals.
+        if (sum <= 0) return [{ name, mul: { ...mul, value: 1, vacant: true }, desc, occurrence }];
         return [{ name, mul: { ...mul, value: 1 + sum }, desc, occurrence }];
       }
       if (mul?.additive) {
