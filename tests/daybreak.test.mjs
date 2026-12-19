@@ -130,5 +130,18 @@ for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCAL
   }
 }
 
+check('build map radio exists', html.includes('id="build-map"') && html.includes('value="gh"'));
+const v3Header = html.slice(html.indexOf('id="v3-section"'), html.indexOf('id="build-regular-relics"'));
+check('map radio is not above the relic panels', !v3Header.includes('id="build-map"'));
+check('map radio is placed above the objective dropdowns', html.includes('function placeBuildMap') && html.includes("insertBefore(el, firstDropdown)"));
+check('share writes map=gh', html.includes("set('map', 'gh')"));
+check('share writes objective count keys', html.includes('n${slotNum}e') || html.includes("n' + slotNum + 'e") || html.includes('n1e'));
+for (const file of ['jp.js', 'kr.js']) {
+  const loc = loadLocale(file, file === 'jp.js' ? '__LOCALE_JP__' : '__LOCALE_KR__');
+  for (const k of ['build_map_label', 'build_map_limveld', 'build_map_gh', 'obj_evergaol', 'obj_invader', 'obj_rise', 'obj_mimic', 'obj_poi', 'obj_tower']) {
+    check(`${file} ui.${k}`, !!loc.ui[k]);
+  }
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

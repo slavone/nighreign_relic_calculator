@@ -101,6 +101,14 @@
     .count-label { font-size: 0.78rem; color: #6a9ab0; white-space: nowrap; min-width: 3.5rem; }
     .count-select { flex: 1; min-width: 180px; border-color: #2a5a70; font-size: 0.85rem; }
     .count-select:focus { outline: 1px solid #4090b0; }
+    .count-row.objectives { flex-direction: column; align-items: stretch; gap: 0.35rem; }
+    .count-row.objectives .count-label, .count-row.objectives .count-select { display: none; }
+    .objective-row { display: flex; align-items: center; gap: 0.5rem; }
+    .objective-label { font-size: 0.78rem; color: #6a9ab0; min-width: 7.5rem; }
+    .objective-select { flex: 1; min-width: 140px; border-color: #2a5a70; font-size: 0.85rem; }
+    #build-map { display: none; align-items: center; gap: 0.8rem; margin: 0 0 0.15rem; flex-wrap: wrap; }
+    #build-map.visible { display: flex; }
+    #build-map label { font-size: 0.85rem; color: #ddd; }
     .slot-block { margin-bottom: 0.4rem; }
     #add-slot { background: none; border: 1px dashed #555; color: #aaa; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; margin-top: 0.4rem; font-size: 0.85rem; }
     #add-slot:hover { border-color: #f0c060; color: #f0c060; }
@@ -221,6 +229,11 @@
     <h3 id="build-don-heading" data-i18n="build_don_heading" style="display:none">Deep of Night Relics</h3>
     <div id="build-don-relics" style="display:none"></div>
     <div id="build-summary"></div>
+    <div id="build-map">
+      <span data-i18n="build_map_label">Map</span>
+      <label><input type="radio" name="build-map" value="limveld" checked> <span data-i18n="build_map_limveld">Limveld</span></label>
+      <label><input type="radio" name="build-map" value="gh"> <span data-i18n="build_map_gh">Great Hollows</span></label>
+    </div>
   </div>
 
   <div id="v2-section">
@@ -1647,14 +1660,18 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           const gIdx = parseInt(groupSel.value);
           const eIdx = parseInt(effectSel.value);
           const effect = (!isNaN(gIdx) && !isNaN(eIdx)) ? groups[gIdx]?.effects[eIdx] : null;
+          const objectives = !!effect?.mul?.objectives;
           const variableCount = !!effect?.mul?.variableCount;
-          countRow.classList.toggle('visible', variableCount);
-          if (!variableCount) { countRow.dataset.effectName = ''; return; }
+          countRow.classList.toggle('visible', objectives || variableCount);
+          countRow.classList.toggle('objectives', objectives);
+          if (!objectives && !variableCount) { countRow.dataset.effectName = ''; return; }
           // Only rebuild (and reset to the default) when the slot's effect
           // actually changed — switching group/effect and back shouldn't
           // silently reset a count the player already set for THIS effect.
           if (countRow.dataset.effectName === effect.name) return;
           countRow.dataset.effectName = effect.name;
+          countRow.querySelectorAll('.objective-row').forEach(row => row.remove());
+          if (objectives) { renderObjectiveDropdowns(countRow, effect, null); return; }
           const max = effect.mul.maxCount;
           countSel.innerHTML = countOptions(max, 1, !!effect.mul.additive, effect.mul.stepPct);
         }
@@ -1670,6 +1687,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         });
         effectSel.addEventListener('change', () => { updateCurseRowVisibility(); updateCountRowVisibility(); updateResult(); });
         removeBtn.addEventListener('click', () => {
+          const map = document.getElementById('build-map');
+          const section = document.getElementById('v3-section');
+          if (map && section && block.contains(map)) section.appendChild(map);
           block.remove();
           refreshGroupDropdowns();
           refreshCurseDropdowns();
@@ -1767,6 +1787,90 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         `<option value="${n}"${n === chosen ? ' selected' : ''}>${additive ? additiveCountLabel(n, stepPct) : n}</option>`).join('');
     }
 
+    const OBJECTIVE_LETTERS = [['evergaol', 'e'], ['invader', 'i'], ['rise', 'r'], ['mimic', 'm'], ['poi', 'p'], ['tower', 't']];
+    let buildMap = 'limveld';
+
+    function objectiveMax(objective, map) {
+      return typeof objective.max === 'object' ? objective.max[map === 'gh' ? 'gh' : 'limveld'] : objective.max;
+    }
+    function objectiveStep(objective, map) {
+      return typeof objective.stepPct === 'object' ? objective.stepPct[map === 'gh' ? 'gh' : 'limveld'] : objective.stepPct;
+    }
+    function objectiveOptions(objective, chosen, map) {
+      const max = objectiveMax(objective, map);
+      const step = objectiveStep(objective, map);
+      const picked = Math.max(0, Math.min(max, Number(chosen) || 0));
+      return Array.from({ length: max + 1 }, (_, n) => {
+        const pct = Math.round(n * step * 10000) / 100;
+        return `<option value="${n}"${n === picked ? ' selected' : ''}>${n} (+${pct}%)</option>`;
+      }).join('');
+    }
+    function readObjectiveCounts(root) {
+      const counts = { evergaol: 0, invader: 0, rise: 0, mimic: 0, poi: 0, tower: 0 };
+      root.querySelectorAll('.objective-select').forEach(sel => {
+        counts[sel.dataset.objectiveKey] = parseInt(sel.value) || 0;
+      });
+      return counts;
+    }
+    function renderObjectiveDropdowns(root, effect, counts) {
+      root.querySelectorAll('.objective-row').forEach(row => row.remove());
+      effect.mul.objectives.forEach(objective => {
+        const row = document.createElement('div');
+        row.className = 'objective-row';
+        const label = document.createElement('span');
+        label.className = 'objective-label';
+        const fallback = { evergaol: 'Evergaol', invader: 'Invader', rise: 'Rise / Temple', mimic: 'Mimic Tear', poi: 'POI boss', tower: 'Tower floor' };
+        label.textContent = I18N.t('obj_' + objective.key, fallback[objective.key] || objective.key);
+        const sel = document.createElement('select');
+        sel.className = 'objective-select';
+        sel.dataset.objectiveKey = objective.key;
+        const chosen = counts && counts[objective.key] != null ? counts[objective.key] : 0;
+        sel.innerHTML = objectiveOptions(objective, chosen, buildMap);
+        sel.addEventListener('change', updateResult);
+        row.append(label, sel);
+        root.append(row);
+      });
+    }
+    function placeBuildMap() {
+      const section = document.getElementById('v3-section');
+      const el = document.getElementById('build-map');
+      if (!el || !section) return;
+      const host = dataVersion === 'daybreak' && calcMode === 'v3'
+        ? document.querySelector('.count-row.objectives.visible')
+        : null;
+      el.classList.toggle('visible', !!host);
+      if (host) {
+        const firstDropdown = host.querySelector('.objective-row');
+        if (firstDropdown) host.insertBefore(el, firstDropdown);
+        else host.appendChild(el);
+      } else if (el.parentElement !== section) {
+        section.appendChild(el);
+      }
+      el.querySelectorAll('input[name="build-map"]').forEach(radio => {
+        radio.checked = radio.value === buildMap;
+      });
+    }
+    function updateBuildMapVisibility() {
+      placeBuildMap();
+    }
+    function refreshObjectiveDropdowns() {
+      document.querySelectorAll('.count-row.objectives').forEach(root => {
+        const selects = root.querySelectorAll('.objective-select');
+        if (!selects.length) return;
+        const effectName = root.dataset.effectName || root.querySelector('div')?.textContent;
+        const pools = [currentRegularData(), currentDonData(), currentFixedRelics()];
+        let effect = null;
+        for (const pool of pools) {
+          const list = pool.relics ? pool.relics.flatMap(r => r.effects) : pool.groups.flatMap(g => g.effects);
+          effect = list.find(e => e.mul?.objectives && (e.name === root.dataset.effectName || I18N.effectName(e.name) === effectName));
+          if (effect) break;
+        }
+        if (!effect) return;
+        const counts = readObjectiveCounts(root);
+        renderObjectiveDropdowns(root, effect, counts);
+      });
+    }
+
     // Selects (relicId) or clears (null) a panel's guaranteed relic. `counts`
     // optionally restores each counted effect's dropdown (index = effect
     // position); missing/out-of-range values fall back to 1.
@@ -1775,6 +1879,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       const list = panel.querySelector('.fixed-relic-effects');
       if (!sel || !list) return;
       const relic = relicId == null ? null : fixedRelicById(relicId);
+      const map = document.getElementById('build-map');
+      const section = document.getElementById('v3-section');
+      if (map && section && panel.contains(map)) section.appendChild(map);
       list.innerHTML = '';
       // Choosing a relic discards any free-form rows; clearing it again
       // leaves an empty free-form panel.
@@ -1793,10 +1900,18 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         const row = document.createElement('div');
         row.className = 'fixed-effect-row';
         row.dataset.effectIdx = k;
+        row.dataset.effectName = effect.name;
         const desc = I18N.effectDesc(effect.name, effect.desc);
         row.innerHTML = `<div>${escapeHtml(I18N.effectName(effect.name))}</div>` +
           (desc ? `<div class="fixed-effect-desc">${escapeHtml(desc)}</div>` : '');
-        if (effect.mul?.variableCount) {
+        if (effect.mul?.objectives) {
+          const countRow = document.createElement('div');
+          countRow.className = 'count-row visible objectives';
+          countRow.dataset.effectName = effect.name;
+          const restored = counts && counts[k] && typeof counts[k] === 'object' ? counts[k] : null;
+          renderObjectiveDropdowns(countRow, effect, restored);
+          row.append(countRow);
+        } else if (effect.mul?.variableCount) {
           const max = effect.mul.maxCount;
           const restored = counts && counts[k] != null ? parseInt(counts[k]) : NaN;
           const chosen = !isNaN(restored) && restored >= 0 && restored <= max ? restored : 1;
@@ -1852,6 +1967,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
     function buildRelicPanels() {
       const regularContainer = document.getElementById('build-regular-relics');
       const donContainer = document.getElementById('build-don-relics');
+      const map = document.getElementById('build-map');
+      const section = document.getElementById('v3-section');
+      if (map && section) section.appendChild(map);
       regularContainer.innerHTML = '';
       donContainer.innerHTML = '';
       for (let i = 1; i <= 3; i++) {
@@ -1929,9 +2047,10 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           const relic = fixedSel && fixedSel.value !== '' ? fixedRelicById(Number(fixedSel.value)) : null;
           if (relic) {
             relic.effects.forEach((effect, k) => {
-              const countSel = panel.querySelector(`.fixed-effect-row[data-effect-idx="${k}"] .count-select`);
-              const count = effect.mul?.variableCount ? (parseInt(countSel?.value) || 0) : 1;
-              effects.push(...countedEntries(effect, count));
+              const row = panel.querySelector(`.fixed-effect-row[data-effect-idx="${k}"]`);
+              const count = effect.mul?.objectives ? readObjectiveCounts(row)
+                : effect.mul?.variableCount ? (parseInt(row?.querySelector('.count-select')?.value) || 0) : 1;
+              effects.push(...countedEntries(effect, count, buildMap));
             });
             return;
           }
@@ -1941,10 +2060,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
             if (isNaN(gIdx) || isNaN(eIdx)) return;
             const effect = groups[gIdx]?.effects[eIdx];
             if (effect) {
-              const count = effect.mul?.variableCount
-                ? (parseInt(block.querySelector('.count-select')?.value) || 0)
-                : 1;
-              effects.push(...countedEntries(effect, count));
+              const count = effect.mul?.objectives ? readObjectiveCounts(block)
+                : effect.mul?.variableCount ? (parseInt(block.querySelector('.count-select')?.value) || 0) : 1;
+              effects.push(...countedEntries(effect, count, buildMap));
             }
             if (includeCurse) {
               const curseSel = block.querySelector('.curse-select');
@@ -2220,6 +2338,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
     function updateResult() {
       if (calcMode === 'v3') {
+        placeBuildMap();
         document.getElementById('share-btn').style.display = hasAnySelection() ? '' : 'none';
         history.replaceState(null, '', buildShareURL());
         renderBuildSummary();
@@ -2313,6 +2432,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       if (mode === 'don') sp.set('mode', 'don');
       if (dataVersion === 'pre') sp.set('dlc', 'pre');
       if (dataVersion === 'daybreak') sp.set('dlc', 'daybreak');
+      if (calcMode === 'v3' && dataVersion === 'daybreak' && buildMap === 'gh') sp.set('map', 'gh');
       if (calcMode === 'v1') sp.set('calc', 'v1');
       if (calcMode === 'v3') sp.set('calc', 'v3');
       if (calcMode !== 'v3') {
@@ -2362,8 +2482,14 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
             if (fixedSel && fixedSel.value !== '') {
               sp.set(`${prefix}${relicNum}f`, fixedSel.value);
               panel.querySelectorAll('.fixed-effect-row').forEach(row => {
+                const idx = parseInt(row.dataset.effectIdx) + 1;
+                if (row.querySelector('.objective-select')) {
+                  const counts = readObjectiveCounts(row);
+                  OBJECTIVE_LETTERS.forEach(([key, letter]) => sp.set(`${prefix}${relicNum}fn${idx}${letter}`, counts[key]));
+                  return;
+                }
                 const countSel = row.querySelector('.count-select');
-                if (countSel) sp.set(`${prefix}${relicNum}fn${parseInt(row.dataset.effectIdx) + 1}`, countSel.value);
+                if (countSel) sp.set(`${prefix}${relicNum}fn${idx}`, countSel.value);
               });
               return;
             }
@@ -2385,7 +2511,13 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
               // player-chosen run count that must round-trip through share
               // links same as any other selection.
               const countRow = block.querySelector('.count-row');
-              if (countRow && countRow.classList.contains('visible')) {
+              if (countRow && countRow.classList.contains('visible') && countRow.classList.contains('objectives')) {
+                const counts = readObjectiveCounts(block);
+                sp.set(`${prefix}${relicNum}n${slotNum}e`, counts.evergaol);
+                OBJECTIVE_LETTERS.forEach(([key, letter]) => {
+                  if (letter !== 'e') sp.set(`${prefix}${relicNum}n${slotNum}${letter}`, counts[key]);
+                });
+              } else if (countRow && countRow.classList.contains('visible')) {
                 sp.set(`${prefix}${relicNum}n${slotNum}`, block.querySelector('.count-select').value);
               }
             });
@@ -2405,12 +2537,24 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       return url.toString();
     }
 
+    function readObjectiveParams(params, prefix) {
+      const counts = {};
+      let any = false;
+      OBJECTIVE_LETTERS.forEach(([key, letter]) => {
+        const raw = params.get(prefix + letter);
+        if (raw != null && raw !== '') { counts[key] = raw; any = true; }
+      });
+      return any ? counts : null;
+    }
+
     function restoreFromURL() {
       const params = new URLSearchParams(location.search);
       mode = params.get('mode') === 'don' ? 'don' : 'regular';
       dataVersion = params.get('dlc') === 'pre' ? 'pre' : params.get('dlc') === 'daybreak' ? 'daybreak' : 'all';
       if (dataVersion === 'daybreak' && !window.__DAYBREAK_DATA__) dataVersion = 'all';
       calcMode = params.get('calc') === 'v1' ? 'v1' : params.get('calc') === 'v3' ? 'v3' : 'v2';
+      buildMap = params.get('map') === 'gh' ? 'gh' : 'limveld';
+      document.querySelectorAll('input[name="build-map"]').forEach(r => { r.checked = r.value === buildMap; });
 
       // DON-relic inclusion in v3 reuses the regular/Deep of Night mode
       // toggle (no separate checkbox) — already parsed into `mode` above.
@@ -2453,13 +2597,13 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           donIncluded: mode === 'don',
           regular: [1, 2, 3].map(r => ({
             slots: [1, 2, 3].map(s => params.get(`r${r}s${s}`)),
-            counts: [1, 2, 3].map(s => params.get(`r${r}n${s}`)),
+            counts: [1, 2, 3].map(s => readObjectiveParams(params, `r${r}n${s}`) || params.get(`r${r}n${s}`)),
             fixed: parseFixedPanelParams(params, r),
           })),
           don: [1, 2, 3].map(r => ({
             slots: [1, 2, 3].map(s => params.get(`d${r}s${s}`)),
             curses: [1, 2, 3].map(s => params.get(`d${r}c${s}`)),
-            counts: [1, 2, 3].map(s => params.get(`d${r}n${s}`)),
+            counts: [1, 2, 3].map(s => readObjectiveParams(params, `d${r}n${s}`) || params.get(`d${r}n${s}`)),
           })),
         },
       };
@@ -2471,7 +2615,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
     function parseFixedPanelParams(params, r) {
       const raw = params.get(`r${r}f`);
       const id = raw != null && /^\d+$/.test(raw) ? Number(raw) : null;
-      return { relicId: id, counts: [1, 2, 3].map(k => params.get(`r${r}fn${k}`)) };
+      return { relicId: id, counts: [1, 2, 3].map(k => readObjectiveParams(params, `r${r}fn${k}`) || params.get(`r${r}fn${k}`)) };
     }
 
         function applyRestoredBuildPanel(panel, pool, slotKeys, curseKeys, countKeys) {
@@ -2507,9 +2651,15 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
         // Mirrors addRow()'s updateCountRowVisibility() for the same reason.
         const countRow = block.querySelector('.count-row');
+        const objectives = !!effect.mul?.objectives;
         const variableCount = !!effect.mul?.variableCount;
-        countRow.classList.toggle('visible', variableCount);
-        if (variableCount) {
+        countRow.classList.toggle('visible', objectives || variableCount);
+        countRow.classList.toggle('objectives', objectives);
+        if (objectives) {
+          countRow.dataset.effectName = effect.name;
+          const restored = countKeys && countKeys[i] && typeof countKeys[i] === 'object' ? countKeys[i] : null;
+          renderObjectiveDropdowns(countRow, effect, restored);
+        } else if (variableCount) {
           const max = effect.mul.maxCount;
           const restored = countKeys && countKeys[i] != null ? parseInt(countKeys[i]) : NaN;
           const chosen = !isNaN(restored) && restored >= 0 && restored <= max ? restored : 1;
@@ -2625,6 +2775,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
     function applyDataVersion(next) {
       dataVersion = next;
       if (next !== 'daybreak') daybreakLoadFailed = false;
+      updateBuildMapVisibility();
       document.querySelectorAll('[data-dlc]').forEach(b =>
         b.classList.toggle('active', b.dataset.dlc === dataVersion));
       updateDataNote();
@@ -2710,6 +2861,15 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       cb.addEventListener('change', updateResult));
     addSlotBtn.addEventListener('click', addSlot);
 
+    document.querySelectorAll('input[name="build-map"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return;
+        buildMap = radio.value === 'gh' ? 'gh' : 'limveld';
+        refreshObjectiveDropdowns();
+        updateResult();
+      });
+    });
+
     // Calc mode toggle
     document.querySelectorAll('[data-calcmode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2723,6 +2883,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         document.getElementById('v3-section').style.display = calcMode === 'v3' ? '' : 'none';
         document.querySelector('.controls').style.display = calcMode === 'v3' ? 'none' : '';
         document.getElementById('result').style.display = calcMode === 'v3' ? 'none' : '';
+        updateBuildMapVisibility();
         if (calcMode === 'v1') {
           clearSlots(); addSlot(); updateAddBtn();
         } else if (calcMode === 'v2') {
@@ -2793,6 +2954,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       updatePoolSummary();
       updateResult();
       updateDataNote();
+      updateBuildMapVisibility();
       document.body.style.visibility = 'visible';
     })();
   </script>
