@@ -6,7 +6,7 @@ A single-file HTML calculator for the probability of rolling specific relic effe
 
 Open `index.html` in a browser — no server required.
 
-1. Select **Regular** or **Deep of Night** mode
+1. Select **Regular** or **Deep of Night** mode, and optionally **All Effects**, **Pre-DLC**, or **MMV/Daybreak**
 2. Choose a relic **Quality** (Delicate = 1 slot, Polished = 2, Grand = 3)
 3. Optionally pick a specific **Color**
 4. Add effect slots and select the group + effect you want
@@ -88,6 +88,7 @@ node parse_relics.mjs        # produces data/relic_groups.json
 node prepare_data.mjs        # produces data/relic_data.json (regular pool)
 node prepare_don_data.mjs    # produces data/don_relic_data.json (DON pool)
 node prepare_fixed_relics.mjs # produces data/fixed_relics.json (guaranteed relics, Effect Multipliers mode)
+node prepare_daybreak_data.mjs # produces data/daybreak_data.json and data/daybreak_data.js (MMV/Daybreak v1; weights are approximate)
 ```
 
 Then paste the JSON into `index.html` (the `DATA` and `DON_DATA` constants), or run the embed script:
@@ -116,4 +117,5 @@ node tests/build.test.mjs
 node tests/effect_multipliers.test.mjs
 node tests/fixed_relics.test.mjs
 node tests/locales.test.mjs
+node tests/daybreak.test.mjs
 ```

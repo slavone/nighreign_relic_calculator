@@ -89,5 +89,22 @@ const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(new URL('../data/daybreak_data.js', import.meta.url), 'utf8'), sandbox);
 check('daybreak_data.js matches json', JSON.stringify(sandbox.window.__DAYBREAK_DATA__) === JSON.stringify(data));
 
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+check('toggle has daybreak button', html.includes('data-dlc="daybreak"'));
+check('share writes dlc=daybreak', html.includes("set('dlc', 'daybreak')"));
+check('loader uses script injection', html.includes('data/daybreak_data.js'));
+
+function loadLocale(file, globalName) {
+  const sandbox = { window: {} };
+  vm.runInNewContext(readFileSync(new URL(`../locales/${file}`, import.meta.url), 'utf8'), sandbox);
+  return sandbox.window[globalName];
+}
+for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCALE_KR__']]) {
+  const loc = loadLocale(file, globalName);
+  for (const k of ['dlc_daybreak', 'data_note_daybreak', 'daybreak_load_error', 'meth_h3_daybreak', 'meth_daybreak_p1']) {
+    check(`${file} ui.${k}`, !!loc?.ui?.[k]);
+  }
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
