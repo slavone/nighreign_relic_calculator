@@ -1,0 +1,93 @@
+import { readFileSync } from 'fs';
+import vm from 'vm';
+
+let passed = 0, failed = 0;
+function check(label, ok) {
+  if (ok) passed++;
+  else { failed++; console.error('  FAIL ' + label); }
+}
+
+const data = JSON.parse(readFileSync(new URL('../data/daybreak_data.json', import.meta.url), 'utf8'));
+const { regular, don, fixed } = data;
+
+function allEffects(pool) {
+  return pool.groups.flatMap(g => g.effects);
+}
+function findEffect(pool, pred) {
+  return allEffects(pool).find(pred);
+}
+function groupNamed(pool, name) {
+  return pool.groups.find(g => g.groupName === name);
+}
+
+check('regular has no Spell School group', !groupNamed(regular, 'Spell School'));
+check('don has no Spell School group', !groupNamed(don, 'Spell School'));
+
+const spells = groupNamed(regular, 'Starting Armament Spell');
+const skills = groupNamed(regular, 'Starting Armament Skill');
+check('Starting Armament Spell group exists', !!spells);
+check('new spell 7360700 is in Starting Armament Spell', !!spells?.effects.some(e => Number(e.id) === 7360700));
+for (const id of [7360600, 7361200, 7370300, 7370600, 7370900, 7371500]) {
+  check(`renamed spell ${id} is in Starting Armament Spell`, !!spells?.effects.some(e => Number(e.id) === id));
+}
+check('Starting Armament Skill has no spell ids',
+  !!skills && skills.effects.every(e => !String(e.id).startsWith('736') && !String(e.id).startsWith('737')));
+
+check('don has Poise +5', !!findEffect(don, e => e.name === 'Poise +5'));
+check('don has Character Skill Cooldown Reduction +5', !!findEffect(don, e => e.name === 'Character Skill Cooldown Reduction +5'));
+check('don has 30 curses', don.curses.length === 30);
+check('don curse total is 3000', don.wCurseTotal === 3000);
+
+const poiNames = [
+  'Max HP and damage negation increased for each great enemy defeated at a Great Church or Blacksmith Village',
+  "Max FP, runes, and item discovery increased for each Sorcerer's Rise and Temple unlocked",
+  'Max stamina and poise increased for each great enemy defeated at a Fort or Ruin',
+  'Arcane and all resistances increased for each great enemy defeated at a Great Encampment or Marsh',
+];
+for (const name of poiNames) {
+  check(`regular has POI "${name}"`, !!findEffect(regular, e => e.name === name));
+  check(`don has POI "${name}"`, !!findEffect(don, e => e.name === name));
+}
+
+const sorc = findEffect(don, e => e.name === 'Improved Sorceries and Incantations +2');
+check('merged sorcery/incantation +2 exists', !!sorc);
+check('merged +2 categories', JSON.stringify(sorc?.mul?.categories) === JSON.stringify(['sorcery', 'incantation']));
+check('merged +2 value is 1.12', sorc?.mul?.value === 1.12);
+check('Improved Incantations +2 is gone', !findEffect(don, e => e.name === 'Improved Incantations +2'));
+
+const objectives = findEffect(regular, e => Number(e.id) === 7060000);
+check('objectives effect is additive', objectives?.mul?.additive === true);
+check('objectives maxCount is 44', objectives?.mul?.maxCount === 44);
+check('Night Invader effect is gone', !findEffect(regular, e => e.name === 'Attack power increased for each Night Invader defeated'));
+
+for (const id of [2070, 2071]) {
+  const relic = fixed.relics.find(r => r.id === id);
+  const melee = relic?.effects.find(e => e.name === 'Improved Melee Attack Power');
+  const skill = relic?.effects.find(e => e.name === 'Improved Skill Attack Power');
+  check(`relic ${id} melee noStack`, melee?.mul?.noStack === true);
+  check(`relic ${id} skill noStack`, skill?.mul?.noStack === true);
+}
+const balancers = fixed.relics.find(r => r.id === 2070);
+check('Will of the Balancers FP is +2', balancers?.effects.some(e => e.name === 'Continuous FP Recovery +2'));
+
+for (const g of regular.groups) {
+  const sum = [0, 1, 2].map(t => g.effects.reduce((s, e) => s + e.ws[t], 0));
+  check(`regular group "${g.groupName}" weights match`, JSON.stringify(sum) === JSON.stringify(g.groupWs));
+}
+check('regular wTotals match group sums plus unnamed residual',
+  regular.wTotals.every((w, t) => w >= regular.groups.reduce((s, g) => s + g.groupWs[t], 0)));
+
+for (const g of don.groups) {
+  const sum = g.effects.reduce((s, e) => s + e.w, 0);
+  check(`don group "${g.groupName}" weight matches`, sum === g.groupW);
+}
+const donNamed = don.groups.reduce((s, g) => s + g.groupW, 0);
+check('don wTotal covers named effects', don.wTotal >= donNamed);
+check('curse weights sum to wCurseTotal', don.curses.reduce((s, c) => s + c.w, 0) === don.wCurseTotal);
+
+const sandbox = { window: {} };
+vm.runInNewContext(readFileSync(new URL('../data/daybreak_data.js', import.meta.url), 'utf8'), sandbox);
+check('daybreak_data.js matches json', JSON.stringify(sandbox.window.__DAYBREAK_DATA__) === JSON.stringify(data));
+
+console.log(`\n${passed} passed, ${failed} failed`);
+if (failed > 0) process.exit(1);
