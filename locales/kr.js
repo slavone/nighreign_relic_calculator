@@ -97,7 +97,7 @@ window.__LOCALE_KR__ = {
     "data_note_daybreak": " MMV/Daybreak (v2.1.9): 드롭 확률은 근사 가중치를 사용합니다 (WIP).",
     "daybreak_load_error": "MMV/Daybreak 데이터를 불러오지 못했습니다.",
     "meth_h3_daybreak": "MMV/Daybreak",
-    "meth_daybreak_p1": "MMV/Daybreak 모드는 Daybreak 2.1.9(https://www.nexusmods.com/eldenringnightreign/mods/578)를 반영합니다. 이 버전의 드롭 가중치는 기본 게임에 맞춘 근사값입니다. 주문 학파 효과는 제외됩니다. 정확한 드롭 테이블과 새 고정 유물은 이후 업데이트에서 다룰 예정입니다.",
+    "meth_daybreak_p1": "MMV/Daybreak 모드는 Daybreak 2.1.9(https://www.nexusmods.com/eldenringnightreign/mods/578)를 반영합니다. 이 버전의 드롭 가중치는 기본 게임에 맞춘 근사값입니다. 주문 학파 효과는 제외됩니다. 정확한 드롭 테이블은 이후 업데이트에서 다룰 예정입니다. 효과 배율 모드에서는 Daybreak의 이름 있는 고정 유물을 고를 수 있으며, 심야 고정 유물과 그 저주도 포함됩니다.",
     "pool_summary_format": "{g}개 그룹에서 {n}개 효과 선택 중",
     "methodology_summary": "데이터 출처 및 방법론",
     "meth_h3_sources": "데이터 출처",
@@ -127,7 +127,7 @@ window.__LOCALE_KR__ = {
     "meth_formula_p2": "<strong>일반 풀</strong> — 각 유물 슬롯은 자체 티어 테이블에서 추첨됩니다: 슬롯 1은 테이블 110, 슬롯 2는 210, 슬롯 3은 310 (델리케이트는 티어 1만, 폴리시드는 티어 1~2, 그랜드는 티어 1~3 사용). 같은 효과라도 티어마다 가중치가 다르며, 약한 효과는 티어 1에서, 강한 효과는 티어 3에서 가장 흔합니다.",
     "meth_formula_p3": "<code>efSlots</code>는 각 희망 효과가 어느 슬롯에 들어가는지(해당 슬롯의 가중치 사용)를 합산하고, 선택하지 않은 슬롯은 자유 슬롯으로 취급합니다. 사용된 그룹의 가중치는 이후 슬롯에서 제외됩니다. 슬롯은 티어 오름차순으로 처리됩니다:",
     "meth_formula_p4": "델리케이트 결과는 정확합니다. 특정 유물 색상이 필요한 경우 0.25를 곱하세요. <strong>심야의 탐색</strong> 유물은 단일 풀 모델(티어 없음)을 사용합니다: P = K! × Σ(K개 그룹 부분집합에 대해) ef(S, W) × curseFactor.",
-    "meth_build_mode_note": "효과 배율 모드(별도의 세 번째 탭)는 확률을 계산하지 않습니다. 실제로 장착한 유물의 효과를 입력하여 공격력 / 피해 경감의 합산 배율을 확인할 수 있습니다. 자원 관련 스탯과 분류되지 않은 효과는 \"기타 효과\"에 함께 표시됩니다. 상시 적용되는 효과(베이스라인)와 무기·유파 특정 또는 상황 의존적 효과(조건부)를 구분하여 표시합니다. 각 일반 유물 칸에는 효과가 고정된 유물(밤의 왕, 저널, 수집가의 간판, 기타)을 선택할 수도 있으며, 그 유물의 고정 효과로 칸이 채워집니다.",
+    "meth_build_mode_note": "효과 배율 모드(별도의 세 번째 탭)는 확률을 계산하지 않습니다. 실제로 장착한 유물의 효과를 입력하여 공격력 / 피해 경감의 합산 배율을 확인할 수 있습니다. 자원 관련 스탯과 분류되지 않은 효과는 \"기타 효과\"에 함께 표시됩니다. 상시 적용되는 효과(베이스라인)와 무기·유파 특정 또는 상황 의존적 효과(조건부)를 구분하여 표시합니다. 각 일반 유물 칸에는 효과가 고정된 유물(밤의 왕, 저널, 수집가의 간판, 기타)을 선택할 수도 있으며, 그 유물의 고정 효과로 칸이 채워집니다. MMV/Daybreak에서는 심야 유물 칸에서도 Daybreak의 심야 고정 유물을 고를 수 있고, 고정 저주도 반영됩니다.",
     "meth_h3_curse": "심야의 탐색: 저주 계수",
     "meth_curse_p1": "저주 효과(⚠)에는 24종 저주 풀에서 동일 확률로 뽑힌 저주 하나가 동반됩니다. 저주는 <strong>비복원 추출</strong>을 전제로 합니다 — 같은 저주가 한 유물에 두 번 붙을 수 없습니다. 이는 게임 내 유물의 개인 관찰에 기반한 경험적 가정이며 게임 코드에서 확인되지 않았습니다.",
     "meth_curse_p2": "저주 필터를 \"허용 가능한 저주만\"으로 설정한 경우 <em>N</em> = 선택한 허용 가능한 저주 수, <em>m</em> = 현재 K 부분집합에서 모든 선택 효과가 저주 효과인 그룹 수입니다. 부분집합별 저주 계수:",
@@ -141,6 +141,7 @@ window.__LOCALE_KR__ = {
     "fixed_relic_none": "— 없음 —",
     "fixed_group_boss": "밤의 왕 보스 유물",
     "fixed_group_remembrance": "저널 유물",
+    "fixed_group_character": "캐릭터 관련",
     "fixed_group_signboard": "수집가의 간판",
     "fixed_group_misc": "기타",
     "meth_file_antique": "<code>EquipParamAntique.csv</code> + <code>AntiqueName.fmg.xml</code> + <code>AntiqueName_dlc01.fmg.xml</code> — 고정옵션 유물과 이름",
@@ -1109,7 +1110,8 @@ window.__LOCALE_KR__ = {
       "desc": "마력 경감률 +16%"
     },
     "Improved Perfuming Arts +1": {
-      "name": "조향술 강화+1"
+      "name": "조향술 강화+1",
+      "desc": "조향병 공격력 1.1배"
     },
     "Improved Physical Damage Negation +1": {
       "name": "물리 경감률 상승+1",
@@ -1771,7 +1773,8 @@ window.__LOCALE_KR__ = {
       "name": "[복수자]생명력/지구력 상승, 정신력 저하"
     },
     "[Revenant] Increased Max FP upon Ability Activation": {
-      "name": "[복수자]어빌리티 발동 시 최대 FP 상승"
+      "name": "[복수자]어빌리티 발동 시 최대 FP 상승",
+      "desc": "사령술 발동 시 최대 FP가 영구 상승, 30중첩에서 최대 +50%"
     },
     "[Revenant] Power up while fighting alongside family": {
       "name": "[복수자]패밀리와 함께 싸우는 동안 자신을 강화"
@@ -1954,6 +1957,226 @@ window.__LOCALE_KR__ = {
     "Improved Stance-Breaking when Wielding Two Armaments": {
       "name": "이도류의 자세를 무너뜨리는 힘 상승",
       "desc": "이도류 시 자세를 무너뜨리는 힘 1.05배"
+    },
+    "Max FP, runes, and item discovery increased for each Sorcerer's Rise and Temple unlocked": {
+      "name": "마술사 탑과 신전을 해방할 때마다 최대 FP, 룬, 발견력 상승",
+      "desc": "중첩마다 최대 FP +18%, 룬 획득 +5.5%, 발견력 +16 (최대 10)"
+    },
+    "Continuous FP Recovery +2": {
+      "name": "FP 지속 회복+2",
+      "desc": "1초마다 FP 1 회복"
+    },
+    "Attack power permanently increased for objectives felled": {
+      "name": "목표 격파마다 공격력 영구 상승",
+      "desc": "목표별 가산 공격력(봉인 감옥 +2%, 침입자 +3%, 탑/신전 +4%, 의태 +5%, 림벨드/대공동 거점 보스 +1%/+2%, 탑 층 +5%)"
+    },
+    "Max HP and damage negation increased for each great enemy defeated at a Great Church or Blacksmith Village": {
+      "name": "대교회 또는 대장장이 마을의 강적 격파마다 최대 HP와 경감률 상승",
+      "desc": "중첩마다 최대 HP +3%, 경감률 +3% (최대 10)"
+    },
+    "Max stamina and poise increased for each great enemy defeated at a Fort or Ruin": {
+      "name": "요새 또는 유적의 강적 격파마다 최대 스태미나와 강인도 상승",
+      "desc": "중첩마다 최대 스태미나 +7.5%, 강인도 +10% (최대 10)"
+    },
+    "Changes compatible armament's incantation to\nLightning Stake at start of expedition": {
+      "name": "출격 시 무기의 기도를 「번개의 말뚝」으로 변경",
+      "desc": "출격 시 무기의 기도를 「번개의 말뚝」으로 변경"
+    },
+    "Continuous FP Recovery +1": {
+      "name": "FP 지속 회복+1",
+      "desc": "2초마다 FP 1 회복"
+    },
+    "Improved Sorceries and Incantations +2": {
+      "name": "마술·기도 강화+2",
+      "desc": "마술과 기도 대미지 1.12배"
+    },
+    "Improved Guarding Ability": {
+      "name": "가드 성능 상승",
+      "desc": "가드 중 스태미나 대미지 0.85배"
+    },
+    "Successful Guarding Ups Poise": {
+      "name": "가드 성공 시 강인도 상승",
+      "desc": "가드 성공 후 10초간 받는 강인도 대미지 0.76배"
+    },
+    "Increased Maximum HP +1": {
+      "name": "최대 HP 상승+1",
+      "desc": "최대 HP 1.12배"
+    },
+    "HP Restoration upon Successive Attacks": {
+      "name": "연속 공격 시 HP 회복",
+      "desc": "연속 공격 시 최대 HP의 3% 회복"
+    },
+    "Dormant Power Helps Discover Perfume Bottles": {
+      "name": "잠재한 힘으로 조향병을 찾기 쉬워진다",
+      "desc": "잠재한 힘으로 조향병을 찾기 쉬워진다"
+    },
+    "Melee attack power increases after using grease items": {
+      "name": "기름 사용 후 근접 공격력 상승",
+      "desc": "기름 사용 후 30초간 근접 공격력 1.2배"
+    },
+    "Extended duration of grease items": {
+      "name": "기름 지속 시간 연장",
+      "desc": "기름 지속 시간 +100%"
+    },
+    "More Likely To Discover Smithscript Arsenal": {
+      "name": "대장장이 병기를 찾기 쉬워진다",
+      "desc": "잠재한 힘에서 대장장이 무기가 더 잘 나온다"
+    },
+    "Enhances weapon-throwing attacks": {
+      "name": "무기 투척 공격 강화",
+      "desc": "무기 투척 공격 대미지 1.1배"
+    },
+    "Improved Thrown Consumables": {
+      "name": "투척 소모품 강화",
+      "desc": "투척 소모품 대미지 1.3배"
+    },
+    "Attack Power and Damage Negation Randomly Increased or Decreased": {
+      "name": "공격력과 경감률이 무작위로 증감",
+      "desc": "공격력과 경감률이 무작위로 상승하거나 하락"
+    },
+    "[Wylder] Improved attack power\nwhen Character Skill is activated": {
+      "name": "[추적자]스킬 발동 시 공격력 상승",
+      "desc": "갈고리 사용 후 10초간 공격력 +10%"
+    },
+    "Character Skill Cooldown Reduction +5": {
+      "name": "스킬 재사용 대기시간 감소+5",
+      "desc": "스킬 재사용 대기시간 0.825배"
+    },
+    "[Wylder] Improved attack power when ability is\nactivated": {
+      "name": "[추적자]어빌리티 발동 시 공격력 상승",
+      "desc": "육감 발동 후 20초간 공격력 +50%"
+    },
+    "[Wylder] Impaired damage negation, improved attack\npower & stamina after Art activation": {
+      "name": "[추적자]아츠 발동 후 경감률 저하, 공격력과 스태미나 상승",
+      "desc": "아츠 사용 후 40초간 공격력 +20%, 최대 스태미나 +20%, 받는 대미지 +20%"
+    },
+    "Increased Stamina Consumption of Attacks": {
+      "name": "공격의 스태미나 소모 증가",
+      "desc": "무기 스태미나 소모 +13%"
+    },
+    "[Guardian] Restores allies' HP when Character Skill\nis used": {
+      "name": "[수호자]스킬 사용 시 아군 HP 회복",
+      "desc": "회오리 사용 시 주위 아군의 최대 HP 15% 회복"
+    },
+    "[Guardian] Damage negation for allies improved when\nusing Ultimate Art": {
+      "name": "[수호자]아츠 사용 시 아군 경감률 상승",
+      "desc": "아츠 사용 시 주위 아군은 60초간 받는 대미지 -90%(1회), 자신은 30초간 받는 대미지 -20%"
+    },
+    "[Guardian] Become the target of enemy aggression\nwhen ability is activated": {
+      "name": "[수호자]어빌리티 발동 시 적의 표적이 되기 쉬워짐",
+      "desc": "강철 가드 중 표적 우선도 +600"
+    },
+    "[Ironeye] Increased Character Skill cooldown; melee attack\npower increases over time but resets on taking damage": {
+      "name": "[철의 눈]스킬 재사용 대기시간 증가, 근접 공격력이 시간에 따라 상승하고 피격 시 초기화",
+      "desc": "스킬 재사용 대기시간 +50%, 10초마다 공격력 +3%(최대 10), 피격 시 초기화"
+    },
+    "[Ironeye] Defeating enemies permanently ups item discovery\nfor self and allies": {
+      "name": "[철의 눈]적 격파 시 자신과 아군의 발견력 영구 상승",
+      "desc": "적 격파마다 자신과 아군의 발견력 +1 (최대 100)"
+    },
+    "[Duchess] Art duration extended but only affects self;\nsuccessive attacks boost attack power during Art": {
+      "name": "[레이디]아츠 지속 연장, 자신에게만 적용, 아츠 중 연속 공격으로 공격력 상승",
+      "desc": "아츠 지속 25초, 자신에게만 적용, 연속 공격으로 공격력 9%/23%/48%"
+    },
+    "[Duchess] Character Skill increases enemies' vulnerability\nto stance breaking": {
+      "name": "[레이디]스킬로 적의 자세가 무너지기 쉬워짐",
+      "desc": "재연 중인 적의 자세 대미지 +30% (6초)"
+    },
+    "Max HP Reduces Attack Power": {
+      "name": "최대 HP일 때 공격력 저하",
+      "desc": "최대 HP일 때 공격력 −8.5%"
+    },
+    "[Raider] Permanently increase attack power when\nperforming Character Skill's final attack": {
+      "name": "[무뢰한]스킬 최종 공격 시 공격력 영구 상승",
+      "desc": "차지 반격 사용 시 공격력 영구 +3% (최대 10)"
+    },
+    "Improved Initial Standard Attack +1": {
+      "name": "일반 공격 1타 강화+1",
+      "desc": "일반 공격 1타 대미지 1.175배"
+    },
+    "[Raider] Character Skill damage up, damage negation\nimpaired during use": {
+      "name": "[무뢰한]스킬 대미지 상승, 사용 중 경감률 저하",
+      "desc": "반격 대미지 +50%/+100%(일반/차지), 반격 중 받는 대미지 +30%"
+    },
+    "Poise +5": {
+      "name": "강인도+5",
+      "desc": "받는 강인도 대미지 0.7배"
+    },
+    "[Revenant] Summoning family imbues weapon with ghostflame": {
+      "name": "[복수자]권속 소환 시 무기에 사령불 부여",
+      "desc": "소환 시 오른손 무기에 마력 대미지 +50, 냉기 축적 +40 (20초)"
+    },
+    "[Revenant] Damage taken during Art improves attack power\nand restores FP": {
+      "name": "[복수자]아츠 중 피격 시 공격력 상승 및 FP 회복",
+      "desc": "아츠 중 피격 시 최대 FP의 25% 회복, 공격력 +10% (30초)"
+    },
+    "Taking attacks improves attack power +2": {
+      "name": "공격을 받으면 공격력 상승+2",
+      "desc": "피격 후 10초간 대미지 1.2배"
+    },
+    "[Revenant] Art activation fully summons family": {
+      "name": "[복수자]아츠 발동 시 권속을 모두 소환",
+      "desc": "아츠 중 영 셋을 모두 소환하고 불사를 부여"
+    },
+    "Near Death Reduces Attack Power": {
+      "name": "빈사 시 공격력 저하",
+      "desc": "빈사에서 회복 후 60초간 공격력 −30%"
+    },
+    "[Recluse] Strengthens Magic Cocktails but\nincreases spell FP consumption": {
+      "name": "[은둔자]마력 칵테일 강화, 주문 FP 소모 증가",
+      "desc": "칵테일 대미지 +25%, 주문 FP 소모 +50%, 비대미지 칵테일 강화"
+    },
+    "[Recluse] Extends duration of blood sigils": {
+      "name": "[은둔자]피의 인장 지속 연장",
+      "desc": "아츠 지속이 20초로 연장"
+    },
+    "[Executor] Improves effect of ability but lowers\nresistance to status ailments": {
+      "name": "[집행자]어빌리티 효과 강화, 상태 이상 내성 저하",
+      "desc": "불굴의 추가 공격력 +5%, 모든 상태 이상 내성 -80"
+    },
+    "[Executor] Attack power up while Ultimate Art is\nactive": {
+      "name": "[집행자]아츠 발동 중 공격력 상승",
+      "desc": "아츠 대미지 +20%"
+    },
+    "Ultimate Art Charge +5": {
+      "name": "아츠 게이지 축적+5",
+      "desc": "모든 수단의 아츠 게이지 축적 1.175배"
+    },
+    "[Scholar] Shockwave from Character Skill's shield greatly but briefly\nlowers enemy damage negation": {
+      "name": "[학자]스킬 방패의 충격파로 적의 경감률을 크게 짧게 저하",
+      "desc": "거품 패링에 맞은 적의 받는 대미지 +50% (5초)"
+    },
+    "Madness Buildup for Flask Usages": {
+      "name": "성배병 사용 시 발광 축적",
+      "desc": "성배병을 마시는 동안 0.1초마다 발광 축적 6"
+    },
+    "[Scholar] Ailments cause increased damage for targets\nthreaded by Ultimate Art": {
+      "name": "[학자]아츠로 연결한 대상의 상태 이상 대미지 상승",
+      "desc": "아츠로 연결한 적의 상태 이상 받는 대미지 +30%"
+    },
+    "[Scholar] Precise feints on signature moveset parry enemy attacks": {
+      "name": "[학자]고유 동작의 정밀한 페인트로 적 공격을 패링",
+      "desc": "찌르기 검(강) 페인트 공격에 패링 판정 부여"
+    },
+    "HP Restoration upon Thrusting Counterattack +2": {
+      "name": "관통 카운터 시 HP 회복+2",
+      "desc": "관통 카운터 시 최대 HP의 4% 회복"
+    },
+    "[Undertaker] Activating enhanced Character Skill\npermanently increases maximum stamina": {
+      "name": "[장의사]강화 스킬 발동 시 최대 스태미나 영구 상승",
+      "desc": "차지 트랜스 사용 시 최대 스태미나 영구 +4% (최대 10)"
+    },
+    "[Undertaker] Landing charged spell improves damage negation and poise": {
+      "name": "[장의사]차지 주문 명중 시 경감률과 강인도 상승",
+      "desc": "차지 주문 명중 후 10초간 받는 대미지 -35%, 강인도 무한"
+    },
+    "Reduced FP Consumption +2": {
+      "name": "FP 소모 감소+2",
+      "desc": "FP 소모 0.84배"
+    },
+    "Max HP Impairs Damage Negation": {
+      "name": "최대 HP일 때 경감률 저하",
+      "desc": "최대 HP일 때 받는 대미지 +10%"
     }
   },
   "relics": {
@@ -2005,7 +2228,37 @@ window.__LOCALE_KR__ = {
     "Grand Burning Scene": "웅장한 불타는 풍경",
     "Grand Drizzly Scene": "웅장한 축축한 풍경",
     "Grand Luminous Scene": "웅장한 빛나는 풍경",
-    "Grand Tranquil Scene": "웅장한 고요한 풍경"
+    "Grand Tranquil Scene": "웅장한 고요한 풍경",
+    "Polished Luminous Scene": "광을 낸 빛나는 풍경",
+    "Hollows Crystal Shard": "텅 빈 곳의 결정 조각",
+    "Beast Tablet": "짐승의 석판",
+    "Erdtree Amber": "황금 나무의 호박",
+    "Sweet-Smelling Dreambrew": "향기로운 꿈의 술",
+    "Grease-Laden Syrup": "기름을 머금은 시럽",
+    "Smithscript Stone": "대장장이의 돌",
+    "Harmonic Tome": "조화의 서",
+    "Torn-Out Paper Scrap": "찢어 낸 종이 조각",
+    "Faded Iron Coins": "빛바랜 철화",
+    "Second Volume": "두 번째 책",
+    "Eerie Charm": "섬뜩한 부적",
+    "Traitor's Letter": "배신자의 편지",
+    "Fine Arrowhead": "정교한 화살촉",
+    "Virtous Thief's Key": "고결한 도적의 열쇠",
+    "Pita Bread": "피타 빵",
+    "Weathervane's Words": "풍향계의 말",
+    "Double Sided Coin": "양면 동전",
+    "Blade of Night Fragment": "밤의 칼날 조각",
+    "Dried Droplet": "말라붙은 물방울",
+    "Spiritcalling Bell": "영을 부르는 종",
+    "Night Shard": "밤의 조각",
+    "Ragged Doll": "너덜너덜한 인형",
+    "Golden Shell": "황금 껍질",
+    "Seal of Grace": "은총의 인장",
+    "Headband of the Golden Ones": "황금의 백성의 머리띠",
+    "Vassal's Journal": "가신의 일지",
+    "Occult Whetblade": "비의의 숫돌",
+    "Bundled Paper": "묶인 종이",
+    "Night-Hued Glass": "밤빛 유리"
   },
   "groups": {
     "Improved Perfuming Arts": "조향술 강화",
@@ -2143,7 +2396,20 @@ window.__LOCALE_KR__ = {
     "Weapon skills only": "전투 기술만",
     "Elemental damage on weapons only (not spells)": "무기의 속성 피해만 (마술·기도 제외)",
     "20s after poison/rot procs nearby": "근처에서 독/부패 발생 후 20초간",
-    "10s after switching weapons": "무기 바꿔 들기 후 10초간"
+    "10s after switching weapons": "무기 바꿔 들기 후 10초간",
+    "Perfume bottle attacks only": "조향병 공격만",
+    "30s after using grease": "기름 사용 후 30초간",
+    "Weapon-throwing attacks only": "무기 투척 공격만",
+    "Thrown consumables only": "투척 소모품만",
+    "10s after using grapple": "갈고리 사용 후 10초간",
+    "20s after triggering Sixth Sense": "육감 발동 후 20초간",
+    "40s after using ult": "아츠 사용 후 40초간",
+    "While at max HP": "최대 HP일 때",
+    "30s after taking damage during ult": "아츠 중 피격 후 30초간",
+    "60s after revival from near death": "빈사에서 회복 후 60초간",
+    "While Tenacity is active": "불굴 발동 중",
+    "While Ultimate Art is active": "아츠 발동 중",
+    "10s after landing charged spell": "차지 주문 명중 후 10초간"
   },
   "weaponTypes": {
     "Dagger": "단검",

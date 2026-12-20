@@ -131,6 +131,7 @@
     .relic-panel.has-fixed .relic-panel-slots, .relic-panel.has-fixed .add-effect-btn { display: none; }
     .fixed-effect-row { padding: 0.6rem 0; border-top: 1px solid #333; font-size: 0.85rem; }
     .fixed-effect-desc { color: #999; font-size: 0.8rem; margin-top: 0.2rem; }
+    .fixed-curse-row { color: #d08080; }
     .fixed-effect-row .count-row { margin: 0.3rem 0 0 0; }
     .build-summary-section { border: 1px solid #444; border-radius: 6px; padding: 0.8rem; margin-top: 1rem; }
     .build-summary-title { font-weight: 600; color: #f0c060; margin-bottom: 0.5rem; }
@@ -304,7 +305,7 @@
 efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desired d in slot t]
                    + ((W_t − freeGW_t) / W_t) · efSlots(rest, D)     [slot t free, if slots remain]</pre>
         <p data-i18n-html="meth_formula_p4">Delicate results are exact. Multiply by 0.25 if a specific relic color is required. <strong>Deep of Night</strong> relics use a single-pool model (no tiers): P = K! × Σ over K-group subsets of ef(S, W) × curseFactor.</p>
-        <p data-i18n="meth_build_mode_note">Effect Multipliers mode (a separate, third tab) doesn't compute probability — it lets you enter your actual equipped relics' effects and see the combined Attack Power / Damage Negation multipliers, plus resource stats and any unclassified effects under Other Effects, splitting baseline (always-on) from conditional (weapon/school-specific or situational) effects. Each Regular relic panel can instead take a guaranteed relic (Night Lord, remembrance, Collector Signboard and a few misc relics), which fills the panel with that relic's fixed effects.</p>
+        <p data-i18n="meth_build_mode_note">Effect Multipliers mode (a separate, third tab) doesn't compute probability — it lets you enter your actual equipped relics' effects and see the combined Attack Power / Damage Negation multipliers, plus resource stats and any unclassified effects under Other Effects, splitting baseline (always-on) from conditional (weapon/school-specific or situational) effects. Each Regular relic panel can instead take a guaranteed relic (Night Lord, remembrance, Collector Signboard and a few misc relics), which fills the panel with that relic's fixed effects. In MMV/Daybreak, Deep of Night panels can take Daybreak's Deep guaranteed relics, including their fixed curses.</p>
       </section>
 
       <section>
@@ -322,7 +323,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
       <section>
         <h3 data-i18n="meth_h3_daybreak">MMV/Daybreak</h3>
-        <p data-i18n="meth_daybreak_p1">MMV/Daybreak mode models Daybreak 2.1.9 (https://www.nexusmods.com/eldenringnightreign/mods/578). Roll weights in this version are approximate vanilla-peer values. Spell School effects are removed. Exact loot tables and new premade relics are planned for a later update.</p>
+        <p data-i18n="meth_daybreak_p1">MMV/Daybreak mode models Daybreak 2.1.9 (https://www.nexusmods.com/eldenringnightreign/mods/578). Roll weights in this version are approximate vanilla-peer values. Spell School effects are removed. Exact loot tables are planned for a later update. Effect Multipliers can pick Daybreak's named guaranteed relics, including the Deep of Night premades and their curses.</p>
       </section>
 
       <section>
@@ -1544,8 +1545,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       return null;
     }
 
-    // allowFixed: Regular panels only — adds the "Guaranteed relic" dropdown.
-    // Guaranteed relics are never Deep of Night relics.
+    // allowFixed adds the "Guaranteed relic" dropdown. Regular panels always
+    // have it. Deep of Night panels have it only in MMV/Daybreak, which adds
+    // Deep guaranteed relics with fixed curses.
     function createRelicPanel(pool, allowCurse, title, allowFixed) {
       const panel = document.createElement('div');
       panel.className = 'relic-panel';
@@ -1755,11 +1757,16 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
     // English fallbacks for the dropdown's <optgroup> labels (i18n keys are
     // fixed_group_<group>).
     const FIXED_GROUP_LABELS = {
-      boss: 'Boss relics', remembrance: 'Remembrance relics', signboard: 'Collector Signboard', misc: 'Misc',
+      boss: 'Boss relics', remembrance: 'Remembrance relics', character: 'Character related', signboard: 'Collector Signboard', misc: 'Misc',
     };
 
     function activeFixedRelics() {
       return currentFixedRelics().relics.filter(r => !preDLC() || !r.dlc);
+    }
+
+    function fixedRelicsForPanel(panel) {
+      const deep = !!panel.closest('#build-don-relics');
+      return activeFixedRelics().filter(r => !!r.deep === deep);
     }
 
     function fixedRelicById(id) {
@@ -1879,7 +1886,8 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       const sel = panel.querySelector('.fixed-relic-select');
       const list = panel.querySelector('.fixed-relic-effects');
       if (!sel || !list) return;
-      const relic = relicId == null ? null : fixedRelicById(relicId);
+      const wanted = relicId == null ? null : fixedRelicById(relicId);
+      const relic = wanted && fixedRelicsForPanel(panel).some(r => r.id === wanted.id) ? wanted : null;
       const map = document.getElementById('build-map');
       const section = document.getElementById('v3-section');
       if (map && section && panel.contains(map)) section.appendChild(map);
@@ -1897,22 +1905,27 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         sel.insertAdjacentHTML('beforeend', `<option value="${relic.id}">${escapeHtml(fixedRelicLabel(relic))}</option>`);
       }
       sel.value = String(relic.id);
-      relic.effects.forEach((effect, k) => {
+      const appendFixedRow = (effect, k, curse) => {
         const row = document.createElement('div');
-        row.className = 'fixed-effect-row';
-        row.dataset.effectIdx = k;
-        row.dataset.effectName = effect.name;
+        row.className = curse ? 'fixed-effect-row fixed-curse-row' : 'fixed-effect-row';
+        if (!curse) {
+          row.dataset.effectIdx = k;
+          row.dataset.effectName = effect.name;
+        }
         const desc = I18N.effectDesc(effect.name, effect.desc);
-        row.innerHTML = `<div>${escapeHtml(I18N.effectName(effect.name))}</div>` +
+        const label = curse
+          ? `${I18N.t('curse_label', 'Curse:')} ${I18N.effectName(effect.name)}`
+          : I18N.effectName(effect.name);
+        row.innerHTML = `<div>${escapeHtml(label)}</div>` +
           (desc ? `<div class="fixed-effect-desc">${escapeHtml(desc)}</div>` : '');
-        if (effect.mul?.objectives) {
+        if (!curse && effect.mul?.objectives) {
           const countRow = document.createElement('div');
           countRow.className = 'count-row visible objectives';
           countRow.dataset.effectName = effect.name;
           const restored = counts && counts[k] && typeof counts[k] === 'object' ? counts[k] : null;
           renderObjectiveDropdowns(countRow, effect, restored);
           row.append(countRow);
-        } else if (effect.mul?.variableCount) {
+        } else if (!curse && effect.mul?.variableCount) {
           const max = effect.mul.maxCount;
           const restored = counts && counts[k] != null ? parseInt(counts[k]) : NaN;
           const chosen = !isNaN(restored) && restored >= 0 && restored <= max ? restored : 1;
@@ -1929,7 +1942,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           row.append(countRow);
         }
         list.append(row);
-      });
+      };
+      relic.effects.forEach((effect, k) => appendFixedRow(effect, k, false));
+      (relic.curses || []).forEach(curse => appendFixedRow(curse, -1, true));
     }
 
     // Which saved guaranteed-relic selections ({relicId, counts} per panel, or
@@ -1944,12 +1959,14 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       });
     }
 
-    // Re-renders every Regular panel's guaranteed-relic options. A relic can
-    // only be equipped once, so one chosen in another panel is disabled here.
+    // Re-renders every guaranteed-relic dropdown. Regular panels list regular
+    // relics; Daybreak Deep panels list Deep relics. A relic can only be
+    // equipped once, so one chosen in another panel is disabled here.
     function refreshFixedRelicDropdowns() {
-      const sels = [...document.querySelectorAll('#build-regular-relics .fixed-relic-select')];
-      const relics = activeFixedRelics();
+      const sels = [...document.querySelectorAll('#build-regular-relics .fixed-relic-select, #build-don-relics .fixed-relic-select')];
       for (const sel of sels) {
+        const panel = sel.closest('.relic-panel');
+        const relics = fixedRelicsForPanel(panel);
         const cur = sel.value;
         const takenElsewhere = new Set(sels.filter(o => o !== sel && o.value !== '').map(o => o.value));
         let html = `<option value="">${escapeHtml(I18N.t('fixed_relic_none', '— none —'))}</option>`;
@@ -1979,7 +1996,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       }
       for (let i = 1; i <= 3; i++) {
         donContainer.appendChild(createRelicPanel(currentDonData(), true,
-          I18N.t('build_don_relic_label', 'DON Relic') + ' ' + i));
+          I18N.t('build_don_relic_label', 'DON Relic') + ' ' + i, dataVersion === 'daybreak'));
       }
       refreshFixedRelicDropdowns();
     }
@@ -2054,6 +2071,9 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
               const count = effect.mul?.objectives ? readObjectiveCounts(row)
                 : effect.mul?.variableCount ? (parseInt(row?.querySelector('.count-select')?.value) || 0) : 1;
               effects.push(...countedEntries(effect, count, buildMap));
+            });
+            (relic.curses || []).forEach(curse => {
+              effects.push({ name: curse.name, mul: curse.mul, desc: curse.desc });
             });
             return;
           }
@@ -2607,18 +2627,19 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
             slots: [1, 2, 3].map(s => params.get(`d${r}s${s}`)),
             curses: [1, 2, 3].map(s => params.get(`d${r}c${s}`)),
             counts: [1, 2, 3].map(s => readObjectiveParams(params, `d${r}n${s}`) || params.get(`d${r}n${s}`)),
+            fixed: parseFixedPanelParams(params, r, 'd'),
           })),
         },
       };
     }
 
-    // Decodes one Regular panel's guaranteed relic from a share link:
-    // r{n}f=<relicId>, plus r{n}fn{k}=<count> for counted effects (k = 1-based
-    // effect position; a relic has at most 3 effects).
-    function parseFixedPanelParams(params, r) {
-      const raw = params.get(`r${r}f`);
+    // Decodes one panel's guaranteed relic from a share link:
+    // r{n}f / d{n}f =<relicId>, plus r{n}fn{k} / d{n}fn{k}=<count> for counted
+    // effects (k = 1-based effect position; a relic has at most 3 effects).
+    function parseFixedPanelParams(params, r, prefix = 'r') {
+      const raw = params.get(`${prefix}${r}f`);
       const id = raw != null && /^\d+$/.test(raw) ? Number(raw) : null;
-      return { relicId: id, counts: [1, 2, 3].map(k => readObjectiveParams(params, `r${r}fn${k}`) || params.get(`r${r}fn${k}`)) };
+      return { relicId: id, counts: [1, 2, 3].map(k => readObjectiveParams(params, `${prefix}${r}fn${k}`) || params.get(`${prefix}${r}fn${k}`)) };
     }
 
         function applyRestoredBuildPanel(panel, pool, slotKeys, curseKeys, countKeys) {
@@ -2733,7 +2754,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           const panel = regularPanels[i];
           if (!panel) return;
           const id = r.fixed?.relicId;
-          if (id != null && fixedRelicById(id) && !usedFixed.has(id)) {
+          if (id != null && fixedRelicById(id) && !fixedRelicById(id).deep && !usedFixed.has(id)) {
             usedFixed.add(id);
             setPanelFixedRelic(panel, id, r.fixed.counts);
             return;
@@ -2744,8 +2765,17 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         if (restored.build.donIncluded) {
           const donPanels = [...document.getElementById('build-don-relics').querySelectorAll('.relic-panel')];
           restored.build.don.forEach((r, i) => {
-            if (donPanels[i]) applyRestoredBuildPanel(donPanels[i], currentDonData(), r.slots, r.curses, r.counts);
+            const panel = donPanels[i];
+            if (!panel) return;
+            const id = r.fixed?.relicId;
+            if (id != null && fixedRelicById(id)?.deep && !usedFixed.has(id)) {
+              usedFixed.add(id);
+              setPanelFixedRelic(panel, id, r.fixed.counts);
+              return;
+            }
+            applyRestoredBuildPanel(panel, currentDonData(), r.slots, r.curses, r.counts);
           });
+          refreshFixedRelicDropdowns();
         }
       }
     }
@@ -2808,7 +2838,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
           // changed — stale indices would silently read back the wrong effect.
           // Guaranteed relics are stored by ID instead, so the ones still
           // available (base-game relics under Pre-DLC) are carried across.
-          const savedFixed = [...document.querySelectorAll('#build-regular-relics .relic-panel')].map(panel => {
+          const saveFixed = container => [...document.querySelectorAll(`${container} .relic-panel`)].map(panel => {
             const sel = panel.querySelector('.fixed-relic-select');
             if (!sel || sel.value === '') return null;
             const counts = [];
@@ -2818,10 +2848,16 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
             });
             return { relicId: Number(sel.value), counts };
           });
+          const savedFixed = saveFixed('#build-regular-relics');
+          const savedDonFixed = saveFixed('#build-don-relics');
           buildRelicPanels();
-          const kept = survivingFixedSelections(savedFixed, new Set(activeFixedRelics().map(r => r.id)));
+          const activeIds = new Set(activeFixedRelics().map(r => r.id));
+          const kept = survivingFixedSelections(savedFixed, activeIds);
           const panels = [...document.querySelectorAll('#build-regular-relics .relic-panel')];
           kept.forEach((sel, i) => { if (sel && panels[i]) setPanelFixedRelic(panels[i], sel.relicId, sel.counts); });
+          const keptDon = survivingFixedSelections(savedDonFixed, activeIds);
+          const donPanels = [...document.querySelectorAll('#build-don-relics .relic-panel')];
+          keptDon.forEach((sel, i) => { if (sel && donPanels[i]) setPanelFixedRelic(donPanels[i], sel.relicId, sel.counts); });
           refreshFixedRelicDropdowns();
         }
         updateResult();

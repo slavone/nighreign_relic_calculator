@@ -130,6 +130,102 @@ for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCAL
   }
 }
 
+check('Daybreak fixed relics include the 30 new named premades', fixed.relics.length === 114);
+check('vanilla guaranteed relic count stays 84', fixed.relics.filter(r => ![136, 10003, 10004, 10006, 10007, 10008, 10009, 10010,
+  11015, 11016, 12018, 12019, 13010, 13013, 14013, 14014, 15011, 15013, 16010, 16013, 16014,
+  17010, 17013, 18011, 18013, 19012, 19013, 19014, 19062, 19063].includes(r.id)).length === 84);
+
+const NEW_IDS = [136, 10003, 10004, 10006, 10007, 10008, 10009, 10010,
+  11015, 11016, 12018, 12019, 13010, 13013, 14013, 14014, 15011, 15013, 16010, 16013, 16014,
+  17010, 17013, 18011, 18013, 19012, 19013, 19014, 19062, 19063];
+const byFixedId = new Map(fixed.relics.map(r => [r.id, r]));
+for (const id of NEW_IDS) check(`Daybreak premade ${id} is present`, byFixedId.has(id));
+check('unnamed test relics are absent', ![...byFixedId.keys()].some(id => id >= 7900000 && id <= 7900015));
+check('random Deep Grand Scene relics are absent', !fixed.relics.some(r => /Deep Grand/.test(r.name)));
+
+const luminous = byFixedId.get(136);
+check('Polished Luminous Scene is a regular relic', luminous && !luminous.deep && luminous.group === 'misc');
+check('Polished Luminous Scene keeps the Lightning Stake line break',
+  luminous?.effects.some(e => e.name === "Changes compatible armament's incantation to\nLightning Stake at start of expedition"));
+check('Polished Luminous Scene lightning +2 keeps its multiplier',
+  luminous?.effects.find(e => e.name === 'Lightning Attack Power Up +2')?.mul?.value === 1.065);
+
+const tome = byFixedId.get(10010);
+check('Harmonic Tome is a regular Signboard relic', tome && !tome.deep && tome.group === 'signboard');
+check('Harmonic Tome random attack/negation has no stable multiplier',
+  tome?.effects.some(e => e.name === 'Attack Power and Damage Negation Randomly Increased or Decreased' && !e.mul));
+
+const hollows = byFixedId.get(10003);
+check('Hollows Crystal Shard is a Deep Signboard relic with no curses',
+  hollows?.deep === true && hollows.group === 'signboard' && (hollows.curses || []).length === 0);
+const fp1 = hollows?.effects.find(e => e.name === 'Continuous FP Recovery +1');
+check('Continuous FP Recovery +1 is +1 FP every 2s', fp1?.desc === '+1 FP every 2s');
+check('Hollows Crystal Shard FP consumption is the relic-only 0.91× effect',
+  hollows?.effects.find(e => e.id === 8850200)?.mul?.value === 0.91);
+
+const amber = byFixedId.get(10006);
+check('Erdtree Amber is Deep and carries two curses', amber?.deep === true && amber.curses?.length === 2);
+check('Erdtree Amber HP +1 is 1.12× max HP',
+  amber?.effects.find(e => e.name === 'Increased Maximum HP +1')?.mul?.value === 1.12);
+check('Erdtree Amber curses keep their names',
+  JSON.stringify((amber?.curses || []).map(c => c.name)) === JSON.stringify(['Near Death Reduces Max HP', 'Lower Attack When Below Max HP']));
+
+const glass = byFixedId.get(19063);
+check('Night-Hued Glass keeps the game curse name',
+  glass?.curses?.some(c => c.name === 'Max HP Impairs Damage Negation' && c.mul?.value === -0.10));
+check('Night-Hued Glass is a Deep character-related relic', glass?.deep === true && glass.group === 'character');
+check('Daybreak character-specific Deep relics are not remembrance relics',
+  fixed.relics.filter(r => r.deep && NEW_IDS.includes(r.id) && ![10003, 10004, 10006, 10007, 10008, 10009].includes(r.id))
+    .every(r => r.group === 'character'));
+check('vanilla remembrance relics stay remembrance',
+  fixed.relics.filter(r => !r.deep && r.group === 'remembrance').length === 24);
+check('Daybreak fixed groups list Character related',
+  JSON.stringify(fixed.groups) === JSON.stringify(['boss', 'remembrance', 'character', 'signboard', 'misc']));
+check('Character related group label',
+  html.includes("character: 'Character related'"));
+
+const coins = byFixedId.get(11016);
+const wylderArt = coins?.effects.find(e => e.id === 7033301);
+check('special Wylder Art effect keeps the relic name and the base ability multiplier',
+  wylderArt?.name === '[Wylder] Impaired damage negation, improved attack\npower & stamina after Art activation'
+  && wylderArt.mul?.parts?.[0]?.value === 1.2);
+
+const grease = byFixedId.get(10008);
+check('grease melee bonus is conditional 1.2',
+  grease?.effects.find(e => e.name === 'Melee attack power increases after using grease items')?.mul?.value === 1.2);
+check('grease duration has a description and no damage multiplier',
+  !!grease?.effects.find(e => e.name === 'Extended duration of grease items')?.desc
+  && !grease?.effects.find(e => e.name === 'Extended duration of grease items')?.mul);
+
+const revenantFp = findEffect(don, e => String(e.id) === '6500500');
+check('Revenant max FP keeps its description', revenantFp?.desc?.includes('30 stacks'));
+check('Revenant max FP has no stack count', revenantFp && !revenantFp.mul?.variableCount);
+check('Spiritcalling Bell max FP has no stack count',
+  !byFixedId.get(16014)?.effects.find(e => Number(e.id) === 6500500)?.mul?.variableCount);
+
+check('premade-only grease effect stays out of the free-form pools',
+  !findEffect(regular, e => e.name === 'Melee attack power increases after using grease items')
+  && !findEffect(don, e => e.name === 'Melee attack power increases after using grease items'));
+
+check('Deep panels get the guaranteed-relic picker only in Daybreak',
+  /createRelicPanel\(currentDonData\(\), true,[\s\S]{0,160}dataVersion === 'daybreak'/.test(html));
+check('guaranteed dropdowns cover Deep panels',
+  html.includes('#build-don-relics .fixed-relic-select'));
+check('fixed relic totals include curses', html.includes('relic.curses'));
+check('share restore reads Deep guaranteed relics',
+  html.includes("parseFixedPanelParams(params, r, 'd')"));
+{
+  const parseFn = html.match(/function parseFixedPanelParams\([\s\S]*?\n    \}/);
+  check('parseFixedPanelParams is present', !!parseFn);
+  if (parseFn) {
+    const parseFixedPanelParams = new Function('readObjectiveParams', parseFn[0] + '\nreturn parseFixedPanelParams;')(() => null);
+    const deep = parseFixedPanelParams(new URLSearchParams('d1f=10006'), 1, 'd');
+    check('Deep share key d1f decodes the relic id', deep.relicId === 10006);
+    check('Regular share key still ignores a Deep key',
+      parseFixedPanelParams(new URLSearchParams('d1f=10006'), 1).relicId == null);
+  }
+}
+
 check('build map radio exists', html.includes('id="build-map"') && html.includes('value="gh"'));
 const v3Header = html.slice(html.indexOf('id="v3-section"'), html.indexOf('id="build-regular-relics"'));
 check('map radio is not above the relic panels', !v3Header.includes('id="build-map"'));

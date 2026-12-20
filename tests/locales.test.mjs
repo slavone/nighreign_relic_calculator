@@ -29,11 +29,13 @@ function conditionTranslated(loc, en) {
 }
 
 const fixed = JSON.parse(readFileSync(new URL('../data/fixed_relics.json', import.meta.url), 'utf8'));
-const relicNames = [...new Set(fixed.relics.map(r => r.name))];
-const effectNames = [...new Set(fixed.relics.flatMap(r => r.effects.map(e => e.name)))];
-const conditions = [...new Set(fixed.relics.flatMap(r => r.effects.map(e => e.mul?.condition)).filter(Boolean))];
+const daybreakFixed = JSON.parse(readFileSync(new URL('../data/daybreak_data.json', import.meta.url), 'utf8')).fixed;
+const relicEntries = relic => [...(relic.effects || []), ...(relic.curses || [])];
+const relicNames = [...new Set([...fixed.relics, ...daybreakFixed.relics].map(r => r.name))];
+const effectNames = [...new Set([...fixed.relics, ...daybreakFixed.relics].flatMap(r => relicEntries(r).map(e => e.name)))];
+const conditions = [...new Set([...fixed.relics, ...daybreakFixed.relics].flatMap(r => relicEntries(r).map(e => e.mul?.condition || e.mul?.parts?.map(p => p.condition)).flat()).filter(Boolean))];
 const UI_KEYS = ['fixed_relic_label', 'fixed_relic_none', 'fixed_group_boss', 'fixed_group_remembrance',
-  'fixed_group_signboard', 'fixed_group_misc', 'meth_file_antique', 'fixed_relic_select_btn'];
+  'fixed_group_character', 'fixed_group_signboard', 'fixed_group_misc', 'meth_file_antique', 'fixed_relic_select_btn'];
 
 for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCALE_KR__']]) {
   const loc = loadLocale(file, globalName);
@@ -55,6 +57,7 @@ for (const d of [J('relic_data.json'), J('don_relic_data.json')]) {
   (d.curses || []).forEach(addDesc);
 }
 fixed.relics.forEach(r => r.effects.forEach(addDesc));
+daybreakFixed.relics.forEach(r => relicEntries(r).forEach(addDesc));
 // Flat-row templates ({v} = summed value): per-effect ones from
 // effect_multipliers.mjs plus the stat-pool ones hard-coded in index.html.
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -74,7 +77,8 @@ for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCAL
 
 // Sanity: the condition list above really comes from EFFECT_MULTIPLIERS.
 check('conditions on fixed relics are classified conditions',
-  conditions.every(c => Object.values(EFFECT_MULTIPLIERS).some(m => m.condition === c)));
+  conditions.every(c => Object.values(EFFECT_MULTIPLIERS).some(m => m.condition === c)
+    || daybreakFixed.relics.some(r => relicEntries(r).some(e => e.mul?.condition === c || e.mul?.parts?.some(p => p.condition === c)))));
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

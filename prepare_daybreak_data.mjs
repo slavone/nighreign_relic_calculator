@@ -132,7 +132,7 @@ eachEffect(regular, e => {
 eachEffect(don, e => {
   if (String(e.id) === '6500500') {
     e.desc = 'Necromancy activation permanently increases max FP, up to +50% at 30 stacks';
-    e.mul = { tier: 'baseline', bucket: 'resource', stat: 'maxFP', value: 1, variableCount: true, maxCount: 30, additive: true, stepPct: 0.5 / 30, noStack: true };
+    delete e.mul;
   }
 });
 
@@ -245,6 +245,87 @@ for (const relic of fixed.relics) {
   }
 }
 
+// Daybreak's own guaranteed relics. Source rows were resolved from the
+// 2.1.9 regulation (EquipParamAntique → effect tables → AttachEffect names).
+// Deep relics keep their fixed curses. Premade-only effects stay off the
+// free-form pools; their multipliers live on the relic.
+const guaranteedSource = JSON.parse(readFileSync('data/daybreak_guaranteed_source.json', 'utf8'));
+const GUARANTEED_GROUP = {
+  136: 'misc',
+  10003: 'signboard', 10004: 'signboard', 10006: 'signboard', 10007: 'signboard',
+  10008: 'signboard', 10009: 'signboard', 10010: 'signboard',
+};
+const CHARACTER_PREMADE_IDS = new Set([
+  11015, 11016, 12018, 12019, 13010, 13013, 14013, 14014, 15011, 15013, 16010, 16013, 16014,
+  17010, 17013, 18011, 18013, 19012, 19013, 19014, 19062, 19063,
+]);
+const PREMADE_EFFECTS = {
+  8850200: { desc: '0.91× FP consumption', mul: { tier: 'baseline', bucket: 'resource', stat: 'fpConsumption', value: 0.91 } },
+  7006501: { desc: '+1 FP every 2s' },
+  8850051: { desc: '1.12× maximum HP', mul: { tier: 'baseline', bucket: 'resource', stat: 'maxHP', value: 1.12 } },
+  7036010: { desc: 'Restores 3% of max HP on successive attacks' },
+  6030902: { desc: '1.2× melee attack power for 30s after using grease',
+    mul: { tier: 'conditional', special: true, bucket: 'damage', axes: ['universal'], group: 'status', value: 1.2, condition: '30s after using grease' } },
+  6030903: { desc: '+100% grease duration' },
+  6633700: { desc: 'Dormant powers are more likely to offer Smithscript weapons' },
+  320906: { desc: '1.1× weapon-throwing attack damage',
+    mul: { tier: 'conditional', bucket: 'damage', axes: ['universal'], group: 'weapon', value: 1.1, condition: 'Weapon-throwing attacks only' } },
+  7006504: { desc: '1.3× thrown consumable damage',
+    mul: { tier: 'conditional', bucket: 'damage', axes: ['universal'], group: 'weapon', value: 1.3, condition: 'Thrown consumables only' } },
+  8220001: { desc: '0.85× stamina damage while blocking' },
+  8652020: { desc: '0.76× poise damage for 10s after a successful guard' },
+  7006503: { desc: 'Randomly raises or lowers attack power and damage negation' },
+};
+const abilityById = new Map(CHARACTER_ABILITIES.map(ab => [ab.id, ab]));
+const poolById = new Map();
+const poolByName = new Map();
+for (const pool of [regular, don]) {
+  eachEffect(pool, e => {
+    poolById.set(String(e.id), e);
+    poolByName.set(e.name.replace(/\n/g, ' '), e);
+  });
+}
+for (const relic of fixed.relics) {
+  for (const effect of relic.effects) {
+    if (!poolById.has(String(effect.id))) poolById.set(String(effect.id), effect);
+    poolByName.set(effect.name.replace(/\n/g, ' '), effect);
+  }
+}
+const curseById = new Map(don.curses.map(c => [String(c.id), c]));
+
+function enrichEffect(effect) {
+  const out = { id: effect.id, name: effect.name };
+  const premade = PREMADE_EFFECTS[effect.id];
+  const pool = poolById.get(String(effect.id)) || poolByName.get(effect.name.replace(/\n/g, ' '));
+  const ability = abilityById.get(effect.id) || abilityById.get(effect.id - 1);
+  const src = premade || pool || ability;
+  if (src?.desc) out.desc = src.desc;
+  if (src?.mul) out.mul = clone(src.mul);
+  return out;
+}
+function enrichCurse(curse) {
+  const out = { id: curse.id, name: curse.name };
+  const src = curseById.get(String(curse.id));
+  if (src?.desc) out.desc = src.desc;
+  if (src?.mul) out.mul = clone(src.mul);
+  return out;
+}
+
+for (const src of guaranteedSource.relics) {
+  const relic = {
+    id: src.id,
+    name: src.name,
+    group: GUARANTEED_GROUP[src.id] || (CHARACTER_PREMADE_IDS.has(src.id) ? 'character' : null),
+    color: src.color,
+    ...(src.deep && { deep: true }),
+    effects: src.effects.map(enrichEffect),
+  };
+  if (src.curses.length) relic.curses = src.curses.map(enrichCurse);
+  if (!relic.group) throw new Error(`Daybreak premade ${src.id} has no guaranteed-relic group`);
+  fixed.relics.push(relic);
+}
+fixed.groups = ['boss', 'remembrance', 'character', 'signboard', 'misc'];
+
 function charSortKey(name) {
   const m = name.match(/^\[([^\]]+)\]/);
   if (!m) return CHAR_ORDER.length;
@@ -279,6 +360,7 @@ delete don.wTotalPreDLC;
 const output = { regular, don, fixed };
 writeFileSync('data/daybreak_data.json', JSON.stringify(output, null, 2));
 writeFileSync('data/daybreak_data.js', 'window.__DAYBREAK_DATA__ = ' + JSON.stringify(output) + ';\n');
+console.log(`daybreak fixed relics: ${fixed.relics.length}`);
 console.log(`daybreak regular effects: ${regular.groups.reduce((s, g) => s + g.effects.length, 0)}`);
 console.log(`daybreak don effects: ${don.groups.reduce((s, g) => s + g.effects.length, 0)}, curses: ${don.curses.length}`);
 console.log(`wTotals=${regular.wTotals}, wTotal=${don.wTotal}, wCurseTotal=${don.wCurseTotal}`);

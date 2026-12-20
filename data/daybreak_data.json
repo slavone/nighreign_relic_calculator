@@ -7930,18 +7930,7 @@
             "w": 160,
             "wPre": 200,
             "hasCurse": false,
-            "desc": "Necromancy activation permanently increases max FP, up to +50% at 30 stacks",
-            "mul": {
-              "tier": "baseline",
-              "bucket": "resource",
-              "stat": "maxFP",
-              "value": 1,
-              "variableCount": true,
-              "maxCount": 30,
-              "additive": true,
-              "stepPct": 0.016666666666666666,
-              "noStack": true
-            }
+            "desc": "Necromancy activation permanently increases max FP, up to +50% at 30 stacks"
           },
           {
             "id": "7220100",
@@ -10676,6 +10665,7 @@
     "groups": [
       "boss",
       "remembrance",
+      "character",
       "signboard",
       "misc"
     ],
@@ -13655,6 +13645,1586 @@
                   "value": 20
                 }
               ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 136,
+        "name": "Polished Luminous Scene",
+        "group": "misc",
+        "color": 2,
+        "effects": [
+          {
+            "id": 7370901,
+            "name": "Changes compatible armament's incantation to\nLightning Stake at start of expedition",
+            "desc": "Changes compatible armament's incantation to Lightning Stake at start of expedition"
+          },
+          {
+            "id": 7001702,
+            "name": "Lightning Attack Power Up +2",
+            "desc": "1.065× lightning damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "lightning"
+              ],
+              "value": 1.065
+            }
+          }
+        ]
+      },
+      {
+        "id": 10003,
+        "name": "Hollows Crystal Shard",
+        "group": "signboard",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7006501,
+            "name": "Continuous FP Recovery +1",
+            "desc": "+1 FP every 2s"
+          },
+          {
+            "id": 6611302,
+            "name": "Improved Sorceries and Incantations +2",
+            "desc": "1.12× sorcery and incantation damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "categories": [
+                "sorcery",
+                "incantation"
+              ],
+              "value": 1.12
+            }
+          },
+          {
+            "id": 8850200,
+            "name": "Reduced FP Consumption",
+            "desc": "0.91× FP consumption",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "fpConsumption",
+              "value": 0.91
+            }
+          }
+        ]
+      },
+      {
+        "id": 10004,
+        "name": "Beast Tablet",
+        "group": "signboard",
+        "color": 3,
+        "deep": true,
+        "effects": [
+          {
+            "id": 8220001,
+            "name": "Improved Guarding Ability",
+            "desc": "0.85× stamina damage while blocking"
+          },
+          {
+            "id": 6040101,
+            "name": "Improved Guard Counters +2",
+            "desc": "1.29× guard counter damage",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "physical"
+              ],
+              "group": "hitType",
+              "value": 1.29,
+              "condition": "On guard counters"
+            }
+          },
+          {
+            "id": 8652020,
+            "name": "Successful Guarding Ups Poise",
+            "desc": "0.76× poise damage for 10s after a successful guard"
+          }
+        ],
+        "curses": [
+          {
+            "id": 6850800,
+            "name": "Repeated Evasions Lower Damage Negation",
+            "desc": "−23%/−35% damage negation for 15s on repeated rolls",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "negation",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": -0.35,
+              "condition": "15s after repeated evasions (escalates from −23% to −35%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": 10006,
+        "name": "Erdtree Amber",
+        "group": "signboard",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 8850051,
+            "name": "Increased Maximum HP +1",
+            "desc": "1.12× maximum HP",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "maxHP",
+              "value": 1.12
+            }
+          },
+          {
+            "id": 7036010,
+            "name": "HP Restoration upon Successive Attacks",
+            "desc": "Restores 3% of max HP on successive attacks"
+          },
+          {
+            "id": 6005601,
+            "name": "Partial HP Restoration upon Post-Damage Attacks +2"
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851700,
+            "name": "Near Death Reduces Max HP",
+            "desc": "0.75× max HP for 60s after being downed",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "resource",
+              "stat": "maxHP",
+              "group": "status",
+              "value": 0.75,
+              "condition": "60s after being downed"
+            }
+          },
+          {
+            "id": 6851200,
+            "name": "Lower Attack When Below Max HP",
+            "desc": "0.915× damage when HP below 85%",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 0.915,
+              "condition": "While HP is below 85%"
+            }
+          }
+        ]
+      },
+      {
+        "id": 10007,
+        "name": "Sweet-Smelling Dreambrew",
+        "group": "signboard",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6633600,
+            "name": "Dormant Power Helps Discover Perfume Bottles",
+            "desc": "Dormant Power Helps Discover Perfume Bottles"
+          },
+          {
+            "id": 6043100,
+            "name": "Improved Perfuming Arts +1",
+            "desc": "1.1× perfume bottle attack power",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "weapon",
+              "value": 1.1,
+              "condition": "Perfume bottle attacks only"
+            }
+          },
+          {
+            "id": 6610802,
+            "name": "Improved Affinity Attack Power +2",
+            "desc": "1.1× magic/fire/lightning/holy damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "magic",
+                "fire",
+                "lightning",
+                "holy"
+              ],
+              "value": 1.1
+            }
+          }
+        ]
+      },
+      {
+        "id": 10008,
+        "name": "Grease-Laden Syrup",
+        "group": "signboard",
+        "color": 3,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6030902,
+            "name": "Melee attack power increases after using grease items",
+            "desc": "1.2× melee attack power for 30s after using grease",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.2,
+              "condition": "30s after using grease"
+            }
+          },
+          {
+            "id": 6030903,
+            "name": "Extended duration of grease items",
+            "desc": "+100% grease duration"
+          },
+          {
+            "id": 7035801,
+            "name": "Boosts Attack Power of Added Affinity Attacks",
+            "desc": "1.1× elemental damage on weapons (not sorceries/incantations)",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "magic",
+                "fire",
+                "lightning",
+                "holy"
+              ],
+              "group": "weapon",
+              "value": 1.1,
+              "condition": "Elemental damage on weapons only (not spells)"
+            }
+          }
+        ]
+      },
+      {
+        "id": 10009,
+        "name": "Smithscript Stone",
+        "group": "signboard",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6633700,
+            "name": "More Likely To Discover Smithscript Arsenal",
+            "desc": "Dormant powers are more likely to offer Smithscript weapons"
+          },
+          {
+            "id": 320906,
+            "name": "Enhances weapon-throwing attacks",
+            "desc": "1.1× weapon-throwing attack damage",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "weapon",
+              "value": 1.1,
+              "condition": "Weapon-throwing attacks only"
+            }
+          },
+          {
+            "id": 7006504,
+            "name": "Improved Thrown Consumables",
+            "desc": "1.3× thrown consumable damage",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "weapon",
+              "value": 1.3,
+              "condition": "Thrown consumables only"
+            }
+          }
+        ]
+      },
+      {
+        "id": 10010,
+        "name": "Harmonic Tome",
+        "group": "signboard",
+        "color": 2,
+        "effects": [
+          {
+            "id": 7006602,
+            "name": "Improved Melee Attack Power",
+            "desc": "1.05× all attack power (weapon and skills)",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "value": 1.05,
+              "noStack": true
+            }
+          },
+          {
+            "id": 7006701,
+            "name": "Improved Skill Attack Power",
+            "desc": "1.15× weapon skill damage",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "hitType",
+              "value": 1.15,
+              "condition": "Weapon skills only",
+              "noStack": true
+            }
+          },
+          {
+            "id": 7006503,
+            "name": "Attack Power and Damage Negation Randomly Increased or Decreased",
+            "desc": "Randomly raises or lowers attack power and damage negation"
+          }
+        ]
+      },
+      {
+        "id": 11015,
+        "name": "Torn-Out Paper Scrap",
+        "group": "character",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500000,
+            "name": "[Wylder] Character Skill inflicts Blood Loss"
+          },
+          {
+            "id": 7033501,
+            "name": "[Wylder] Improved attack power\nwhen Character Skill is activated",
+            "desc": "+10% attack power for 10s after using grapple",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.1,
+              "condition": "10s after using grapple",
+              "noStack": true
+            }
+          },
+          {
+            "id": 7000804,
+            "name": "Character Skill Cooldown Reduction +5",
+            "desc": "0.825× skill cooldown",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "cooldown",
+              "value": 0.825
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851700,
+            "name": "Near Death Reduces Max HP",
+            "desc": "0.75× max HP for 60s after being downed",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "resource",
+              "stat": "maxHP",
+              "group": "status",
+              "value": 0.75,
+              "condition": "60s after being downed"
+            }
+          }
+        ]
+      },
+      {
+        "id": 11016,
+        "name": "Faded Iron Coins",
+        "group": "character",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7032501,
+            "name": "[Wylder] Improved attack power when ability is\nactivated",
+            "desc": "+50% attack power for 20s after triggering Sixth Sense",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.5,
+              "condition": "20s after triggering Sixth Sense",
+              "noStack": true
+            }
+          },
+          {
+            "id": 7033301,
+            "name": "[Wylder] Impaired damage negation, improved attack\npower & stamina after Art activation",
+            "desc": "+20% attack power, +20% max stamina, +20% damage taken for 40s after using ult",
+            "mul": {
+              "noStack": true,
+              "parts": [
+                {
+                  "tier": "conditional",
+                  "special": true,
+                  "bucket": "damage",
+                  "axes": [
+                    "universal"
+                  ],
+                  "group": "status",
+                  "value": 1.2,
+                  "condition": "40s after using ult"
+                },
+                {
+                  "tier": "conditional",
+                  "special": true,
+                  "bucket": "negation",
+                  "axes": [
+                    "universal"
+                  ],
+                  "group": "status",
+                  "value": -0.2,
+                  "condition": "40s after using ult"
+                },
+                {
+                  "tier": "conditional",
+                  "bucket": "resource",
+                  "stat": "maxStamina",
+                  "group": "status",
+                  "value": 1.2,
+                  "condition": "40s after using ult"
+                }
+              ]
+            }
+          },
+          {
+            "id": 6005600,
+            "name": "Partial HP Restoration upon Post-Damage Attacks +1"
+          }
+        ],
+        "curses": [
+          {
+            "id": 6850600,
+            "name": "Increased Stamina Consumption of Attacks",
+            "desc": "+13% stamina consumption of weapons"
+          }
+        ]
+      },
+      {
+        "id": 12018,
+        "name": "Second Volume",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7011101,
+            "name": "[Guardian] Restores allies' HP when Character Skill\nis used",
+            "desc": "Heal nearby allies for 15% of max HP when using whirlwind"
+          },
+          {
+            "id": 7011401,
+            "name": "[Guardian] Damage negation for allies improved when\nusing Ultimate Art",
+            "desc": "-90% damage taken (1 hit) for 60s for nearby allies, -20% damage taken for 30s for self when using ult"
+          },
+          {
+            "id": 6611102,
+            "name": "Improved Affinity Damage Negation +2",
+            "desc": "+12% magic/fire/lightning/holy damage negation",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "negation",
+              "axes": [
+                "magic",
+                "fire",
+                "lightning",
+                "holy"
+              ],
+              "value": 0.12
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851200,
+            "name": "Lower Attack When Below Max HP",
+            "desc": "0.915× damage when HP below 85%",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 0.915,
+              "condition": "While HP is below 85%"
+            }
+          }
+        ]
+      },
+      {
+        "id": 12019,
+        "name": "Eerie Charm",
+        "group": "character",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7011301,
+            "name": "[Guardian] Become the target of enemy aggression\nwhen ability is activated",
+            "desc": "+600 targeting priority while holding Steel Guard"
+          },
+          {
+            "id": 7030700,
+            "name": "Draw enemy attention while guarding"
+          },
+          {
+            "id": 6040100,
+            "name": "Improved Guard Counters +1",
+            "desc": "1.25× guard counter damage",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "physical"
+              ],
+              "group": "hitType",
+              "value": 1.25,
+              "condition": "On guard counters"
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6820400,
+            "name": "Taking Damage Causes Madness Buildup",
+            "desc": "Taking damage inflicts 40 madness buildup",
+            "mul": {
+              "tier": "flat",
+              "value": 40,
+              "template": "Taking damage inflicts {v} madness buildup"
+            }
+          }
+        ]
+      },
+      {
+        "id": 13010,
+        "name": "Traitor's Letter",
+        "group": "character",
+        "color": 3,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6642100,
+            "name": "[Ironeye] Improved Vigor and Strength, Reduced Dexterity"
+          },
+          {
+            "id": 7037201,
+            "name": "[Ironeye] Increased Character Skill cooldown; melee attack\npower increases over time but resets on taking damage",
+            "desc": "+50% character skill cooldown, attack power +3% every 10s (max 10 stacks), resets on taking damage",
+            "mul": {
+              "noStack": true,
+              "variableCount": true,
+              "maxCount": 10,
+              "parts": [
+                {
+                  "tier": "baseline",
+                  "bucket": "resource",
+                  "stat": "cooldown",
+                  "value": 1.5
+                },
+                {
+                  "counted": true,
+                  "tier": "baseline",
+                  "bucket": "damage",
+                  "axes": [
+                    "universal"
+                  ],
+                  "value": 1.03
+                }
+              ]
+            }
+          },
+          {
+            "id": 7100110,
+            "name": "Stamina Recovery upon Landing Attacks +1",
+            "desc": "Restores 3 stamina on successive attacks"
+          }
+        ],
+        "curses": [
+          {
+            "id": 6850800,
+            "name": "Repeated Evasions Lower Damage Negation",
+            "desc": "−23%/−35% damage negation for 15s on repeated rolls",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "negation",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": -0.35,
+              "condition": "15s after repeated evasions (escalates from −23% to −35%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": 13013,
+        "name": "Fine Arrowhead",
+        "group": "character",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7280101,
+            "name": "[Ironeye] Defeating enemies permanently ups item discovery\nfor self and allies",
+            "desc": "+1 item discovery for self and allies per enemy killed (max 100)"
+          },
+          {
+            "id": 6500200,
+            "name": "[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies"
+          },
+          {
+            "id": 6260001,
+            "name": "Attack power up when facing poison-afflicted enemy +2",
+            "desc": "1.2× damage vs poison-afflicted targets",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.2,
+              "condition": "vs poison-afflicted enemies"
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851300,
+            "name": "Poison Buildup When Below Max HP",
+            "desc": "2 poison buildup per 0.22s when HP below 85%",
+            "mul": {
+              "tier": "flat",
+              "value": 2,
+              "template": "{v} poison buildup per 0.22s",
+              "condition": "While HP is below 85%"
+            }
+          }
+        ]
+      },
+      {
+        "id": 14013,
+        "name": "Virtous Thief's Key",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7033001,
+            "name": "[Duchess] Art duration extended but only affects self;\nsuccessive attacks boost attack power during Art",
+            "desc": "Ult lasts 25s and affects only self; successive attacks raise attack power to 9% / 23% / 48%",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "value": 1.09,
+              "variableCount": true,
+              "maxCount": 3,
+              "stepValues": [
+                1.09,
+                1.128440366972477,
+                1.2032520325203253
+              ],
+              "noStack": true
+            }
+          },
+          {
+            "id": 7036010,
+            "name": "HP Restoration upon Successive Attacks",
+            "desc": "Restores 3% of max HP on successive attacks"
+          },
+          {
+            "id": 6090000,
+            "name": "Defeating enemies fills more of the Art gauge +1"
+          }
+        ],
+        "curses": [
+          {
+            "id": 6850700,
+            "name": "Reduced Damage Negation After Evading",
+            "desc": "−45% damage negation right after rolling",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "negation",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": -0.45,
+              "condition": "Right after evading"
+            }
+          }
+        ]
+      },
+      {
+        "id": 14014,
+        "name": "Pita Bread",
+        "group": "character",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500300,
+            "name": "[Duchess] Use Character Skill for Brief Invulnerability"
+          },
+          {
+            "id": 7033101,
+            "name": "[Duchess] Character Skill increases enemies' vulnerability\nto stance breaking",
+            "desc": "Restage increases stance damage taken by affected enemies by 30% for 6s"
+          },
+          {
+            "id": 6610400,
+            "name": "Increased Maximum HP",
+            "desc": "1.1× maximum HP",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "maxHP",
+              "value": 1.1
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851500,
+            "name": "Max HP Reduces Attack Power",
+            "desc": "−8.5% attack power at max HP",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 0.915,
+              "condition": "While at max HP"
+            }
+          }
+        ]
+      },
+      {
+        "id": 15011,
+        "name": "Weathervane's Words",
+        "group": "character",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500400,
+            "name": "[Raider] Hit With Character Skill to Reduce Enemy Attack Power"
+          },
+          {
+            "id": 7031401,
+            "name": "[Raider] Permanently increase attack power when\nperforming Character Skill's final attack",
+            "desc": "+3% attack power permanently when using charged Retaliate (max 10 stacks)",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "value": 1.03,
+              "variableCount": true,
+              "maxCount": 10,
+              "noStack": true
+            }
+          },
+          {
+            "id": 7040001,
+            "name": "Improved Initial Standard Attack +1",
+            "desc": "1.175× damage on the first light attack",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "physical"
+              ],
+              "group": "hitType",
+              "value": 1.175,
+              "condition": "First light attack only"
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6840000,
+            "name": "Reduced Rune Acquisition",
+            "desc": "0.9× rune gain",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "runeGain",
+              "value": 0.9
+            }
+          }
+        ]
+      },
+      {
+        "id": 15013,
+        "name": "Double Sided Coin",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7031501,
+            "name": "[Raider] Character Skill damage up, damage negation\nimpaired during use",
+            "desc": "+50%/+100% (regular/charged) Retaliate damage, +30% damage taken during Retaliate"
+          },
+          {
+            "id": 7001004,
+            "name": "Poise +5",
+            "desc": "0.7× incoming poise damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "poiseDamageTaken",
+              "value": 0.7
+            }
+          },
+          {
+            "id": 7000802,
+            "name": "Character Skill Cooldown Reduction +3",
+            "desc": "0.9× skill cooldown",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "cooldown",
+              "value": 0.9
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6830400,
+            "name": "Reduced Vigor and Arcane",
+            "desc": "−3 Vigor and Arcane (−60 HP)",
+            "mul": {
+              "tier": "flat",
+              "pools": [
+                {
+                  "pool": "vigor",
+                  "value": -60
+                },
+                {
+                  "pool": "arcane",
+                  "value": -3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 16010,
+        "name": "Blade of Night Fragment",
+        "group": "character",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7220101,
+            "name": "[Revenant] Summoning family imbues weapon with ghostflame",
+            "desc": "Summoning grants righthand weapon +50 magic damage, +40 frostbite buildup for 20s"
+          },
+          {
+            "id": 7006601,
+            "name": "Improved Melee Attack Power",
+            "desc": "1.05× all attack power (weapon and skills)",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "value": 1.05,
+              "noStack": true
+            }
+          },
+          {
+            "id": 7035800,
+            "name": "Boosts Attack Power of Added Affinity Attacks",
+            "desc": "1.1× elemental damage on weapons (not sorceries/incantations)",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "magic",
+                "fire",
+                "lightning",
+                "holy"
+              ],
+              "group": "weapon",
+              "value": 1.1,
+              "condition": "Elemental damage on weapons only (not spells)"
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6840200,
+            "name": "Ultimate Art Charging Impaired",
+            "desc": "0.85× ultimate gauge gain",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "ultimateCharge",
+              "value": 0.85
+            }
+          }
+        ]
+      },
+      {
+        "id": 16013,
+        "name": "Dried Droplet",
+        "group": "character",
+        "color": 3,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6645000,
+            "name": "[Revenant] Improved Vigor and Endurance, Reduced Mind"
+          },
+          {
+            "id": 7220201,
+            "name": "[Revenant] Damage taken during Art improves attack power\nand restores FP",
+            "desc": "Taking damage during ult restores 25% of max FP and increases attack power by 10% for 30s",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.1,
+              "condition": "30s after taking damage during ult",
+              "noStack": true
+            }
+          },
+          {
+            "id": 7032202,
+            "name": "Taking attacks improves attack power +2",
+            "desc": "1.2× damage for 10s after taking a hit",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.2,
+              "condition": "10s after taking a hit",
+              "noStack": true
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851700,
+            "name": "Near Death Reduces Max HP",
+            "desc": "0.75× max HP for 60s after being downed",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "resource",
+              "stat": "maxHP",
+              "group": "status",
+              "value": 0.75,
+              "condition": "60s after being downed"
+            }
+          }
+        ]
+      },
+      {
+        "id": 16014,
+        "name": "Spiritcalling Bell",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500500,
+            "name": "[Revenant] Increased Max FP upon Ability Activation",
+            "desc": "Necromancy activation permanently increases max FP, up to +50% at 30 stacks"
+          },
+          {
+            "id": 7220211,
+            "name": "[Revenant] Art activation fully summons family",
+            "desc": "Ult summons all three spirits and grants them immortality for the ult duration"
+          },
+          {
+            "id": 6611202,
+            "name": "Improved Sorceries and Incantations +2",
+            "desc": "1.12× sorcery and incantation damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "categories": [
+                "sorcery",
+                "incantation"
+              ],
+              "value": 1.12
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851701,
+            "name": "Near Death Reduces Attack Power",
+            "desc": "−30% attack power for 60s after being revived from near death",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 0.7,
+              "condition": "60s after revival from near death"
+            }
+          }
+        ]
+      },
+      {
+        "id": 17010,
+        "name": "Night Shard",
+        "group": "character",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500600,
+            "name": "[Recluse] Collect Affinity Residues to Negate Affinity"
+          },
+          {
+            "id": 7034201,
+            "name": "[Recluse] Strengthens Magic Cocktails but\nincreases spell FP consumption",
+            "desc": "+25% cocktail damage, +50% spell FP cost, and enhanced non-damaging cocktails",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "fpConsumption",
+              "value": 1.5,
+              "noStack": true
+            }
+          },
+          {
+            "id": 7006400,
+            "name": "Extended Spell Duration",
+            "desc": "+50% spell duration"
+          }
+        ],
+        "curses": [
+          {
+            "id": 6850200,
+            "name": "All Resistances Down",
+            "desc": "−80 all status resistances",
+            "mul": {
+              "tier": "flat",
+              "value": -80,
+              "template": "{v} all status resistances"
+            }
+          }
+        ]
+      },
+      {
+        "id": 17013,
+        "name": "Ragged Doll",
+        "group": "character",
+        "color": 3,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6646000,
+            "name": "[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith"
+          },
+          {
+            "id": 7034301,
+            "name": "[Recluse] Extends duration of blood sigils",
+            "desc": "Ult duration increased to 20s"
+          },
+          {
+            "id": 6001501,
+            "name": "Magic Attack Power Up +4",
+            "desc": "1.12× magic damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "magic"
+              ],
+              "value": 1.12
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6820600,
+            "name": "Taking Damage Causes Death Buildup",
+            "desc": "Taking damage inflicts 32 death blight buildup",
+            "mul": {
+              "tier": "flat",
+              "value": 32,
+              "template": "Taking damage inflicts {v} death blight buildup"
+            }
+          }
+        ]
+      },
+      {
+        "id": 18011,
+        "name": "Golden Shell",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500700,
+            "name": "[Executor] Slowly Restore HP upon Ability Activation"
+          },
+          {
+            "id": 7034801,
+            "name": "[Executor] Improves effect of ability but lowers\nresistance to status ailments",
+            "desc": "Tenacity increases attack power by an additional 5%, -80 resistance to all status",
+            "mul": {
+              "noStack": true,
+              "parts": [
+                {
+                  "tier": "conditional",
+                  "special": true,
+                  "bucket": "damage",
+                  "axes": [
+                    "universal"
+                  ],
+                  "group": "status",
+                  "value": 1.05,
+                  "condition": "While Tenacity is active"
+                },
+                {
+                  "tier": "flat",
+                  "value": -80,
+                  "template": "{v} all status resistances"
+                }
+              ]
+            }
+          },
+          {
+            "id": 6611002,
+            "name": "Improved Physical Damage Negation +2",
+            "desc": "+12% physical damage negation",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "negation",
+              "axes": [
+                "physical"
+              ],
+              "value": 0.12
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851400,
+            "name": "Rot Buildup When Below Max HP",
+            "desc": "2 rot buildup per 0.24s when HP below 85%",
+            "mul": {
+              "tier": "flat",
+              "value": 2,
+              "template": "{v} rot buildup per 0.24s",
+              "condition": "While HP is below 85%"
+            }
+          }
+        ]
+      },
+      {
+        "id": 18013,
+        "name": "Seal of Grace",
+        "group": "character",
+        "color": 3,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6647000,
+            "name": "[Executor] Improved Vigor and Endurance, Reduced Arcane"
+          },
+          {
+            "id": 7034901,
+            "name": "[Executor] Attack power up while Ultimate Art is\nactive",
+            "desc": "+20% ult damage",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.2,
+              "condition": "While Ultimate Art is active",
+              "noStack": true
+            }
+          },
+          {
+            "id": 7000904,
+            "name": "Ultimate Art Charge +5",
+            "desc": "1.175× ultimate gauge gain from all sources",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "ultimateCharge",
+              "value": 1.175
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6850800,
+            "name": "Repeated Evasions Lower Damage Negation",
+            "desc": "−23%/−35% damage negation for 15s on repeated rolls",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "negation",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": -0.35,
+              "condition": "15s after repeated evasions (escalates from −23% to −35%)"
+            }
+          }
+        ]
+      },
+      {
+        "id": 19012,
+        "name": "Headband of the Golden Ones",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500800,
+            "name": "[Scholar] Reduced FP consumption when using Character Skill on self"
+          },
+          {
+            "id": 7036601,
+            "name": "[Scholar] Shockwave from Character Skill's shield greatly but briefly\nlowers enemy damage negation",
+            "desc": "Bubble parry causes hit enemies to take +50% damage for 5s"
+          },
+          {
+            "id": 6610801,
+            "name": "Improved Affinity Attack Power +1",
+            "desc": "1.08× magic/fire/lightning/holy damage",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "damage",
+              "axes": [
+                "magic",
+                "fire",
+                "lightning",
+                "holy"
+              ],
+              "value": 1.08
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851100,
+            "name": "Madness Buildup for Flask Usages",
+            "desc": "6 madness buildup every 0.1s while drinking flask"
+          }
+        ]
+      },
+      {
+        "id": 19013,
+        "name": "Vassal's Journal",
+        "group": "character",
+        "color": 0,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7036701,
+            "name": "[Scholar] Ailments cause increased damage for targets\nthreaded by Ultimate Art",
+            "desc": "+30% status damage taken by enemies threaded by ult"
+          },
+          {
+            "id": 6260301,
+            "name": "Attack power up when facing scarlet rot-afflicted enemy +2",
+            "desc": "1.2× damage vs rot-afflicted targets",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.2,
+              "condition": "vs rot-afflicted enemies"
+            }
+          },
+          {
+            "id": 6260401,
+            "name": "Attack power up when facing frostbite-afflicted enemy +2",
+            "desc": "1.2× damage vs frostbite-afflicted targets",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "damage",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 1.2,
+              "condition": "vs frostbite-afflicted enemies"
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6820100,
+            "name": "Taking Damage Causes Rot Buildup",
+            "desc": "Taking damage inflicts 44 rot buildup",
+            "mul": {
+              "tier": "flat",
+              "value": 44,
+              "template": "Taking damage inflicts {v} rot buildup"
+            }
+          },
+          {
+            "id": 6850200,
+            "name": "All Resistances Down",
+            "desc": "−80 all status resistances",
+            "mul": {
+              "tier": "flat",
+              "value": -80,
+              "template": "{v} all status resistances"
+            }
+          }
+        ]
+      },
+      {
+        "id": 19014,
+        "name": "Occult Whetblade",
+        "group": "character",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7036710,
+            "name": "[Scholar] Precise feints on signature moveset parry enemy attacks",
+            "desc": "Grants parry frames to (heavy) thrusting sword feint attacks"
+          },
+          {
+            "id": 6160001,
+            "name": "HP Restoration upon Thrusting Counterattack +2",
+            "desc": "Heal 4% of max HP on thrusting counter"
+          },
+          {
+            "id": 7040202,
+            "name": "Improved Critical Hits +1",
+            "desc": "1.23× critical hit damage",
+            "mul": {
+              "tier": "conditional",
+              "bucket": "damage",
+              "axes": [
+                "physical"
+              ],
+              "group": "hitType",
+              "value": 1.23,
+              "condition": "On critical hits"
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6840100,
+            "name": "Reduced Flask HP Restoration",
+            "desc": "0.85× HP from flasks",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "flaskHeal",
+              "value": 0.85
+            }
+          },
+          {
+            "id": 6840000,
+            "name": "Reduced Rune Acquisition",
+            "desc": "0.9× rune gain",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "runeGain",
+              "value": 0.9
+            }
+          }
+        ]
+      },
+      {
+        "id": 19062,
+        "name": "Bundled Paper",
+        "group": "character",
+        "color": 1,
+        "deep": true,
+        "effects": [
+          {
+            "id": 6500900,
+            "name": "[Undertaker] Executing Art readies Character Skill"
+          },
+          {
+            "id": 7037401,
+            "name": "[Undertaker] Activating enhanced Character Skill\npermanently increases maximum stamina",
+            "desc": "+4% max stamina permanently when using charged Trance (max 10 stacks)",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "maxStamina",
+              "value": 1.04,
+              "variableCount": true,
+              "maxCount": 10,
+              "noStack": true
+            }
+          },
+          {
+            "id": 6610600,
+            "name": "Increased Maximum Stamina",
+            "desc": "1.12× maximum stamina",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "maxStamina",
+              "value": 1.12
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6830400,
+            "name": "Reduced Vigor and Arcane",
+            "desc": "−3 Vigor and Arcane (−60 HP)",
+            "mul": {
+              "tier": "flat",
+              "pools": [
+                {
+                  "pool": "vigor",
+                  "value": -60
+                },
+                {
+                  "pool": "arcane",
+                  "value": -3
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": 19063,
+        "name": "Night-Hued Glass",
+        "group": "character",
+        "color": 2,
+        "deep": true,
+        "effects": [
+          {
+            "id": 7037501,
+            "name": "[Undertaker] Landing charged spell improves damage negation and poise",
+            "desc": "-35% damage taken and infinite poise for 10s after landing charged spell",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "negation",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": 0.35,
+              "condition": "10s after landing charged spell",
+              "noStack": true
+            }
+          },
+          {
+            "id": 6633100,
+            "name": "Dormant Power Helps Discover Sacred Seals"
+          },
+          {
+            "id": 6610702,
+            "name": "Reduced FP Consumption +2",
+            "desc": "0.84× FP consumption",
+            "mul": {
+              "tier": "baseline",
+              "bucket": "resource",
+              "stat": "fpConsumption",
+              "value": 0.84
+            }
+          }
+        ],
+        "curses": [
+          {
+            "id": 6851000,
+            "name": "Max HP Impairs Damage Negation",
+            "desc": "+10% damage taken at max HP",
+            "mul": {
+              "tier": "conditional",
+              "special": true,
+              "bucket": "negation",
+              "axes": [
+                "universal"
+              ],
+              "group": "status",
+              "value": -0.1,
+              "condition": "While at max HP"
             }
           }
         ]

@@ -1,0 +1,762 @@
+{
+  "relics": [
+    {
+      "id": 136,
+      "name": "Polished Luminous Scene",
+      "color": 2,
+      "deep": false,
+      "effects": [
+        {
+          "id": 7370901,
+          "name": "Changes compatible armament's incantation to\nLightning Stake at start of expedition"
+        },
+        {
+          "id": 7001702,
+          "name": "Lightning Attack Power Up +2"
+        }
+      ],
+      "curses": []
+    },
+    {
+      "id": 10003,
+      "name": "Hollows Crystal Shard",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7006501,
+          "name": "Continuous FP Recovery +1"
+        },
+        {
+          "id": 6611302,
+          "name": "Improved Sorceries and Incantations +2"
+        },
+        {
+          "id": 8850200,
+          "name": "Reduced FP Consumption"
+        }
+      ],
+      "curses": []
+    },
+    {
+      "id": 10004,
+      "name": "Beast Tablet",
+      "color": 3,
+      "deep": true,
+      "effects": [
+        {
+          "id": 8220001,
+          "name": "Improved Guarding Ability"
+        },
+        {
+          "id": 6040101,
+          "name": "Improved Guard Counters +2"
+        },
+        {
+          "id": 8652020,
+          "name": "Successful Guarding Ups Poise"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6850800,
+          "name": "Repeated Evasions Lower Damage Negation"
+        }
+      ]
+    },
+    {
+      "id": 10006,
+      "name": "Erdtree Amber",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 8850051,
+          "name": "Increased Maximum HP +1"
+        },
+        {
+          "id": 7036010,
+          "name": "HP Restoration upon Successive Attacks"
+        },
+        {
+          "id": 6005601,
+          "name": "Partial HP Restoration upon Post-Damage Attacks +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851700,
+          "name": "Near Death Reduces Max HP"
+        },
+        {
+          "id": 6851200,
+          "name": "Lower Attack When Below Max HP"
+        }
+      ]
+    },
+    {
+      "id": 10007,
+      "name": "Sweet-Smelling Dreambrew",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6633600,
+          "name": "Dormant Power Helps Discover Perfume Bottles"
+        },
+        {
+          "id": 6043100,
+          "name": "Improved Perfuming Arts +1"
+        },
+        {
+          "id": 6610802,
+          "name": "Improved Affinity Attack Power +2"
+        }
+      ],
+      "curses": []
+    },
+    {
+      "id": 10008,
+      "name": "Grease-Laden Syrup",
+      "color": 3,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6030902,
+          "name": "Melee attack power increases after using grease items"
+        },
+        {
+          "id": 6030903,
+          "name": "Extended duration of grease items"
+        },
+        {
+          "id": 7035801,
+          "name": "Boosts Attack Power of Added Affinity Attacks"
+        }
+      ],
+      "curses": []
+    },
+    {
+      "id": 10009,
+      "name": "Smithscript Stone",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6633700,
+          "name": "More Likely To Discover Smithscript Arsenal"
+        },
+        {
+          "id": 320906,
+          "name": "Enhances weapon-throwing attacks"
+        },
+        {
+          "id": 7006504,
+          "name": "Improved Thrown Consumables"
+        }
+      ],
+      "curses": []
+    },
+    {
+      "id": 10010,
+      "name": "Harmonic Tome",
+      "color": 2,
+      "deep": false,
+      "effects": [
+        {
+          "id": 7006602,
+          "name": "Improved Melee Attack Power"
+        },
+        {
+          "id": 7006701,
+          "name": "Improved Skill Attack Power"
+        },
+        {
+          "id": 7006503,
+          "name": "Attack Power and Damage Negation Randomly Increased or Decreased"
+        }
+      ],
+      "curses": []
+    },
+    {
+      "id": 11015,
+      "name": "Torn-Out Paper Scrap",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500000,
+          "name": "[Wylder] Character Skill inflicts Blood Loss"
+        },
+        {
+          "id": 7033501,
+          "name": "[Wylder] Improved attack power\nwhen Character Skill is activated"
+        },
+        {
+          "id": 7000804,
+          "name": "Character Skill Cooldown Reduction +5"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851700,
+          "name": "Near Death Reduces Max HP"
+        }
+      ]
+    },
+    {
+      "id": 11016,
+      "name": "Faded Iron Coins",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7032501,
+          "name": "[Wylder] Improved attack power when ability is\nactivated"
+        },
+        {
+          "id": 7033301,
+          "name": "[Wylder] Impaired damage negation, improved attack\npower & stamina after Art activation"
+        },
+        {
+          "id": 6005600,
+          "name": "Partial HP Restoration upon Post-Damage Attacks +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6850600,
+          "name": "Increased Stamina Consumption of Attacks"
+        }
+      ]
+    },
+    {
+      "id": 12018,
+      "name": "Second Volume",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7011101,
+          "name": "[Guardian] Restores allies' HP when Character Skill\nis used"
+        },
+        {
+          "id": 7011401,
+          "name": "[Guardian] Damage negation for allies improved when\nusing Ultimate Art"
+        },
+        {
+          "id": 6611102,
+          "name": "Improved Affinity Damage Negation +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851200,
+          "name": "Lower Attack When Below Max HP"
+        }
+      ]
+    },
+    {
+      "id": 12019,
+      "name": "Eerie Charm",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7011301,
+          "name": "[Guardian] Become the target of enemy aggression\nwhen ability is activated"
+        },
+        {
+          "id": 7030700,
+          "name": "Draw enemy attention while guarding"
+        },
+        {
+          "id": 6040100,
+          "name": "Improved Guard Counters +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6820400,
+          "name": "Taking Damage Causes Madness Buildup"
+        }
+      ]
+    },
+    {
+      "id": 13010,
+      "name": "Traitor's Letter",
+      "color": 3,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6642100,
+          "name": "[Ironeye] Improved Vigor and Strength, Reduced Dexterity"
+        },
+        {
+          "id": 7037201,
+          "name": "[Ironeye] Increased Character Skill cooldown; melee attack\npower increases over time but resets on taking damage"
+        },
+        {
+          "id": 7100110,
+          "name": "Stamina Recovery upon Landing Attacks +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6850800,
+          "name": "Repeated Evasions Lower Damage Negation"
+        }
+      ]
+    },
+    {
+      "id": 13013,
+      "name": "Fine Arrowhead",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7280101,
+          "name": "[Ironeye] Defeating enemies permanently ups item discovery\nfor self and allies"
+        },
+        {
+          "id": 6500200,
+          "name": "[Ironeye] Character Skill Inflicts Heavy Poison Damage on Poisoned Enemies"
+        },
+        {
+          "id": 6260001,
+          "name": "Attack power up when facing poison-afflicted enemy +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851300,
+          "name": "Poison Buildup When Below Max HP"
+        }
+      ]
+    },
+    {
+      "id": 14013,
+      "name": "Virtous Thief's Key",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7033001,
+          "name": "[Duchess] Art duration extended but only affects self;\nsuccessive attacks boost attack power during Art"
+        },
+        {
+          "id": 7036010,
+          "name": "HP Restoration upon Successive Attacks"
+        },
+        {
+          "id": 6090000,
+          "name": "Defeating enemies fills more of the Art gauge +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6850700,
+          "name": "Reduced Damage Negation After Evading"
+        }
+      ]
+    },
+    {
+      "id": 14014,
+      "name": "Pita Bread",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500300,
+          "name": "[Duchess] Use Character Skill for Brief Invulnerability"
+        },
+        {
+          "id": 7033101,
+          "name": "[Duchess] Character Skill increases enemies' vulnerability\nto stance breaking"
+        },
+        {
+          "id": 6610400,
+          "name": "Increased Maximum HP"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851500,
+          "name": "Max HP Reduces Attack Power"
+        }
+      ]
+    },
+    {
+      "id": 15011,
+      "name": "Weathervane's Words",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500400,
+          "name": "[Raider] Hit With Character Skill to Reduce Enemy Attack Power"
+        },
+        {
+          "id": 7031401,
+          "name": "[Raider] Permanently increase attack power when\nperforming Character Skill's final attack"
+        },
+        {
+          "id": 7040001,
+          "name": "Improved Initial Standard Attack +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6840000,
+          "name": "Reduced Rune Acquisition"
+        }
+      ]
+    },
+    {
+      "id": 15013,
+      "name": "Double Sided Coin",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7031501,
+          "name": "[Raider] Character Skill damage up, damage negation\nimpaired during use"
+        },
+        {
+          "id": 7001004,
+          "name": "Poise +5"
+        },
+        {
+          "id": 7000802,
+          "name": "Character Skill Cooldown Reduction +3"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6830400,
+          "name": "Reduced Vigor and Arcane"
+        }
+      ]
+    },
+    {
+      "id": 16010,
+      "name": "Blade of Night Fragment",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7220101,
+          "name": "[Revenant] Summoning family imbues weapon with ghostflame"
+        },
+        {
+          "id": 7006601,
+          "name": "Improved Melee Attack Power"
+        },
+        {
+          "id": 7035800,
+          "name": "Boosts Attack Power of Added Affinity Attacks"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6840200,
+          "name": "Ultimate Art Charging Impaired"
+        }
+      ]
+    },
+    {
+      "id": 16013,
+      "name": "Dried Droplet",
+      "color": 3,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6645000,
+          "name": "[Revenant] Improved Vigor and Endurance, Reduced Mind"
+        },
+        {
+          "id": 7220201,
+          "name": "[Revenant] Damage taken during Art improves attack power\nand restores FP"
+        },
+        {
+          "id": 7032202,
+          "name": "Taking attacks improves attack power +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851700,
+          "name": "Near Death Reduces Max HP"
+        }
+      ]
+    },
+    {
+      "id": 16014,
+      "name": "Spiritcalling Bell",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500500,
+          "name": "[Revenant] Increased Max FP upon Ability Activation"
+        },
+        {
+          "id": 7220211,
+          "name": "[Revenant] Art activation fully summons family"
+        },
+        {
+          "id": 6611202,
+          "name": "Improved Sorceries and Incantations +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851701,
+          "name": "Near Death Reduces Attack Power"
+        }
+      ]
+    },
+    {
+      "id": 17010,
+      "name": "Night Shard",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500600,
+          "name": "[Recluse] Collect Affinity Residues to Negate Affinity"
+        },
+        {
+          "id": 7034201,
+          "name": "[Recluse] Strengthens Magic Cocktails but\nincreases spell FP consumption"
+        },
+        {
+          "id": 7006400,
+          "name": "Extended Spell Duration"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6850200,
+          "name": "All Resistances Down"
+        }
+      ]
+    },
+    {
+      "id": 17013,
+      "name": "Ragged Doll",
+      "color": 3,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6646000,
+          "name": "[Recluse] Improved Vigor, Endurance, and Dexterity, Reduced Intelligence and Faith"
+        },
+        {
+          "id": 7034301,
+          "name": "[Recluse] Extends duration of blood sigils"
+        },
+        {
+          "id": 6001501,
+          "name": "Magic Attack Power Up +4"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6820600,
+          "name": "Taking Damage Causes Death Buildup"
+        }
+      ]
+    },
+    {
+      "id": 18011,
+      "name": "Golden Shell",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500700,
+          "name": "[Executor] Slowly Restore HP upon Ability Activation"
+        },
+        {
+          "id": 7034801,
+          "name": "[Executor] Improves effect of ability but lowers\nresistance to status ailments"
+        },
+        {
+          "id": 6611002,
+          "name": "Improved Physical Damage Negation +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851400,
+          "name": "Rot Buildup When Below Max HP"
+        }
+      ]
+    },
+    {
+      "id": 18013,
+      "name": "Seal of Grace",
+      "color": 3,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6647000,
+          "name": "[Executor] Improved Vigor and Endurance, Reduced Arcane"
+        },
+        {
+          "id": 7034901,
+          "name": "[Executor] Attack power up while Ultimate Art is\nactive"
+        },
+        {
+          "id": 7000904,
+          "name": "Ultimate Art Charge +5"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6850800,
+          "name": "Repeated Evasions Lower Damage Negation"
+        }
+      ]
+    },
+    {
+      "id": 19012,
+      "name": "Headband of the Golden Ones",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500800,
+          "name": "[Scholar] Reduced FP consumption when using Character Skill on self"
+        },
+        {
+          "id": 7036601,
+          "name": "[Scholar] Shockwave from Character Skill's shield greatly but briefly\nlowers enemy damage negation"
+        },
+        {
+          "id": 6610801,
+          "name": "Improved Affinity Attack Power +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851100,
+          "name": "Madness Buildup for Flask Usages"
+        }
+      ]
+    },
+    {
+      "id": 19013,
+      "name": "Vassal's Journal",
+      "color": 0,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7036701,
+          "name": "[Scholar] Ailments cause increased damage for targets\nthreaded by Ultimate Art"
+        },
+        {
+          "id": 6260301,
+          "name": "Attack power up when facing scarlet rot-afflicted enemy +2"
+        },
+        {
+          "id": 6260401,
+          "name": "Attack power up when facing frostbite-afflicted enemy +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6820100,
+          "name": "Taking Damage Causes Rot Buildup"
+        },
+        {
+          "id": 6850200,
+          "name": "All Resistances Down"
+        }
+      ]
+    },
+    {
+      "id": 19014,
+      "name": "Occult Whetblade",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7036710,
+          "name": "[Scholar] Precise feints on signature moveset parry enemy attacks"
+        },
+        {
+          "id": 6160001,
+          "name": "HP Restoration upon Thrusting Counterattack +2"
+        },
+        {
+          "id": 7040202,
+          "name": "Improved Critical Hits +1"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6840100,
+          "name": "Reduced Flask HP Restoration"
+        },
+        {
+          "id": 6840000,
+          "name": "Reduced Rune Acquisition"
+        }
+      ]
+    },
+    {
+      "id": 19062,
+      "name": "Bundled Paper",
+      "color": 1,
+      "deep": true,
+      "effects": [
+        {
+          "id": 6500900,
+          "name": "[Undertaker] Executing Art readies Character Skill"
+        },
+        {
+          "id": 7037401,
+          "name": "[Undertaker] Activating enhanced Character Skill\npermanently increases maximum stamina"
+        },
+        {
+          "id": 6610600,
+          "name": "Increased Maximum Stamina"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6830400,
+          "name": "Reduced Vigor and Arcane"
+        }
+      ]
+    },
+    {
+      "id": 19063,
+      "name": "Night-Hued Glass",
+      "color": 2,
+      "deep": true,
+      "effects": [
+        {
+          "id": 7037501,
+          "name": "[Undertaker] Landing charged spell improves damage negation and poise"
+        },
+        {
+          "id": 6633100,
+          "name": "Dormant Power Helps Discover Sacred Seals"
+        },
+        {
+          "id": 6610702,
+          "name": "Reduced FP Consumption +2"
+        }
+      ],
+      "curses": [
+        {
+          "id": 6851000,
+          "name": "Max HP Impairs Damage Negation"
+        }
+      ]
+    }
+  ]
+}

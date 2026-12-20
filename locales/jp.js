@@ -97,7 +97,7 @@ window.__LOCALE_JP__ = {
     "data_note_daybreak": " MMV/Daybreak (v2.1.9)：ドロップ確率は近似ウェイトです（WIP）。",
     "daybreak_load_error": "MMV/Daybreakのデータを読み込めませんでした。",
     "meth_h3_daybreak": "MMV/Daybreak",
-    "meth_daybreak_p1": "MMV/DaybreakモードはDaybreak 2.1.9（https://www.nexusmods.com/eldenringnightreign/mods/578）を反映します。このバージョンのドロップウェイトは通常版に近い近似値です。魔術系統エフェクトは除外されています。正確な抽選テーブルと新しい固定遺物は今後の更新で対応予定です。",
+    "meth_daybreak_p1": "MMV/DaybreakモードはDaybreak 2.1.9（https://www.nexusmods.com/eldenringnightreign/mods/578）を反映します。このバージョンのドロップウェイトは通常版に近い近似値です。魔術系統エフェクトは除外されています。正確な抽選テーブルは今後の更新で対応予定です。効果倍率モードでは、Daybreakの名前付き固定遺物を選べます。深夜の固定遺物とその呪いも含みます。",
     "pool_summary_format": "{g}グループから{n}エフェクトを選択中",
     "methodology_summary": "データソースと方法論",
     "meth_h3_sources": "データソース",
@@ -127,7 +127,7 @@ window.__LOCALE_JP__ = {
     "meth_formula_p2": "<strong>通常プール</strong> — 各遺物スロットは独自のティアテーブルから抽選されます：スロット1はテーブル110、スロット2は210、スロット3は310（デリケートはティア1のみ、ポリッシュはティア1〜2、グランドはティア1〜3を使用）。同じエフェクトでもティアごとにウェイトが異なり、弱いエフェクトはティア1で、強いエフェクトはティア3で最も出やすくなります。",
     "meth_formula_p3": "<code>efSlots</code>は、各希望エフェクトがどのスロットに入るか（そのスロットのウェイトを使用）を合計し、未選択のスロットは自由枠として扱います。引かれたグループのウェイトは以降のスロットから除かれます。スロットはティアの昇順で処理されます:",
     "meth_formula_p4": "デリケートの結果は厳密です。特定の遺物色が必要な場合は0.25を乗算します。<strong>深夜の探索</strong>の遺物は単一プールモデル（ティアなし）を使用します：P = K! × Σ（K個グループ集合にわたる）ef(S, W) × curseFactor。",
-    "meth_build_mode_note": "効果倍率モード（別の第3タブ）は確率を計算しません。実際に装備している遺物の効果を入力して、攻撃力・ダメージ軽減の合計倍率を確認できます。リソース関連のステータスや分類されない効果は「その他の効果」にまとめて表示されます。常時発動（ベースライン）と、武器・流派固有または状況依存（条件付き）の効果を分けて表示します。各通常遺物の枠には、効果が固定された遺物（夜の王、追憶、コレクターの看板、その他）を選ぶこともでき、その遺物の固定効果で枠が埋まります。",
+    "meth_build_mode_note": "効果倍率モード（別の第3タブ）は確率を計算しません。実際に装備している遺物の効果を入力して、攻撃力・ダメージ軽減の合計倍率を確認できます。リソース関連のステータスや分類されない効果は「その他の効果」にまとめて表示されます。常時発動（ベースライン）と、武器・流派固有または状況依存（条件付き）の効果を分けて表示します。各通常遺物の枠には、効果が固定された遺物（夜の王、追憶、コレクターの看板、その他）を選ぶこともでき、その遺物の固定効果で枠が埋まります。MMV/Daybreakでは、深夜の遺物の枠でもDaybreakの深夜固定遺物を選べ、固定の呪いも反映されます。",
     "meth_h3_curse": "深夜の探索: 呪い係数",
     "meth_curse_p1": "呪いエフェクト（⚠）には、24種の呪いプールから等確率で引かれた呪いが1つ付随します。呪いは<strong>非復元抽出</strong>（同じ呪いが1つの遺物に2回付くことはない）を前提としています。これはゲーム内の遺物の個人的な観察に基づく経験則であり、ゲームコードからは未確認です。",
     "meth_curse_p2": "呪いフィルタを「許容できる呪いのみ」に設定した場合、<em>N</em> = 選択した許容できる呪いの数、<em>m</em> = 現在のK部分集合において全選択エフェクトが呪い付きであるグループ数とします。各部分集合の呪い係数は:",
@@ -141,6 +141,7 @@ window.__LOCALE_JP__ = {
     "fixed_relic_none": "— なし —",
     "fixed_group_boss": "ボス遺物",
     "fixed_group_remembrance": "追憶の遺物",
+    "fixed_group_character": "キャラクター関連",
     "fixed_group_signboard": "コレクターの看板",
     "fixed_group_misc": "その他",
     "meth_file_antique": "<code>EquipParamAntique.csv</code> + <code>AntiqueName.fmg.xml</code> + <code>AntiqueName_dlc01.fmg.xml</code> — 固定遺物とその名称",
@@ -1167,7 +1168,8 @@ window.__LOCALE_JP__ = {
       "name": "【復讐者】生命力・持久力上昇、精神力低下"
     },
     "[Revenant] Increased Max FP upon Ability Activation": {
-      "name": "【復讐者】アビリティ発動時、最大FP上昇"
+      "name": "【復讐者】アビリティ発動時、最大FP上昇",
+      "desc": "死霊術発動で最大FPが永続上昇、30スタックで最大+50%"
     },
     "[Revenant] Power up while fighting alongside family": {
       "name": "【復讐者】ファミリーと共闘中の間、自身を強化"
@@ -1547,7 +1549,8 @@ window.__LOCALE_JP__ = {
       "desc": "最大HP1.1倍"
     },
     "Increased Maximum HP +1": {
-      "name": "最大HP上昇+1"
+      "name": "最大HP上昇+1",
+      "desc": "最大HP1.12倍"
     },
     "Increased Maximum Stamina": {
       "name": "最大スタミナ上昇",
@@ -1954,7 +1957,8 @@ window.__LOCALE_JP__ = {
       "desc": "魔力カット率+16%"
     },
     "Improved Perfuming Arts +1": {
-      "name": "調香術強化＋１"
+      "name": "調香術強化＋１",
+      "desc": "調香瓶の攻撃力1.1倍"
     },
     "Improved Physical Damage Negation +1": {
       "name": "物理カット率上昇＋１",
@@ -2278,6 +2282,222 @@ window.__LOCALE_JP__ = {
     "Improved Stance-Breaking when Wielding Two Armaments": {
       "name": "二刀持ちの、体勢を崩す力上昇",
       "desc": "二刀持ち時、体勢を崩す力1.05倍"
+    },
+    "Max FP, runes, and item discovery increased for each Sorcerer's Rise and Temple unlocked": {
+      "name": "魔術師塔と神殿の解放ごとに最大FP・ルーン・発見力上昇",
+      "desc": "スタックごとに最大FP+18%、ルーン獲得+5.5%、発見力+16（最大10）"
+    },
+    "Continuous FP Recovery +2": {
+      "name": "FP持続回復+2",
+      "desc": "1秒ごとにFPを1回復"
+    },
+    "Attack power permanently increased for objectives felled": {
+      "name": "討伐目標ごとに攻撃力が永続上昇",
+      "desc": "討伐目標ごとの加算攻撃力（封牢+2%、侵入者+3%、塔/神殿+4%、擬態+5%、リムベルド/大穴の拠点ボス+1%/+2%、塔の階層+5%）"
+    },
+    "Max HP and damage negation increased for each great enemy defeated at a Great Church or Blacksmith Village": {
+      "name": "大教会または鍛冶村の強敵撃破ごとに最大HPとカット率上昇",
+      "desc": "スタックごとに最大HP+3%、カット率+3%（最大10）"
+    },
+    "Max stamina and poise increased for each great enemy defeated at a Fort or Ruin": {
+      "name": "砦または遺跡の強敵撃破ごとに最大スタミナと強靭度上昇",
+      "desc": "スタックごとに最大スタミナ+7.5%、強靭度+10%（最大10）"
+    },
+    "Changes compatible armament's incantation to\nLightning Stake at start of expedition": {
+      "name": "出撃時の武器の祈祷を「雷の杭」にする",
+      "desc": "出撃時の武器の祈祷を「雷の杭」にする"
+    },
+    "Continuous FP Recovery +1": {
+      "name": "FP持続回復+1",
+      "desc": "2秒ごとにFPを1回復"
+    },
+    "Improved Sorceries and Incantations +2": {
+      "name": "魔術・祈祷強化+2",
+      "desc": "魔術と祈祷のダメージ1.12倍"
+    },
+    "Improved Guarding Ability": {
+      "name": "ガード性能上昇",
+      "desc": "ガード中のスタミナダメージ0.85倍"
+    },
+    "Successful Guarding Ups Poise": {
+      "name": "ガード成功で強靭度上昇",
+      "desc": "ガード成功から10秒間、受ける強靭削り0.76倍"
+    },
+    "HP Restoration upon Successive Attacks": {
+      "name": "連続攻撃でHP回復",
+      "desc": "連続攻撃時、最大HPの3%を回復"
+    },
+    "Dormant Power Helps Discover Perfume Bottles": {
+      "name": "潜在する力から調香瓶を見つけやすくなる",
+      "desc": "潜在する力から調香瓶を見つけやすくなる"
+    },
+    "Melee attack power increases after using grease items": {
+      "name": "脂使用後、近接攻撃力上昇",
+      "desc": "脂使用から30秒間、近接攻撃力1.2倍"
+    },
+    "Extended duration of grease items": {
+      "name": "脂の効果時間延長",
+      "desc": "脂の効果時間+100%"
+    },
+    "More Likely To Discover Smithscript Arsenal": {
+      "name": "鍛冶師の武具を見つけやすくなる",
+      "desc": "潜在する力から鍛冶師の武器が出やすくなる"
+    },
+    "Enhances weapon-throwing attacks": {
+      "name": "武器投げ攻撃強化",
+      "desc": "武器投げ攻撃のダメージ1.1倍"
+    },
+    "Improved Thrown Consumables": {
+      "name": "投擲消費アイテム強化",
+      "desc": "投擲消費アイテムのダメージ1.3倍"
+    },
+    "Attack Power and Damage Negation Randomly Increased or Decreased": {
+      "name": "攻撃力とカット率がランダムに増減",
+      "desc": "攻撃力とカット率がランダムに上昇または低下"
+    },
+    "[Wylder] Improved attack power\nwhen Character Skill is activated": {
+      "name": "【追跡者】スキル発動時、攻撃力上昇",
+      "desc": "鉤縄使用から10秒間、攻撃力+10%"
+    },
+    "Character Skill Cooldown Reduction +5": {
+      "name": "スキルクールタイム軽減+5",
+      "desc": "スキルクールタイム0.825倍"
+    },
+    "[Wylder] Improved attack power when ability is\nactivated": {
+      "name": "【追跡者】アビリティ発動時、攻撃力上昇",
+      "desc": "第六感発動から20秒間、攻撃力+50%"
+    },
+    "[Wylder] Impaired damage negation, improved attack\npower & stamina after Art activation": {
+      "name": "【追跡者】アーツ発動後、カット率低下、攻撃力とスタミナ上昇",
+      "desc": "アーツ使用から40秒間、攻撃力+20%、最大スタミナ+20%、被ダメージ+20%"
+    },
+    "Increased Stamina Consumption of Attacks": {
+      "name": "攻撃のスタミナ消費増加",
+      "desc": "武器のスタミナ消費+13%"
+    },
+    "[Guardian] Restores allies' HP when Character Skill\nis used": {
+      "name": "【守護者】スキル使用時、味方のHP回復",
+      "desc": "つむじ風使用時、周囲の味方の最大HPの15%を回復"
+    },
+    "[Guardian] Damage negation for allies improved when\nusing Ultimate Art": {
+      "name": "【守護者】アーツ使用時、味方のカット率上昇",
+      "desc": "アーツ使用時、周囲の味方は60秒間被ダメージ-90%（1回）、自身は30秒間被ダメージ-20%"
+    },
+    "[Guardian] Become the target of enemy aggression\nwhen ability is activated": {
+      "name": "【守護者】アビリティ発動時、敵に狙われやすくなる",
+      "desc": "鋼鉄のガード中、狙われやすさ+600"
+    },
+    "[Ironeye] Increased Character Skill cooldown; melee attack\npower increases over time but resets on taking damage": {
+      "name": "【鉄の目】スキルのクールタイム増加、近接攻撃力が時間経過で上昇し被弾でリセット",
+      "desc": "スキルクールタイム+50%、10秒ごとに攻撃力+3%（最大10）、被弾でリセット"
+    },
+    "[Ironeye] Defeating enemies permanently ups item discovery\nfor self and allies": {
+      "name": "【鉄の目】敵撃破で自身と味方の発見力が永続上昇",
+      "desc": "敵撃破ごとに自身と味方の発見力+1（最大100）"
+    },
+    "[Duchess] Art duration extended but only affects self;\nsuccessive attacks boost attack power during Art": {
+      "name": "【レディ】アーツ持続延長、自身のみに効果、アーツ中の連続攻撃で攻撃力上昇",
+      "desc": "アーツ持続25秒で自身のみ、連続攻撃で攻撃力9%/23%/48%"
+    },
+    "[Duchess] Character Skill increases enemies' vulnerability\nto stance breaking": {
+      "name": "【レディ】スキルで敵の体勢を崩しやすくする",
+      "desc": "再演中の敵の体勢ダメージ+30%（6秒）"
+    },
+    "Max HP Reduces Attack Power": {
+      "name": "最大HP時、攻撃力低下",
+      "desc": "最大HP時、攻撃力−8.5%"
+    },
+    "[Raider] Permanently increase attack power when\nperforming Character Skill's final attack": {
+      "name": "【無頼漢】スキルの最終攻撃で攻撃力が永続上昇",
+      "desc": "溜め反撃使用時、攻撃力を永続+3%（最大10）"
+    },
+    "Improved Initial Standard Attack +1": {
+      "name": "通常攻撃の１段目強化+1",
+      "desc": "通常攻撃の１段目のダメージ1.175倍"
+    },
+    "[Raider] Character Skill damage up, damage negation\nimpaired during use": {
+      "name": "【無頼漢】スキルのダメージ上昇、使用中はカット率低下",
+      "desc": "反撃ダメージ+50%/+100%（通常/溜め）、反撃中の被ダメージ+30%"
+    },
+    "Poise +5": {
+      "name": "強靭度+5",
+      "desc": "受ける強靭削り0.7倍"
+    },
+    "[Revenant] Summoning family imbues weapon with ghostflame": {
+      "name": "【復讐者】眷属召喚で武器に霊炎を付与",
+      "desc": "召喚時、右手武器に魔力ダメージ+50、冷気蓄積+40（20秒）"
+    },
+    "[Revenant] Damage taken during Art improves attack power\nand restores FP": {
+      "name": "【復讐者】アーツ中の被ダメージで攻撃力上昇とFP回復",
+      "desc": "アーツ中の被弾で最大FPの25%回復、攻撃力+10%（30秒）"
+    },
+    "Taking attacks improves attack power +2": {
+      "name": "攻撃を受けると攻撃力上昇+2",
+      "desc": "被弾から10秒間、ダメージ1.2倍"
+    },
+    "[Revenant] Art activation fully summons family": {
+      "name": "【復讐者】アーツ発動で眷属をすべて召喚",
+      "desc": "アーツ中、三体の霊をすべて召喚し不死を付与"
+    },
+    "Near Death Reduces Attack Power": {
+      "name": "瀕死で攻撃力低下",
+      "desc": "瀕死から復帰後60秒間、攻撃力−30%"
+    },
+    "[Recluse] Strengthens Magic Cocktails but\nincreases spell FP consumption": {
+      "name": "【隠者】魔力カクテル強化、魔術のFP消費増加",
+      "desc": "カクテルダメージ+25%、魔術FP消費+50%、非ダメージカクテル強化"
+    },
+    "[Recluse] Extends duration of blood sigils": {
+      "name": "【隠者】血の印の持続延長",
+      "desc": "アーツ持続が20秒に延長"
+    },
+    "[Executor] Improves effect of ability but lowers\nresistance to status ailments": {
+      "name": "【執行者】アビリティ効果強化、状態異常耐性低下",
+      "desc": "不屈の追加攻撃力+5%、全状態異常耐性-80"
+    },
+    "[Executor] Attack power up while Ultimate Art is\nactive": {
+      "name": "【執行者】アーツ発動中、攻撃力上昇",
+      "desc": "アーツダメージ+20%"
+    },
+    "Ultimate Art Charge +5": {
+      "name": "アーツゲージ蓄積+5",
+      "desc": "あらゆる手段のアーツゲージ蓄積1.175倍"
+    },
+    "[Scholar] Shockwave from Character Skill's shield greatly but briefly\nlowers enemy damage negation": {
+      "name": "【学者】スキルの盾の衝撃波で敵のカット率を大きく短時間低下",
+      "desc": "泡のパリィで命中した敵の被ダメージ+50%（5秒）"
+    },
+    "Madness Buildup for Flask Usages": {
+      "name": "聖杯瓶使用で発狂蓄積",
+      "desc": "聖杯瓶を飲んでいる間、0.1秒ごとに発狂蓄積6"
+    },
+    "[Scholar] Ailments cause increased damage for targets\nthreaded by Ultimate Art": {
+      "name": "【学者】アーツで結んだ対象への状態異常ダメージ上昇",
+      "desc": "アーツで結んだ敵の状態異常被ダメージ+30%"
+    },
+    "[Scholar] Precise feints on signature moveset parry enemy attacks": {
+      "name": "【学者】固有モーションの精密なフェイントで敵の攻撃をパリィ",
+      "desc": "刺突剣（重）のフェイント攻撃にパリィ判定を付与"
+    },
+    "HP Restoration upon Thrusting Counterattack +2": {
+      "name": "刺突カウンターでHP回復+2",
+      "desc": "刺突カウンター時、最大HPの4%を回復"
+    },
+    "[Undertaker] Activating enhanced Character Skill\npermanently increases maximum stamina": {
+      "name": "【葬儀屋】強化スキル発動で最大スタミナが永続上昇",
+      "desc": "溜めトランス使用時、最大スタミナを永続+4%（最大10）"
+    },
+    "[Undertaker] Landing charged spell improves damage negation and poise": {
+      "name": "【葬儀屋】溜め魔術命中でカット率と強靭度上昇",
+      "desc": "溜め魔術命中から10秒間、被ダメージ-35%、強靭無限"
+    },
+    "Reduced FP Consumption +2": {
+      "name": "FP消費軽減+2",
+      "desc": "FP消費0.84倍"
+    },
+    "Max HP Impairs Damage Negation": {
+      "name": "最大HP時、カット率低下",
+      "desc": "最大HP時、被ダメージ+10%"
     }
   },
   "relics": {
@@ -2329,7 +2549,37 @@ window.__LOCALE_JP__ = {
     "Grand Burning Scene": "壮大な燃える景色",
     "Grand Drizzly Scene": "壮大な滴る景色",
     "Grand Luminous Scene": "壮大な輝く景色",
-    "Grand Tranquil Scene": "壮大な静まる景色"
+    "Grand Tranquil Scene": "壮大な静まる景色",
+    "Polished Luminous Scene": "磨き上げた輝く景色",
+    "Hollows Crystal Shard": "虚ろの結晶片",
+    "Beast Tablet": "獣の石板",
+    "Erdtree Amber": "黄金樹の琥珀",
+    "Sweet-Smelling Dreambrew": "芳しい夢見酒",
+    "Grease-Laden Syrup": "脂を含んだシロップ",
+    "Smithscript Stone": "鍛冶師の石",
+    "Harmonic Tome": "調和の書",
+    "Torn-Out Paper Scrap": "破り取られた紙片",
+    "Faded Iron Coins": "色褪せた鉄貨",
+    "Second Volume": "二冊目の本",
+    "Eerie Charm": "不気味なお守り",
+    "Traitor's Letter": "裏切り者の手紙",
+    "Fine Arrowhead": "精巧な鏃",
+    "Virtous Thief's Key": "高潔な盗賊の鍵",
+    "Pita Bread": "ピタパン",
+    "Weathervane's Words": "風見鶏の言葉",
+    "Double Sided Coin": "両面のコイン",
+    "Blade of Night Fragment": "夜の刃の欠片",
+    "Dried Droplet": "干からびた雫",
+    "Spiritcalling Bell": "霊呼びの鈴",
+    "Night Shard": "夜の欠片",
+    "Ragged Doll": "ぼろぼろの人形",
+    "Golden Shell": "黄金の殻",
+    "Seal of Grace": "恩寵の印",
+    "Headband of the Golden Ones": "黄金の民の鉢巻",
+    "Vassal's Journal": "家臣の日誌",
+    "Occult Whetblade": "秘匿の砥石",
+    "Bundled Paper": "束ねた紙",
+    "Night-Hued Glass": "夜色のガラス"
   },
   "groups": {
     "Vigor": "生命力",
@@ -2474,7 +2724,20 @@ window.__LOCALE_JP__ = {
     "Weapon skills only": "戦技のみ",
     "Elemental damage on weapons only (not spells)": "武器の属性ダメージのみ（魔術・祈祷は対象外）",
     "20s after poison/rot procs nearby": "近くで毒/腐敗状態が発生してから20秒間",
-    "10s after switching weapons": "武器の持ち替えから10秒間"
+    "10s after switching weapons": "武器の持ち替えから10秒間",
+    "Perfume bottle attacks only": "調香瓶の攻撃のみ",
+    "30s after using grease": "脂使用から30秒間",
+    "Weapon-throwing attacks only": "武器投げ攻撃のみ",
+    "Thrown consumables only": "投擲消費アイテムのみ",
+    "10s after using grapple": "鉤縄使用から10秒間",
+    "20s after triggering Sixth Sense": "第六感発動から20秒間",
+    "40s after using ult": "アーツ使用から40秒間",
+    "While at max HP": "最大HPの時",
+    "30s after taking damage during ult": "アーツ中の被弾から30秒間",
+    "60s after revival from near death": "瀕死からの復帰後60秒間",
+    "While Tenacity is active": "不屈の発動中",
+    "While Ultimate Art is active": "アーツ発動中",
+    "10s after landing charged spell": "溜め魔術命中から10秒間"
   },
   "weaponTypes": {
     "Dagger": "短剣",
