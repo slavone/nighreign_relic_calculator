@@ -1414,15 +1414,19 @@ window.__LOCALE_JP__ = {
     },
     "Character Skill Cooldown Reduction +1": {
       "name": "スキルクールタイム軽減+1",
-      "desc": "スキルクールタイム0.95倍"
+      "desc": "スキルクールタイム−5%"
     },
     "Character Skill Cooldown Reduction +2": {
       "name": "スキルクールタイム軽減+2",
-      "desc": "スキルクールタイム0.925倍"
+      "desc": "スキルクールタイム−7.5%"
     },
     "Character Skill Cooldown Reduction +3": {
       "name": "スキルクールタイム軽減+3",
-      "desc": "スキルクールタイム0.9倍"
+      "desc": "スキルクールタイム−10%"
+    },
+    "Character Skill Cooldown Reduction +4": {
+      "name": "スキルクールタイム軽減+4",
+      "desc": "スキルクールタイム−15%"
     },
     "Critical Hit Boosts Stamina Recovery Speed": {
       "name": "致命の一撃でスタミナ回復速度上昇"
@@ -2361,7 +2365,7 @@ window.__LOCALE_JP__ = {
     },
     "Character Skill Cooldown Reduction +5": {
       "name": "スキルクールタイム軽減+5",
-      "desc": "スキルクールタイム0.825倍"
+      "desc": "スキルクールタイム−17.5%"
     },
     "[Wylder] Improved attack power when ability is\nactivated": {
       "name": "【追跡者】アビリティ発動時、攻撃力上昇",

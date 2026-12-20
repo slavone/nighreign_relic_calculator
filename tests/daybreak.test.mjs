@@ -239,5 +239,28 @@ for (const file of ['jp.js', 'kr.js']) {
   }
 }
 
+check('skill cooldown +1 description is the time cut',
+  findEffect(regular, e => e.name === 'Character Skill Cooldown Reduction +1')?.desc === '−5% skill cooldown');
+check('skill cooldown +2 description is the time cut',
+  findEffect(regular, e => e.name === 'Character Skill Cooldown Reduction +2')?.desc === '−7.5% skill cooldown');
+check('skill cooldown +3 description is the time cut',
+  findEffect(regular, e => e.name === 'Character Skill Cooldown Reduction +3')?.desc === '−10% skill cooldown');
+check('skill cooldown +4 description is the time cut',
+  findEffect(don, e => e.name === 'Character Skill Cooldown Reduction +4')?.desc === '−15% skill cooldown');
+check('skill cooldown +5 description is the time cut',
+  findEffect(don, e => e.name === 'Character Skill Cooldown Reduction +5')?.desc === '−17.5% skill cooldown');
+check('guaranteed relic cooldown description is the time cut',
+  fixed.relics.some(r => r.effects.some(e => e.name === 'Character Skill Cooldown Reduction +3' && e.desc === '−10% skill cooldown')));
+check('embedded regular pool shows the skill cooldown time cut',
+  html.includes('"desc":"−5% skill cooldown"'));
+for (const [file, globalName, plus1, plus4] of [
+  ['jp.js', '__LOCALE_JP__', 'スキルクールタイム−5%', 'スキルクールタイム−15%'],
+  ['kr.js', '__LOCALE_KR__', '스킬 쿨 타임 −5%', '스킬 쿨 타임 −15%'],
+]) {
+  const loc = loadLocale(file, globalName);
+  check(`${file} cooldown +1 desc is the time cut`, loc?.effects?.['Character Skill Cooldown Reduction +1']?.desc === plus1);
+  check(`${file} cooldown +4 desc is the time cut`, loc?.effects?.['Character Skill Cooldown Reduction +4']?.desc === plus4);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);

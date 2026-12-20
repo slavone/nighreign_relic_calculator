@@ -1983,7 +1983,7 @@
             42,
             36
           ],
-          "desc": "0.95× skill cooldown",
+          "desc": "−5% skill cooldown",
           "mul": {
             "tier": "baseline",
             "bucket": "resource",
@@ -1999,7 +1999,7 @@
             67,
             87
           ],
-          "desc": "0.925× skill cooldown",
+          "desc": "−7.5% skill cooldown",
           "mul": {
             "tier": "baseline",
             "bucket": "resource",
@@ -2015,7 +2015,7 @@
             67,
             87
           ],
-          "desc": "0.9× skill cooldown",
+          "desc": "−10% skill cooldown",
           "mul": {
             "tier": "baseline",
             "bucket": "resource",

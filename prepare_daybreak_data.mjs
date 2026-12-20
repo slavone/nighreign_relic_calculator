@@ -188,8 +188,8 @@ for (const [one, many, hp, fp, atk, three, dormant] of weapons) {
 const deepAdds = [
   ['Poise', '7001003', 'Poise +4', '0.75× incoming poise damage', 269, { tier: 'baseline', bucket: 'resource', stat: 'poiseDamageTaken', value: 0.75 }],
   ['Poise', '7001004', 'Poise +5', '0.7× incoming poise damage', 130, { tier: 'baseline', bucket: 'resource', stat: 'poiseDamageTaken', value: 0.7 }],
-  ['Character Skill Cooldown Reduction', '7000803', 'Character Skill Cooldown Reduction +4', '0.85× skill cooldown', 269, { tier: 'baseline', bucket: 'resource', stat: 'cooldown', value: 0.85 }],
-  ['Character Skill Cooldown Reduction', '7000804', 'Character Skill Cooldown Reduction +5', '0.825× skill cooldown', 130, { tier: 'baseline', bucket: 'resource', stat: 'cooldown', value: 0.825 }],
+  ['Character Skill Cooldown Reduction', '7000803', 'Character Skill Cooldown Reduction +4', '−15% skill cooldown', 269, { tier: 'baseline', bucket: 'resource', stat: 'cooldown', value: 0.85 }],
+  ['Character Skill Cooldown Reduction', '7000804', 'Character Skill Cooldown Reduction +5', '−17.5% skill cooldown', 130, { tier: 'baseline', bucket: 'resource', stat: 'cooldown', value: 0.825 }],
   ['Ultimate Art Charge', '7000903', 'Ultimate Art Charge +4', '1.15× ultimate gauge gain from all sources', 269, { tier: 'baseline', bucket: 'resource', stat: 'ultimateCharge', value: 1.15 }],
   ['Ultimate Art Charge', '7000904', 'Ultimate Art Charge +5', '1.175× ultimate gauge gain from all sources', 130, { tier: 'baseline', bucket: 'resource', stat: 'ultimateCharge', value: 1.175 }],
   ['Critical Hit Boosts Stamina Recovery Speed', '6035101', 'Critical Hit Boosts Stamina Recovery Speed +2', '+20 stamina regen for 15s after a critical hit', 130, null],

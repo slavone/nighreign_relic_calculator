@@ -319,15 +319,19 @@ window.__LOCALE_KR__ = {
     },
     "Character Skill Cooldown Reduction +1": {
       "name": "스킬 쿨 타임 경감+1",
-      "desc": "스킬 쿨 타임 0.95배"
+      "desc": "스킬 쿨 타임 −5%"
     },
     "Character Skill Cooldown Reduction +2": {
       "name": "스킬 쿨 타임 경감+2",
-      "desc": "스킬 쿨 타임 0.925배"
+      "desc": "스킬 쿨 타임 −7.5%"
     },
     "Character Skill Cooldown Reduction +3": {
       "name": "스킬 쿨 타임 경감+3",
-      "desc": "스킬 쿨 타임 0.9배"
+      "desc": "스킬 쿨 타임 −10%"
+    },
+    "Character Skill Cooldown Reduction +4": {
+      "name": "스킬 쿨 타임 경감+4",
+      "desc": "스킬 쿨 타임 −15%"
     },
     "Continuous HP Loss": {
       "name": "HP 지속 감소",
@@ -2040,7 +2044,7 @@ window.__LOCALE_KR__ = {
     },
     "Character Skill Cooldown Reduction +5": {
       "name": "스킬 재사용 대기시간 감소+5",
-      "desc": "스킬 재사용 대기시간 0.825배"
+      "desc": "스킬 재사용 대기시간 −17.5%"
     },
     "[Wylder] Improved attack power when ability is\nactivated": {
       "name": "[추적자]어빌리티 발동 시 공격력 상승",

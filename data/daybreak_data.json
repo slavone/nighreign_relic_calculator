@@ -2213,7 +2213,7 @@
               42,
               36
             ],
-            "desc": "0.95× skill cooldown",
+            "desc": "−5% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -2229,7 +2229,7 @@
               67,
               87
             ],
-            "desc": "0.925× skill cooldown",
+            "desc": "−7.5% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -2245,7 +2245,7 @@
               67,
               87
             ],
-            "desc": "0.9× skill cooldown",
+            "desc": "−10% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -8162,7 +8162,7 @@
           {
             "id": "7000803",
             "name": "Character Skill Cooldown Reduction +4",
-            "desc": "0.85× skill cooldown",
+            "desc": "−15% skill cooldown",
             "w": 269,
             "hasCurse": true,
             "mul": {
@@ -8175,7 +8175,7 @@
           {
             "id": "7000804",
             "name": "Character Skill Cooldown Reduction +5",
-            "desc": "0.825× skill cooldown",
+            "desc": "−17.5% skill cooldown",
             "w": 130,
             "hasCurse": true,
             "mul": {
@@ -11435,7 +11435,7 @@
           {
             "id": 7000802,
             "name": "Character Skill Cooldown Reduction +3",
-            "desc": "0.9× skill cooldown",
+            "desc": "−10% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -11894,7 +11894,7 @@
           {
             "id": 7000802,
             "name": "Character Skill Cooldown Reduction +3",
-            "desc": "0.9× skill cooldown",
+            "desc": "−10% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -12078,7 +12078,7 @@
           {
             "id": 7000801,
             "name": "Character Skill Cooldown Reduction +2",
-            "desc": "0.925× skill cooldown",
+            "desc": "−7.5% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -14037,7 +14037,7 @@
           {
             "id": 7000804,
             "name": "Character Skill Cooldown Reduction +5",
-            "desc": "0.825× skill cooldown",
+            "desc": "−17.5% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",
@@ -14534,7 +14534,7 @@
           {
             "id": 7000802,
             "name": "Character Skill Cooldown Reduction +3",
-            "desc": "0.9× skill cooldown",
+            "desc": "−10% skill cooldown",
             "mul": {
               "tier": "baseline",
               "bucket": "resource",

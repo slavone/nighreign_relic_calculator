@@ -42,9 +42,9 @@ export const EFFECT_DESCRIPTIONS = {
   'Increased rune acquisition for self and allies': '1.035× rune gain for self and allies',
 
   // ── Cooldown / Ultimate ───────────────────────────────────────────────────
-  'Character Skill Cooldown Reduction +1': '0.95× skill cooldown',
-  'Character Skill Cooldown Reduction +2': '0.925× skill cooldown',
-  'Character Skill Cooldown Reduction +3': '0.9× skill cooldown',
+  'Character Skill Cooldown Reduction +1': '−5% skill cooldown',
+  'Character Skill Cooldown Reduction +2': '−7.5% skill cooldown',
+  'Character Skill Cooldown Reduction +3': '−10% skill cooldown',
   'Ultimate Art Auto Charge +1': '1.05× ultimate gauge gain',
   'Ultimate Art Auto Charge +2': '1.075× ultimate gauge gain',
   'Ultimate Art Auto Charge +3': '1.1× ultimate gauge gain',
