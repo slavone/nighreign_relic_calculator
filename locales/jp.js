@@ -97,13 +97,15 @@ window.__LOCALE_JP__ = {
     "data_note_daybreak": " MMV/Daybreak (v2.1.9)：ドロップ確率は近似ウェイトです（WIP）。",
     "daybreak_load_error": "MMV/Daybreakのデータを読み込めませんでした。",
     "meth_h3_daybreak": "MMV/Daybreak",
-    "meth_daybreak_p1": "MMV/DaybreakモードはDaybreak 2.1.9（https://www.nexusmods.com/eldenringnightreign/mods/578）を反映します。このバージョンのドロップウェイトは通常版に近い近似値です。魔術系統エフェクトは除外されています。正確な抽選テーブルは今後の更新で対応予定です。効果倍率モードでは、Daybreakの名前付き固定遺物を選べます。深夜の固定遺物とその呪いも含みます。",
+    "meth_daybreak_p1": "MMV/Daybreakモードは<a href=\"https://www.nexusmods.com/eldenringnightreign/mods/578\" target=\"_blank\" rel=\"noopener\">Daybreak 2.1.9</a>を反映します。このバージョンのドロップウェイトは通常版に近い近似値です。魔術系統エフェクトは除外されています。正確な抽選テーブルは今後の更新で対応予定です。効果倍率モードでは、Daybreakの名前付き固定遺物を選べます。深夜の固定遺物とその呪いも含みます。",
     "pool_summary_format": "{g}グループから{n}エフェクトを選択中",
     "methodology_summary": "データソースと方法論",
     "meth_h3_sources": "データソース",
     "meth_game_version": "ゲームバージョン: v1.03.2 + DLC1",
     "meth_src_gamefiles": "生のゲームファイル (CSV/XML): <a href=\"https://github.com/ip1259/Elden-Ring-Nightreign-Legal-Relic-Generator\" target=\"_blank\" rel=\"noopener\">ip1259/Elden-Ring-Nightreign-Legal-Relic-Generator</a>",
     "meth_src_descs": "エフェクト説明・検証: <a href=\"https://docs.google.com/spreadsheets/d/1meXOw4jR1hh7YXVMeijWwSDIXnCw6Tk4hTZPq2qvyK4/edit#gid=1078794188\" target=\"_blank\" rel=\"noopener\">Nightreign Useful Info (v1.03.2 + DLC)</a>",
+    "meth_src_daybreak": "MMV/Daybreakモード: <a href=\"https://www.nexusmods.com/eldenringnightreign/mods/578\" target=\"_blank\" rel=\"noopener\">Daybreak</a>",
+    "meth_src_daybreak_sheet": "Daybreakの遺物一覧と説明: <a href=\"https://docs.google.com/spreadsheets/d/15KKCLn1qKdZ1i8PU-1hfGMk_plVk3TvKBN63ebLjWZ8/edit?gid=964486061#gid=964486061\" target=\"_blank\" rel=\"noopener\">MMV Relics</a>",
     "meth_h3_files": "使用ファイル",
     "meth_file_table": "<code>AttachEffectTableParam.csv</code> — ルーテーブルのウェイト",
     "meth_file_param": "<code>AttachEffectParam.csv</code> — エフェクト互換グループ",
@@ -136,6 +138,7 @@ window.__LOCALE_JP__ = {
     "meth_corrections_p": "エフェクト6001400（Physical Attack Up）はゲームXMLで「+4」とラベルされていますが、そのウェイト（269）はすべての属性タイプ（Magic/Fire/Lightning/Holy Attack Up）で見られる通常パターン（+3ティアが269、+4ティアが130）に一致します。エフェクト6001401はXML内に名前がありませんでしたが（<code>%null%</code>）、確認済みの+4です。名前はデータパイプラインで手動修正されました。",
     "meth_h3_translation": "翻訳",
     "meth_translation_sources": "日本語エフェクト名の参照元: <a href=\"https://gamerch.com/nightreign/924585\" target=\"_blank\" rel=\"noopener\">Gamerch Wiki</a>、<a href=\"https://gamewith.jp/eldenring/501441\" target=\"_blank\" rel=\"noopener\">GameWith</a>、<a href=\"https://game8.jp/eldenring-nightreign/694115\" target=\"_blank\" rel=\"noopener\">Game8</a>、<a href=\"https://nightreignrelic.com\" target=\"_blank\" rel=\"noopener\">nightreignrelic.com</a>。",
+    "meth_translation_daybreak": "Daybreakの日本語・韓国語テキストは<a href=\"https://www.nexusmods.com/eldenringnightreign/mods/1047\" target=\"_blank\" rel=\"noopener\">Nightreign Daybreak japanese translation mod</a>と<a href=\"https://www.nexusmods.com/eldenringnightreign/mods/619\" target=\"_blank\" rel=\"noopener\">Daybreak (MMV) Korean Translation</a>から取得しています。",
     "meth_translation_claude": "日本語UIは<a href=\"https://claude.ai\" target=\"_blank\" rel=\"noopener\">Claude</a>（Anthropic）で翻訳されました。翻訳に誤りを見つけた場合は<a href=\"https://github.com/slavone/nighreign_relic_calculator/issues\" target=\"_blank\" rel=\"noopener\">GitHubで報告</a>してください。",
     "fixed_relic_label": "固定遺物",
     "fixed_relic_none": "— なし —",
@@ -1508,7 +1511,8 @@ window.__LOCALE_JP__ = {
       "name": "魔力カット率上昇"
     },
     "Improved Perfuming Arts": {
-      "name": "調香術強化"
+      "name": "調香術強化",
+      "desc": "調香瓶の攻撃力1.05倍"
     },
     "Improved Physical Damage Negation": {
       "name": "物理カット率上昇",
@@ -2502,6 +2506,270 @@ window.__LOCALE_JP__ = {
     "Max HP Impairs Damage Negation": {
       "name": "最大HP時、カット率低下",
       "desc": "最大HP時、被ダメージ+10%"
+    },
+    "Arcane and all resistances increased for each great enemy defeated at a Great Encampment or Marsh": {
+      "name": "大野営地／湖沼の強敵を倒す度、神秘／全状態異常耐性上昇",
+      "desc": "スタックごとに神秘+4、全状態異常耐性+30（最大10）"
+    },
+    "Improved Attack Power with 3+ Backhand Blades Equipped": {
+      "name": "逆手剣を3つ以上装備していると攻撃力上昇",
+      "desc": "逆手剣を3つ以上装備時、ダメージ1.2倍"
+    },
+    "Improved Attack Power with 3+ Great Katanas Equipped": {
+      "name": "大刀を3つ以上装備していると攻撃力上昇",
+      "desc": "大刀を3つ以上装備時、ダメージ1.2倍"
+    },
+    "Improved Attack Power with 3+ Light Greatswords Equipped": {
+      "name": "軽大剣を3つ以上装備していると攻撃力上昇",
+      "desc": "軽大剣を3つ以上装備時、ダメージ1.2倍"
+    },
+    "Improved Attack Power with 3+ Perfume Bottles Equipped": {
+      "name": "調香瓶を3つ以上装備していると攻撃力上昇",
+      "desc": "調香瓶を3つ以上装備時、ダメージ1.2倍"
+    },
+    "Improved Backhand Blade Attack Power": {
+      "name": "逆手剣の攻撃力上昇",
+      "desc": "逆手剣のダメージ1.09倍"
+    },
+    "Improved Great Katana Attack Power": {
+      "name": "大刀の攻撃力上昇",
+      "desc": "大刀のダメージ1.09倍"
+    },
+    "Improved Light Greatsword Attack Power": {
+      "name": "軽大剣の攻撃力上昇",
+      "desc": "軽大剣のダメージ1.09倍"
+    },
+    "Dormant Power Helps Discover Backhand Blades": {
+      "name": "潜在する力から、逆手剣を見つけやすくなる",
+      "desc": "潜在する力から、逆手剣を見つけやすくなる"
+    },
+    "Dormant Power Helps Discover Great Katanas": {
+      "name": "潜在する力から、大刀を見つけやすくなる",
+      "desc": "潜在する力から、大刀を見つけやすくなる"
+    },
+    "Dormant Power Helps Discover Light Greatswords": {
+      "name": "潜在する力から、軽大剣を見つけやすくなる",
+      "desc": "潜在する力から、軽大剣を見つけやすくなる"
+    },
+    "FP Restoration upon Backhand Blade Attacks": {
+      "name": "逆手剣の攻撃でＦＰ回復",
+      "desc": "攻撃命中時、FPを2回復"
+    },
+    "FP Restoration upon Great Katana Attacks": {
+      "name": "大刀の攻撃でＦＰ回復",
+      "desc": "攻撃命中時、FPを2回復"
+    },
+    "FP Restoration upon Light Greatsword Attacks": {
+      "name": "軽大剣の攻撃でＦＰ回復",
+      "desc": "攻撃命中時、FPを2回復"
+    },
+    "FP Restoration upon Perfume Bottle Attacks": {
+      "name": "調香瓶の攻撃でＦＰ回復",
+      "desc": "攻撃命中時、FPを2回復"
+    },
+    "HP Restoration upon Backhand Blade Attacks": {
+      "name": "逆手剣の攻撃でＨＰ回復",
+      "desc": "攻撃命中時、HPを15回復"
+    },
+    "HP Restoration upon Great Katana Attacks": {
+      "name": "大刀の攻撃でＨＰ回復",
+      "desc": "攻撃命中時、HPを15回復"
+    },
+    "HP Restoration upon Light Greatsword Attacks": {
+      "name": "軽大剣の攻撃でＨＰ回復",
+      "desc": "攻撃命中時、HPを15回復"
+    },
+    "HP Restoration upon Perfume Bottle Attacks": {
+      "name": "調香瓶の攻撃でＨＰ回復",
+      "desc": "攻撃命中時、HPを15回復"
+    },
+    "Changes compatible armament's incantation to Aspect of the Crucible: Horns at start of expedition": {
+      "name": "出撃時の武器の祈祷を「坩堝の諸相・角」にする",
+      "desc": "出撃時の武器の祈祷を「坩堝の諸相・角」にする"
+    },
+    "Changes compatible armament's incantation to Discus of Light at start of expedition": {
+      "name": "出撃時の武器の祈祷を「光輪」にする",
+      "desc": "出撃時の武器の祈祷を「光輪」にする"
+    },
+    "Changes compatible armament's incantation to Erdtree Boon at start of expedition": {
+      "name": "出撃時の武器の祈祷を「黄金樹の恩恵」にする",
+      "desc": "出撃時の武器の祈祷を「黄金樹の恩恵」にする"
+    },
+    "Changes compatible armament's incantation to Flame Sling at start of expedition": {
+      "name": "出撃時の武器の祈祷を「火投げ」にする",
+      "desc": "出撃時の武器の祈祷を「火投げ」にする"
+    },
+    "Changes compatible armament's incantation to Lightning Stake at start of expedition": {
+      "name": "出撃時の武器の祈祷を「雷の杭」にする",
+      "desc": "出撃時の武器の祈祷を「雷の杭」にする"
+    },
+    "Changes compatible armament's incantation to Order's Blade at start of expedition": {
+      "name": "出撃時の武器の祈祷を「聖律の剣」にする",
+      "desc": "出撃時の武器の祈祷を「聖律の剣」にする"
+    },
+    "Changes compatible armament's incantation to Swarm of Flies at start of expedition": {
+      "name": "出撃時の武器の祈祷を「蠅たかり」にする",
+      "desc": "出撃時の武器の祈祷を「蠅たかり」にする"
+    },
+    "Changes compatible armament's sorcery to Carian Boon at start of expedition": {
+      "name": "出撃時の武器の魔術を「カーリアの恩恵」にする",
+      "desc": "出撃時の武器の魔術を「カーリアの恩恵」にする"
+    },
+    "Changes compatible armament's sorcery to Glintblade Phalanx at start of expedition": {
+      "name": "出撃時の武器の魔術を「輝剣の円陣」にする",
+      "desc": "出撃時の武器の魔術を「輝剣の円陣」にする"
+    },
+    "Changes compatible armament's sorcery to Rock Sling at start of expedition": {
+      "name": "出撃時の武器の魔術を「岩石弾」にする",
+      "desc": "出撃時の武器の魔術を「岩石弾」にする"
+    },
+    "Changes compatible armament's sorcery to Scholar's Armament at start of expedition": {
+      "name": "出撃時の武器の魔術を「魔力の武器」にする",
+      "desc": "出撃時の武器の魔術を「魔力の武器」にする"
+    },
+    "Improved Initial Standard Attack +2": {
+      "name": "通常攻撃の1段目強化+2",
+      "desc": "通常攻撃の１段目のダメージ1.2倍"
+    },
+    "Improved Sorceries and Incantations": {
+      "name": "魔術・祈祷強化",
+      "desc": "魔術と祈祷のダメージ1.06倍"
+    },
+    "Improved Sorceries and Incantations +1": {
+      "name": "魔術・祈祷強化+1",
+      "desc": "魔術と祈祷のダメージ1.1倍"
+    },
+    "Improved Stance-Breaking when Two-Handing +1": {
+      "name": "両手持ちの、体勢を崩す力上昇+1",
+      "desc": "両手持ち時、体勢を崩す力+15%（弓は対象外）"
+    },
+    "Improved Stance-Breaking when Two-Handing +2": {
+      "name": "両手持ちの、体勢を崩す力上昇+2",
+      "desc": "両手持ち時、体勢を崩す力+17.5%（弓は対象外）"
+    },
+    "Improved Stance-Breaking when Wielding Two Armaments +1": {
+      "name": "二刀持ちの、体勢を崩す力上昇+1",
+      "desc": "二刀持ち時、体勢を崩す力+15%"
+    },
+    "Improved Stance-Breaking when Wielding Two Armaments +2": {
+      "name": "二刀持ちの、体勢を崩す力上昇+2",
+      "desc": "二刀持ち時、体勢を崩す力+17.5%"
+    },
+    "Taking attacks improves attack power +1": {
+      "name": "攻撃を受けると攻撃力上昇+1",
+      "desc": "被弾から10秒間、ダメージ1.175倍"
+    },
+    "[Wylder] Impaired damage negation, improved attack power & stamina after Art activation": {
+      "name": "【追跡者】アーツ発動後、カット率低下、攻撃力とスタミナ上昇",
+      "desc": "アーツ使用から40秒間、攻撃力+20%、最大スタミナ+20%、被ダメージ+20%"
+    },
+    "[Wylder] Improved attack power when ability is activated": {
+      "name": "【追跡者】アビリティ発動時、攻撃力上昇",
+      "desc": "第六感発動から20秒間、攻撃力+50%"
+    },
+    "[Wylder] Improved attack power when Character Skill is activated": {
+      "name": "【追跡者】スキル発動時、攻撃力上昇",
+      "desc": "鉤縄使用から10秒間、攻撃力+10%"
+    },
+    "[Guardian] Become the target of enemy aggression when ability is activated": {
+      "name": "【守護者】アビリティ発動時、敵に狙われやすくなる",
+      "desc": "鋼鉄のガード中、狙われやすさ+600"
+    },
+    "[Guardian] Damage negation for allies improved when using Ultimate Art": {
+      "name": "【守護者】アーツ使用時、味方のカット率上昇",
+      "desc": "アーツ使用時、周囲の味方は60秒間被ダメージ-90%（1回）、自身は30秒間被ダメージ-20%"
+    },
+    "[Guardian] Restores allies' HP when Character Skill is used": {
+      "name": "【守護者】スキル使用時、味方のHP回復",
+      "desc": "つむじ風使用時、周囲の味方の最大HPの15%を回復"
+    },
+    "[Ironeye] Defeating enemies permanently ups item discovery for self and allies": {
+      "name": "【鉄の目】敵撃破で自身と味方の発見力が永続上昇",
+      "desc": "敵撃破ごとに自身と味方の発見力+1（最大100）"
+    },
+    "[Ironeye] Increased Character Skill cooldown; melee attack power increases over time but resets on taking damage": {
+      "name": "【鉄の目】スキルのクールタイム増加、近接攻撃力が時間経過で上昇し被弾でリセット",
+      "desc": "スキルクールタイム+50%、10秒ごとに攻撃力+3%（最大10）、被弾でリセット"
+    },
+    "[Duchess] Art duration extended but only affects self; successive attacks boost attack power during Art": {
+      "name": "【レディ】アーツ持続延長、自身のみに効果、アーツ中の連続攻撃で攻撃力上昇",
+      "desc": "アーツ持続25秒で自身のみ、連続攻撃で攻撃力9%/23%/48%"
+    },
+    "[Duchess] Character Skill increases enemies' vulnerability to stance breaking": {
+      "name": "【レディ】スキルで敵の体勢を崩しやすくする",
+      "desc": "再演中の敵の体勢ダメージ+30%（6秒）"
+    },
+    "[Raider] Character Skill damage up, damage negation impaired during use": {
+      "name": "【無頼漢】スキルのダメージ上昇、使用中はカット率低下",
+      "desc": "反撃ダメージ+50%/+100%（通常/溜め）、反撃中の被ダメージ+30%"
+    },
+    "[Raider] Permanently increase attack power when performing Character Skill's final attack": {
+      "name": "【無頼漢】スキルの最終攻撃で攻撃力が永続上昇",
+      "desc": "溜め反撃使用時、攻撃力を永続+3%（最大10）"
+    },
+    "[Revenant] Damage taken during Art improves attack power and restores FP": {
+      "name": "【復讐者】アーツ中の被ダメージで攻撃力上昇とFP回復",
+      "desc": "アーツ中の被弾で最大FPの25%回復、攻撃力+10%（30秒）"
+    },
+    "[Recluse] Strengthens Magic Cocktails but increases spell FP consumption": {
+      "name": "【隠者】魔力カクテル強化、魔術のFP消費増加",
+      "desc": "カクテルダメージ+25%、魔術FP消費+50%、非ダメージカクテル強化"
+    },
+    "[Executor] Attack power up while Ultimate Art is active": {
+      "name": "【執行者】アーツ発動中、攻撃力上昇",
+      "desc": "アーツダメージ+20%"
+    },
+    "[Executor] Improves effect of ability but lowers resistance to status ailments": {
+      "name": "【執行者】アビリティ効果強化、状態異常耐性低下",
+      "desc": "不屈の追加攻撃力+5%、全状態異常耐性-80"
+    },
+    "[Scholar] Ailments cause increased damage for targets threaded by Ultimate Art": {
+      "name": "【学者】アーツで結んだ対象への状態異常ダメージ上昇",
+      "desc": "アーツで結んだ敵の状態異常被ダメージ+30%"
+    },
+    "[Scholar] Precise feints with signature moveset parry enemy attacks": {
+      "name": "【学者】固有モーションの精密なフェイントで敵の攻撃をパリィ",
+      "desc": "刺突剣（重）のフェイント攻撃にパリィ判定を付与"
+    },
+    "[Scholar] Shockwave from Character Skill's shield greatly but briefly lowers enemy damage negation": {
+      "name": "【学者】スキルの盾の衝撃波で敵のカット率を大きく短時間低下",
+      "desc": "泡のパリィで命中した敵の被ダメージ+50%（5秒）"
+    },
+    "[Undertaker] Activating enhanced Character Skill permanently increases maximum stamina": {
+      "name": "【葬儀屋】強化スキル発動で最大スタミナが永続上昇",
+      "desc": "溜めトランス使用時、最大スタミナを永続+4%（最大10）"
+    },
+    "Critical Hit Boosts Stamina Recovery Speed +2": {
+      "name": "致命の一撃で、スタミナ回復速度上昇+2",
+      "desc": "致命の一撃から15秒間、スタミナ回復+20"
+    },
+    "Improved Damage Negation at Low HP +1": {
+      "name": "ＨＰ低下時、カット率上昇+1",
+      "desc": "HPが40%未満の時、被ダメージ0.80倍"
+    },
+    "Improved Damage Negation at Low HP +2": {
+      "name": "ＨＰ低下時、カット率上昇+2",
+      "desc": "HPが40%未満の時、被ダメージ0.76倍"
+    },
+    "Poise +4": {
+      "name": "強靭度+4",
+      "desc": "受ける強靭削り0.75倍"
+    },
+    "Reduced FP Consumption +1": {
+      "name": "消費ＦＰ軽減+1",
+      "desc": "FP消費0.87倍"
+    },
+    "Ultimate Art Charge +4": {
+      "name": "アーツゲージ蓄積+4",
+      "desc": "あらゆる手段のアーツゲージ蓄積1.15倍"
+    },
+    "Impaired Negation When Below Max HP": {
+      "name": "ＨＰ最大未満時、カット率低下",
+      "desc": "HPが85%未満の時、被ダメージ+10%"
+    },
+    "Max HP Reduces Damage Negation": {
+      "name": "最大HP時、カット率低下",
+      "desc": "最大HP時、被ダメージ+10%"
     }
   },
   "relics": {
@@ -2688,7 +2956,14 @@ window.__LOCALE_JP__ = {
     "Crimsonburst Crystal Tear in possession at start of expedition": "出撃時に「朱爆の雫」を持つ",
     "Crimsonspill Crystal Tear in possession at start of expedition": "出撃時に「朱噴の雫」を持つ",
     "Crimsonwhorl Bubbletear in possession at start of expedition": "出撃時に「朱渦の雫」を持つ",
-    "Acid Spraymist in possession at start of expedition": "出撃時に「酸の噴霧」を持つ"
+    "Acid Spraymist in possession at start of expedition": "出撃時に「酸の噴霧」を持つ",
+    "Arcane & Resistances per Encampment / Marsh Boss": "野営地/湖沼ボス撃破ごとに神秘・耐性上昇",
+    "Max FP, Runes & Discovery per Rise / Temple": "魔術師塔/神殿解放ごとに最大FP・ルーン・発見力上昇",
+    "Max HP & Negation per Great Church / Blacksmith Boss": "大教会/鍛冶村ボス撃破ごとに最大HP・カット率上昇",
+    "Max Stamina & Poise per Fort / Ruin Boss": "砦/遺跡ボス撃破ごとに最大スタミナ・強靭度上昇",
+    "Starting Armament Spell": "出撃時の武器の魔術/祈祷変更",
+    "Ultimate Art Charge": "アーツゲージ蓄積",
+    "Continuous FP Recovery": "FP持続回復"
   },
   "conditions": {
     "10s after taking a hit": "被弾から10秒間",
@@ -2741,7 +3016,8 @@ window.__LOCALE_JP__ = {
     "60s after revival from near death": "瀕死からの復帰後60秒間",
     "While Tenacity is active": "不屈の発動中",
     "While Ultimate Art is active": "アーツ発動中",
-    "10s after landing charged spell": "溜め魔術命中から10秒間"
+    "10s after landing charged spell": "溜め魔術命中から10秒間",
+    "While below 85% HP": "HPが85%未満の時"
   },
   "weaponTypes": {
     "Dagger": "短剣",
@@ -2790,7 +3066,15 @@ window.__LOCALE_JP__ = {
     "Colossal Weapon": "特大武器",
     "Colossal Weapons": "特大武器",
     "Bow": "弓",
-    "Bows": "弓"
+    "Bows": "弓",
+    "Backhand Blade": "逆手剣",
+    "Backhand Blades": "逆手剣",
+    "Great Katana": "大刀",
+    "Great Katanas": "大刀",
+    "Light Greatsword": "軽大剣",
+    "Light Greatswords": "軽大剣",
+    "Perfume Bottle": "調香瓶",
+    "Perfume Bottles": "調香瓶"
   },
   "conditionTemplates": {
     "hitsOnly": "{w}攻撃時のみ",

@@ -11,8 +11,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nightreign Relic Probability Calculator</title>
-  <meta name="description" content="Calculate the exact probability of rolling specific relic effects in Elden Ring Nightreign. Supports Regular and Deep of Night relic pools, all qualities, colors, and cursed effects. Based on real game data.">
-  <meta name="keywords" content="Nightreign, Elden Ring Nightreign, relic calculator, relic probability, Deep of Night, relic effects, relic odds, nightreign relic, relic drop rate">
+  <meta name="description" content="Calculate the exact probability of rolling specific relic effects in Elden Ring Nightreign. Supports Regular and Deep of Night relic pools, MMV/Daybreak, all qualities, colors, and cursed effects. Based on real game data.">
+  <meta name="keywords" content="Nightreign, Elden Ring Nightreign, relic calculator, relic probability, Deep of Night, Daybreak, MMV, More Map Variations, relic effects, relic odds, nightreign relic, relic drop rate">
   <meta name="author" content="slavone">
   <link rel="canonical" href="https://slavone.github.io/nighreign_relic_calculator/">
 
@@ -22,13 +22,13 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nightreign Relic Probability Calculator">
-  <meta property="og:description" content="Calculate the exact probability of rolling specific relic effects in Elden Ring Nightreign. Regular and Deep of Night pools, based on real game data v1.03.2 + DLC.">
+  <meta property="og:description" content="Calculate the exact probability of rolling specific relic effects in Elden Ring Nightreign. Regular and Deep of Night pools, including MMV/Daybreak, based on real game data v1.03.2 + DLC.">
   <meta property="og:url" content="https://slavone.github.io/nighreign_relic_calculator/">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Nightreign Relic Probability Calculator">
-  <meta name="twitter:description" content="Calculate the exact probability of rolling specific relic effects in Elden Ring Nightreign. Regular and Deep of Night pools, based on real game data v1.03.2 + DLC.">
+  <meta name="twitter:description" content="Calculate the exact probability of rolling specific relic effects in Elden Ring Nightreign. Regular and Deep of Night pools, including MMV/Daybreak, based on real game data v1.03.2 + DLC.">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: sans-serif; background: #1a1a1a; color: #e0e0e0; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
@@ -265,6 +265,8 @@
         <ul>
           <li data-i18n-html="meth_src_gamefiles">Raw game files (CSV/XML): <a href="https://github.com/ip1259/Elden-Ring-Nightreign-Legal-Relic-Generator" target="_blank" rel="noopener">ip1259/Elden-Ring-Nightreign-Legal-Relic-Generator</a></li>
           <li data-i18n-html="meth_src_descs">Effect descriptions &amp; testing: <a href="https://docs.google.com/spreadsheets/d/1meXOw4jR1hh7YXVMeijWwSDIXnCw6Tk4hTZPq2qvyK4/edit#gid=1078794188" target="_blank" rel="noopener">Nightreign Useful Info (v1.03.2 + DLC)</a></li>
+          <li data-i18n-html="meth_src_daybreak">MMV/Daybreak mod: <a href="https://www.nexusmods.com/eldenringnightreign/mods/578" target="_blank" rel="noopener">Daybreak</a></li>
+          <li data-i18n-html="meth_src_daybreak_sheet">Daybreak relic list and descriptions: <a href="https://docs.google.com/spreadsheets/d/15KKCLn1qKdZ1i8PU-1hfGMk_plVk3TvKBN63ebLjWZ8/edit?gid=964486061#gid=964486061" target="_blank" rel="noopener">MMV Relics</a></li>
         </ul>
       </section>
 
@@ -323,12 +325,13 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
 
       <section>
         <h3 data-i18n="meth_h3_daybreak">MMV/Daybreak</h3>
-        <p data-i18n="meth_daybreak_p1">MMV/Daybreak mode models Daybreak 2.1.9 (https://www.nexusmods.com/eldenringnightreign/mods/578). Roll weights in this version are approximate vanilla-peer values. Spell School effects are removed. Exact loot tables are planned for a later update. Effect Multipliers can pick Daybreak's named guaranteed relics, including the Deep of Night premades and their curses.</p>
+        <p data-i18n-html="meth_daybreak_p1">MMV/Daybreak mode models <a href="https://www.nexusmods.com/eldenringnightreign/mods/578" target="_blank" rel="noopener">Daybreak 2.1.9</a>. Roll weights in this version are approximate vanilla-peer values. Spell School effects are removed. Exact loot tables are planned for a later update. Effect Multipliers can pick Daybreak's named guaranteed relics, including the Deep of Night premades and their curses.</p>
       </section>
 
       <section>
         <h3 data-i18n="meth_h3_translation">Translation</h3>
         <p data-i18n-html="meth_translation_sources">Japanese effect names sourced from: <a href="https://gamerch.com/nightreign/924585" target="_blank" rel="noopener">Gamerch Wiki</a>, <a href="https://gamewith.jp/eldenring/501441" target="_blank" rel="noopener">GameWith</a>, <a href="https://game8.jp/eldenring-nightreign/694115" target="_blank" rel="noopener">Game8</a>, <a href="https://nightreignrelic.com" target="_blank" rel="noopener">nightreignrelic.com</a>.</p>
+        <p data-i18n-html="meth_translation_daybreak">Daybreak Japanese and Korean strings come from <a href="https://www.nexusmods.com/eldenringnightreign/mods/1047" target="_blank" rel="noopener">Nightreign Daybreak japanese translation mod</a> and <a href="https://www.nexusmods.com/eldenringnightreign/mods/619" target="_blank" rel="noopener">Daybreak (MMV) Korean Translation</a>.</p>
         <p data-i18n-html="meth_translation_claude">Japanese UI translated by <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> (Anthropic). Found a translation issue? <a href="https://github.com/slavone/nighreign_relic_calculator/issues" target="_blank" rel="noopener">Report it on GitHub</a>.</p>
       </section>
     </div>

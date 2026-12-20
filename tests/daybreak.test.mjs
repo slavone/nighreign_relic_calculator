@@ -125,7 +125,7 @@ function loadLocale(file, globalName) {
 }
 for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCALE_KR__']]) {
   const loc = loadLocale(file, globalName);
-  for (const k of ['dlc_daybreak', 'data_note_daybreak', 'daybreak_load_error', 'meth_h3_daybreak', 'meth_daybreak_p1']) {
+  for (const k of ['dlc_daybreak', 'data_note_daybreak', 'daybreak_load_error', 'meth_h3_daybreak', 'meth_daybreak_p1', 'meth_src_daybreak', 'meth_src_daybreak_sheet', 'meth_translation_daybreak']) {
     check(`${file} ui.${k}`, !!loc?.ui?.[k]);
   }
 }

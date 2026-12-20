@@ -97,13 +97,15 @@ window.__LOCALE_KR__ = {
     "data_note_daybreak": " MMV/Daybreak (v2.1.9): 드롭 확률은 근사 가중치를 사용합니다 (WIP).",
     "daybreak_load_error": "MMV/Daybreak 데이터를 불러오지 못했습니다.",
     "meth_h3_daybreak": "MMV/Daybreak",
-    "meth_daybreak_p1": "MMV/Daybreak 모드는 Daybreak 2.1.9(https://www.nexusmods.com/eldenringnightreign/mods/578)를 반영합니다. 이 버전의 드롭 가중치는 기본 게임에 맞춘 근사값입니다. 주문 학파 효과는 제외됩니다. 정확한 드롭 테이블은 이후 업데이트에서 다룰 예정입니다. 효과 배율 모드에서는 Daybreak의 이름 있는 고정 유물을 고를 수 있으며, 심야 고정 유물과 그 저주도 포함됩니다.",
+    "meth_daybreak_p1": "MMV/Daybreak 모드는 <a href=\"https://www.nexusmods.com/eldenringnightreign/mods/578\" target=\"_blank\" rel=\"noopener\">Daybreak 2.1.9</a>를 반영합니다. 이 버전의 드롭 가중치는 기본 게임에 맞춘 근사값입니다. 주문 학파 효과는 제외됩니다. 정확한 드롭 테이블은 이후 업데이트에서 다룰 예정입니다. 효과 배율 모드에서는 Daybreak의 이름 있는 고정 유물을 고를 수 있으며, 심야 고정 유물과 그 저주도 포함됩니다.",
     "pool_summary_format": "{g}개 그룹에서 {n}개 효과 선택 중",
     "methodology_summary": "데이터 출처 및 방법론",
     "meth_h3_sources": "데이터 출처",
     "meth_game_version": "게임 버전: v1.03.2 + DLC1",
     "meth_src_gamefiles": "생 게임 파일 (CSV/XML): <a href=\"https://github.com/ip1259/Elden-Ring-Nightreign-Legal-Relic-Generator\" target=\"_blank\" rel=\"noopener\">ip1259/Elden-Ring-Nightreign-Legal-Relic-Generator</a>",
     "meth_src_descs": "효과 설명 및 검증: <a href=\"https://docs.google.com/spreadsheets/d/1meXOw4jR1hh7YXVMeijWwSDIXnCw6Tk4hTZPq2qvyK4/edit#gid=1078794188\" target=\"_blank\" rel=\"noopener\">Nightreign Useful Info (v1.03.2 + DLC)</a>",
+    "meth_src_daybreak": "MMV/Daybreak 모드: <a href=\"https://www.nexusmods.com/eldenringnightreign/mods/578\" target=\"_blank\" rel=\"noopener\">Daybreak</a>",
+    "meth_src_daybreak_sheet": "Daybreak 유물 목록과 설명: <a href=\"https://docs.google.com/spreadsheets/d/15KKCLn1qKdZ1i8PU-1hfGMk_plVk3TvKBN63ebLjWZ8/edit?gid=964486061#gid=964486061\" target=\"_blank\" rel=\"noopener\">MMV Relics</a>",
     "meth_h3_files": "사용 파일",
     "meth_file_table": "<code>AttachEffectTableParam.csv</code> — 루트 테이블 가중치",
     "meth_file_param": "<code>AttachEffectParam.csv</code> — 효과 호환 그룹",
@@ -136,6 +138,7 @@ window.__LOCALE_KR__ = {
     "meth_corrections_p": "효과 6001400(Physical Attack Up)은 게임 XML에서 \"+4\"로 표시되지만 가중치(269)는 모든 속성 타입의 일반 패턴(+3 등급: 269, +4 등급: 130)과 일치합니다. 효과 6001401은 XML에 이름이 없었지만(<code>%null%</code>) 확인된 +4입니다. 이름은 데이터 파이프라인에서 수동으로 수정되었습니다.",
     "meth_h3_translation": "번역",
     "meth_translation_sources": "한국어 효과 이름 출처: <a href=\"https://nightreignrelic.com\" target=\"_blank\" rel=\"noopener\">nightreignrelic.com</a>.",
+    "meth_translation_daybreak": "Daybreak 일본어·한국어 텍스트는 <a href=\"https://www.nexusmods.com/eldenringnightreign/mods/1047\" target=\"_blank\" rel=\"noopener\">Nightreign Daybreak japanese translation mod</a>와 <a href=\"https://www.nexusmods.com/eldenringnightreign/mods/619\" target=\"_blank\" rel=\"noopener\">Daybreak (MMV) Korean Translation</a>에서 가져왔습니다.",
     "meth_translation_claude": "한국어 UI는 <a href=\"https://claude.ai\" target=\"_blank\" rel=\"noopener\">Claude</a> (Anthropic)로 번역되었습니다. 번역 오류를 발견하시면 <a href=\"https://github.com/slavone/nighreign_relic_calculator/issues\" target=\"_blank\" rel=\"noopener\">GitHub에서 신고</a>해 주세요.",
     "fixed_relic_label": "고정옵션 유물",
     "fixed_relic_none": "— 없음 —",
@@ -2043,8 +2046,8 @@ window.__LOCALE_KR__ = {
       "desc": "갈고리 사용 후 10초간 공격력 +10%"
     },
     "Character Skill Cooldown Reduction +5": {
-      "name": "스킬 재사용 대기시간 감소+5",
-      "desc": "스킬 재사용 대기시간 −17.5%"
+      "name": "스킬 쿨 타임 경감+5",
+      "desc": "스킬 쿨 타임 −17.5%"
     },
     "[Wylder] Improved attack power when ability is\nactivated": {
       "name": "[추적자]어빌리티 발동 시 공격력 상승",
@@ -2179,6 +2182,274 @@ window.__LOCALE_KR__ = {
       "desc": "FP 소모 0.84배"
     },
     "Max HP Impairs Damage Negation": {
+      "name": "최대 HP일 때 경감률 저하",
+      "desc": "최대 HP일 때 받는 대미지 +10%"
+    },
+    "Arcane and all resistances increased for each great enemy defeated at a Great Encampment or Marsh": {
+      "name": "대야영지 또는 호소의 강적을 쓰러뜨릴 때마다 신비와 모든 상태 이상 내성 상승",
+      "desc": "중첩마다 신비 +4, 모든 상태 이상 내성 +30 (최대 10)"
+    },
+    "Improved Attack Power with 3+ Backhand Blades Equipped": {
+      "name": "역수검 무기를 3개 이상 장비 시 공격력 상승",
+      "desc": "역수검 3개 이상 장착 시 피해 1.2배"
+    },
+    "Improved Attack Power with 3+ Great Katanas Equipped": {
+      "name": "대형 도 무기를 3개 이상 장비 시 공격력 상승",
+      "desc": "대형 도 3개 이상 장착 시 피해 1.2배"
+    },
+    "Improved Attack Power with 3+ Light Greatswords Equipped": {
+      "name": "경대검 무기를 3개 이상 장비 시 공격력 상승",
+      "desc": "경대검 3개 이상 장착 시 피해 1.2배"
+    },
+    "Improved Attack Power with 3+ Perfume Bottles Equipped": {
+      "name": "조향병 무기를 3개 이상 장비 시 공격력 상승",
+      "desc": "조향병 3개 이상 장착 시 피해 1.2배"
+    },
+    "Improved Backhand Blade Attack Power": {
+      "name": "역수검 공격력 상승",
+      "desc": "역수검 피해 1.09배"
+    },
+    "Improved Great Katana Attack Power": {
+      "name": "대형 도 공격력 상승",
+      "desc": "대형 도 피해 1.09배"
+    },
+    "Improved Light Greatsword Attack Power": {
+      "name": "경대검 공격력 상승",
+      "desc": "경대검 피해 1.09배"
+    },
+    "Dormant Power Helps Discover Backhand Blades": {
+      "name": "잠재한 힘으로 역수검을 찾기 쉬워진다",
+      "desc": "잠재한 힘으로 역수검을 찾기 쉬워진다"
+    },
+    "Dormant Power Helps Discover Great Katanas": {
+      "name": "잠재한 힘으로 대형 도를 찾기 쉬워진다",
+      "desc": "잠재한 힘으로 대형 도를 찾기 쉬워진다"
+    },
+    "Dormant Power Helps Discover Light Greatswords": {
+      "name": "잠재한 힘으로 경대검을 찾기 쉬워진다",
+      "desc": "잠재한 힘으로 경대검을 찾기 쉬워진다"
+    },
+    "FP Restoration upon Backhand Blade Attacks": {
+      "name": "역수검 공격으로 FP 회복",
+      "desc": "공격 명중 시 FP 2 회복"
+    },
+    "FP Restoration upon Great Katana Attacks": {
+      "name": "대형 도 공격으로 FP 회복",
+      "desc": "공격 명중 시 FP 2 회복"
+    },
+    "FP Restoration upon Light Greatsword Attacks": {
+      "name": "경대검 공격으로 FP 회복",
+      "desc": "공격 명중 시 FP 2 회복"
+    },
+    "FP Restoration upon Perfume Bottle Attacks": {
+      "name": "조향병 공격으로 FP 회복",
+      "desc": "공격 명중 시 FP 2 회복"
+    },
+    "HP Restoration upon Backhand Blade Attacks": {
+      "name": "역수검 공격으로 HP 회복",
+      "desc": "공격 명중 시 HP 15 회복"
+    },
+    "HP Restoration upon Great Katana Attacks": {
+      "name": "대형 도 공격으로 HP 회복",
+      "desc": "공격 명중 시 HP 15 회복"
+    },
+    "HP Restoration upon Light Greatsword Attacks": {
+      "name": "경대검 공격으로 HP 회복",
+      "desc": "공격 명중 시 HP 15 회복"
+    },
+    "HP Restoration upon Perfume Bottle Attacks": {
+      "name": "조향병 공격으로 HP 회복",
+      "desc": "공격 명중 시 HP 15 회복"
+    },
+    "Improved Perfuming Arts": {
+      "name": "조향술 강화",
+      "desc": "조향병 공격력 1.05배"
+    },
+    "Changes compatible armament's incantation to Aspect of the Crucible: Horns at start of expedition": {
+      "name": "출격 시 무기의 기도 「도가니의 모습/뿔」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 기도 「도가니의 모습/뿔」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's incantation to Discus of Light at start of expedition": {
+      "name": "출격 시 무기의 기도 「빛고리」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 기도 「빛고리」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's incantation to Erdtree Boon at start of expedition": {
+      "name": "출격 시 무기의 기도 「황금 나무의 서약」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 기도 「황금 나무의 서약」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's incantation to Flame Sling at start of expedition": {
+      "name": "출격 시 무기의 기도 「불 던지기」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 기도 「불 던지기」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's incantation to Lightning Stake at start of expedition": {
+      "name": "출격 시 무기의 기도를 「번개의 말뚝」으로 변경",
+      "desc": "출격 시 무기의 기도를 「번개의 말뚝」으로 변경"
+    },
+    "Changes compatible armament's incantation to Order's Blade at start of expedition": {
+      "name": "출격 시 무기의 기도 「성률의 검」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 기도 「성률의 검」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's incantation to Swarm of Flies at start of expedition": {
+      "name": "출격 시 무기의 기도 「파리떼」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 기도 「파리떼」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's sorcery to Carian Boon at start of expedition": {
+      "name": "출격 시 무기의 마술 「카리아의 서약」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 마술 「카리아의 서약」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's sorcery to Glintblade Phalanx at start of expedition": {
+      "name": "출격 시 무기의 마술 「휘검의 원진」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 마술 「휘검의 원진」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's sorcery to Rock Sling at start of expedition": {
+      "name": "출격 시 무기의 마술 「암석탄」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 마술 「암석탄」 ※적용 가능한 무기종만"
+    },
+    "Changes compatible armament's sorcery to Scholar's Armament at start of expedition": {
+      "name": "출격 시 무기의 마술 「마력의 무기」 ※적용 가능한 무기종만",
+      "desc": "출격 시 무기의 마술 「마력의 무기」 ※적용 가능한 무기종만"
+    },
+    "Improved Initial Standard Attack +2": {
+      "name": "일반 공격의 첫 공격 강화+2",
+      "desc": "일반 공격 1타 대미지 1.2배"
+    },
+    "Improved Sorceries and Incantations": {
+      "name": "마술·기도 강화",
+      "desc": "마술과 기도 대미지 1.06배"
+    },
+    "Improved Sorceries and Incantations +1": {
+      "name": "마술·기도 강화+1",
+      "desc": "마술과 기도 대미지 1.1배"
+    },
+    "Improved Stance-Breaking when Two-Handing +1": {
+      "name": "양손 잡기의 자세를 무너뜨리는 힘 상승+1",
+      "desc": "양손 잡기 시 자세를 무너뜨리는 힘 +15% (활 제외)"
+    },
+    "Improved Stance-Breaking when Two-Handing +2": {
+      "name": "양손 잡기의 자세를 무너뜨리는 힘 상승+2",
+      "desc": "양손 잡기 시 자세를 무너뜨리는 힘 +17.5% (활 제외)"
+    },
+    "Improved Stance-Breaking when Wielding Two Armaments +1": {
+      "name": "이도류의 자세를 무너뜨리는 힘 상승+1",
+      "desc": "이도류 시 자세를 무너뜨리는 힘 +15%"
+    },
+    "Improved Stance-Breaking when Wielding Two Armaments +2": {
+      "name": "이도류의 자세를 무너뜨리는 힘 상승+2",
+      "desc": "이도류 시 자세를 무너뜨리는 힘 +17.5%"
+    },
+    "Taking attacks improves attack power +1": {
+      "name": "공격을 받으면 공격력 상승+1",
+      "desc": "피격 후 10초간 대미지 1.175배"
+    },
+    "[Wylder] Impaired damage negation, improved attack power & stamina after Art activation": {
+      "name": "[추적자]아츠 발동 후 경감률 저하, 공격력과 스태미나 상승",
+      "desc": "아츠 사용 후 40초간 공격력 +20%, 최대 스태미나 +20%, 받는 대미지 +20%"
+    },
+    "[Wylder] Improved attack power when ability is activated": {
+      "name": "[추적자]어빌리티 발동 시 공격력 상승",
+      "desc": "육감 발동 후 20초간 공격력 +50%"
+    },
+    "[Wylder] Improved attack power when Character Skill is activated": {
+      "name": "[추적자]스킬 발동 시 공격력 상승",
+      "desc": "갈고리 사용 후 10초간 공격력 +10%"
+    },
+    "[Guardian] Become the target of enemy aggression when ability is activated": {
+      "name": "[수호자]어빌리티 발동 시 적의 표적이 되기 쉬워짐",
+      "desc": "강철 가드 중 표적 우선도 +600"
+    },
+    "[Guardian] Damage negation for allies improved when using Ultimate Art": {
+      "name": "[수호자]아츠 사용 시 아군 경감률 상승",
+      "desc": "아츠 사용 시 주위 아군은 60초간 받는 대미지 -90%(1회), 자신은 30초간 받는 대미지 -20%"
+    },
+    "[Guardian] Restores allies' HP when Character Skill is used": {
+      "name": "[수호자]스킬 사용 시 아군 HP 회복",
+      "desc": "회오리 사용 시 주위 아군의 최대 HP 15% 회복"
+    },
+    "[Ironeye] Defeating enemies permanently ups item discovery for self and allies": {
+      "name": "[철의 눈]적 격파 시 자신과 아군의 발견력 영구 상승",
+      "desc": "적 격파마다 자신과 아군의 발견력 +1 (최대 100)"
+    },
+    "[Ironeye] Increased Character Skill cooldown; melee attack power increases over time but resets on taking damage": {
+      "name": "[철의 눈]스킬 재사용 대기시간 증가, 근접 공격력이 시간에 따라 상승하고 피격 시 초기화",
+      "desc": "스킬 재사용 대기시간 +50%, 10초마다 공격력 +3%(최대 10), 피격 시 초기화"
+    },
+    "[Duchess] Art duration extended but only affects self; successive attacks boost attack power during Art": {
+      "name": "[레이디]아츠 지속 연장, 자신에게만 적용, 아츠 중 연속 공격으로 공격력 상승",
+      "desc": "아츠 지속 25초, 자신에게만 적용, 연속 공격으로 공격력 9%/23%/48%"
+    },
+    "[Duchess] Character Skill increases enemies' vulnerability to stance breaking": {
+      "name": "[레이디]스킬로 적의 자세가 무너지기 쉬워짐",
+      "desc": "재연 중인 적의 자세 대미지 +30% (6초)"
+    },
+    "[Raider] Character Skill damage up, damage negation impaired during use": {
+      "name": "[무뢰한]스킬 대미지 상승, 사용 중 경감률 저하",
+      "desc": "반격 대미지 +50%/+100%(일반/차지), 반격 중 받는 대미지 +30%"
+    },
+    "[Raider] Permanently increase attack power when performing Character Skill's final attack": {
+      "name": "[무뢰한]스킬 최종 공격 시 공격력 영구 상승",
+      "desc": "차지 반격 사용 시 공격력 영구 +3% (최대 10)"
+    },
+    "[Revenant] Damage taken during Art improves attack power and restores FP": {
+      "name": "[복수자]아츠 중 피격 시 공격력 상승 및 FP 회복",
+      "desc": "아츠 중 피격 시 최대 FP의 25% 회복, 공격력 +10% (30초)"
+    },
+    "[Recluse] Strengthens Magic Cocktails but increases spell FP consumption": {
+      "name": "[은둔자]마력 칵테일 강화, 주문 FP 소모 증가",
+      "desc": "칵테일 대미지 +25%, 주문 FP 소모 +50%, 비대미지 칵테일 강화"
+    },
+    "[Executor] Attack power up while Ultimate Art is active": {
+      "name": "[집행자]아츠 발동 중 공격력 상승",
+      "desc": "아츠 대미지 +20%"
+    },
+    "[Executor] Improves effect of ability but lowers resistance to status ailments": {
+      "name": "[집행자]어빌리티 효과 강화, 상태 이상 내성 저하",
+      "desc": "불굴의 추가 공격력 +5%, 모든 상태 이상 내성 -80"
+    },
+    "[Scholar] Ailments cause increased damage for targets threaded by Ultimate Art": {
+      "name": "[학자]아츠로 연결한 대상의 상태 이상 대미지 상승",
+      "desc": "아츠로 연결한 적의 상태 이상 받는 대미지 +30%"
+    },
+    "[Scholar] Precise feints with signature moveset parry enemy attacks": {
+      "name": "[학자]고유 동작의 정밀한 페인트로 적 공격을 패링",
+      "desc": "찌르기 검(강) 페인트 공격에 패링 판정 부여"
+    },
+    "[Scholar] Shockwave from Character Skill's shield greatly but briefly lowers enemy damage negation": {
+      "name": "[학자]스킬 방패의 충격파로 적의 경감률을 크게 짧게 저하",
+      "desc": "거품 패링에 맞은 적의 받는 대미지 +50% (5초)"
+    },
+    "[Undertaker] Activating enhanced Character Skill permanently increases maximum stamina": {
+      "name": "[장의사]강화 스킬 발동 시 최대 스태미나 영구 상승",
+      "desc": "차지 트랜스 사용 시 최대 스태미나 영구 +4% (최대 10)"
+    },
+    "Critical Hit Boosts Stamina Recovery Speed +2": {
+      "name": "치명적인 일격으로 스태미나 회복 속도 상승+2",
+      "desc": "치명적인 일격 후 15초간 스태미나 회복 +20"
+    },
+    "Improved Damage Negation at Low HP +1": {
+      "name": "HP 저하 시 경감률 상승+1",
+      "desc": "HP가 40% 미만일 때 받는 대미지 0.80배"
+    },
+    "Improved Damage Negation at Low HP +2": {
+      "name": "HP 저하 시 경감률 상승+2",
+      "desc": "HP가 40% 미만일 때 받는 대미지 0.76배"
+    },
+    "Poise +4": {
+      "name": "강인도+4",
+      "desc": "받는 강인도 피해 0.75배"
+    },
+    "Reduced FP Consumption +1": {
+      "name": "소비 FP 경감+1",
+      "desc": "FP 소모 0.87배"
+    },
+    "Ultimate Art Charge +4": {
+      "name": "아츠 게이지 축적+4",
+      "desc": "모든 수단의 아츠 게이지 축적 1.15배"
+    },
+    "Impaired Negation When Below Max HP": {
+      "name": "HP 최대 미만 시 경감률 저하",
+      "desc": "HP가 85% 미만일 때 받는 대미지 +10%"
+    },
+    "Max HP Reduces Damage Negation": {
       "name": "최대 HP일 때 경감률 저하",
       "desc": "최대 HP일 때 받는 대미지 +10%"
     }
@@ -2360,7 +2631,14 @@ window.__LOCALE_KR__ = {
     "Raised Stamina Recovery for Nearby Allies": "주위 아군의 스태미나 회복 속도 상승",
     "Runes & Discovery per Fort Boss": "요새 보스 격파 시마다 룬·발견력 상승",
     "Slowly Restore HP When HP Is Low": "HP 저하 시 서서히 HP 회복",
-    "Ultimate Art Auto Charge": "아츠 게이지 자연 축적"
+    "Ultimate Art Auto Charge": "아츠 게이지 자연 축적",
+    "Arcane & Resistances per Encampment / Marsh Boss": "대야영지/호소 보스 격파마다 신비·내성 상승",
+    "Max FP, Runes & Discovery per Rise / Temple": "마술사 탑/신전 해방마다 최대 FP·룬·발견력 상승",
+    "Max HP & Negation per Great Church / Blacksmith Boss": "대교회/대장장이 마을 보스 격파마다 최대 HP·경감률 상승",
+    "Max Stamina & Poise per Fort / Ruin Boss": "요새/유적 보스 격파마다 최대 스태미나·강인도 상승",
+    "Starting Armament Spell": "출격 시 무기 마술/기도 변경",
+    "Ultimate Art Charge": "아츠 게이지 축적",
+    "Continuous FP Recovery": "FP 지속 회복"
   },
   "conditions": {
     "10s after taking a hit": "피격 후 10초간",
@@ -2413,7 +2691,8 @@ window.__LOCALE_KR__ = {
     "60s after revival from near death": "빈사에서 회복 후 60초간",
     "While Tenacity is active": "불굴 발동 중",
     "While Ultimate Art is active": "아츠 발동 중",
-    "10s after landing charged spell": "차지 주문 명중 후 10초간"
+    "10s after landing charged spell": "차지 주문 명중 후 10초간",
+    "While below 85% HP": "HP가 85% 미만일 때"
   },
   "weaponTypes": {
     "Dagger": "단검",
@@ -2462,7 +2741,15 @@ window.__LOCALE_KR__ = {
     "Colossal Weapon": "특대형 무기",
     "Colossal Weapons": "특대형 무기",
     "Bow": "활",
-    "Bows": "활"
+    "Bows": "활",
+    "Backhand Blade": "역수검",
+    "Backhand Blades": "역수검",
+    "Great Katana": "대형 도",
+    "Great Katanas": "대형 도",
+    "Light Greatsword": "경대검",
+    "Light Greatswords": "경대검",
+    "Perfume Bottle": "조향병",
+    "Perfume Bottles": "조향병"
   },
   "conditionTemplates": {
     "hitsOnly": "{w} 공격 시에만",

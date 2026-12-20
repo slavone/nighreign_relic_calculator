@@ -46,13 +46,34 @@ for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCAL
   for (const k of UI_KEYS) check(`${file}: ui.${k}`, !!loc?.ui?.[k]);
 }
 
+// Daybreak pools are lazy-loaded and were previously outside this check, so
+// missing JP/KR strings fell back to English in the Daybreak dropdowns.
+const daybreak = JSON.parse(readFileSync(new URL('../data/daybreak_data.json', import.meta.url), 'utf8'));
+const daybreakPools = [daybreak.regular, daybreak.don];
+const daybreakEffectNames = [...new Set(daybreakPools.flatMap(pool => [
+  ...pool.groups.flatMap(g => g.effects.map(e => e.name)),
+  ...(pool.curses || []).map(e => e.name),
+]))];
+const daybreakGroups = [...new Set(daybreakPools.flatMap(pool => pool.groups.map(g => g.groupName)))];
+const daybreakConditions = [...new Set(daybreakPools.flatMap(pool => [
+  ...pool.groups.flatMap(g => g.effects),
+  ...(pool.curses || []),
+].flatMap(e => [e.mul?.condition, ...(e.mul?.parts || []).map(p => p.condition)]).filter(Boolean)))];
+
+for (const [file, globalName] of [['jp.js', '__LOCALE_JP__'], ['kr.js', '__LOCALE_KR__']]) {
+  const loc = loadLocale(file, globalName);
+  for (const n of daybreakEffectNames) check(`${file}: daybreak effect name "${n}"`, !!loc?.effects?.[n]?.name);
+  for (const n of daybreakGroups) check(`${file}: daybreak group "${n}"`, !!loc?.groups?.[n]);
+  for (const c of daybreakConditions) check(`${file}: daybreak condition "${c}"`, conditionTranslated(loc, c));
+}
+
 // Descriptions: every effect the app can show (regular + DON pools, curses,
-// guaranteed relics) that has an English description must have a jp/kr one
-// under the same raw-name key I18N.effectDesc() looks up.
+// guaranteed relics, Daybreak pools) that has an English description must have
+// a jp/kr one under the same raw-name key I18N.effectDesc() looks up.
 const J = f => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
 const described = new Map();
 const addDesc = e => { if (e.desc && !described.has(e.name)) described.set(e.name, e.desc); };
-for (const d of [J('relic_data.json'), J('don_relic_data.json')]) {
+for (const d of [J('relic_data.json'), J('don_relic_data.json'), daybreak.regular, daybreak.don]) {
   for (const g of d.groups) g.effects.forEach(addDesc);
   (d.curses || []).forEach(addDesc);
 }
