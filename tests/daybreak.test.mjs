@@ -262,5 +262,16 @@ for (const [file, globalName, plus1, plus4] of [
   check(`${file} cooldown +4 desc is the time cut`, loc?.effects?.['Character Skill Cooldown Reduction +4']?.desc === plus4);
 }
 
+check('Deep of Night is the default mode', html.includes("let mode = 'don'"));
+check('Deep of Night button starts active',
+  html.includes('class="mode-btn active" data-mode="don"')
+  && html.includes('class="mode-btn" data-mode="regular"'));
+check('a bare URL restores Deep of Night',
+  html.includes("mode = params.get('mode') === 'regular' ? 'regular' : 'don'"));
+check('Regular shares write mode=regular',
+  html.includes("if (mode === 'regular') sp.set('mode', 'regular')"));
+check('an explicit Deep of Night link still restores Deep of Night',
+  html.includes("params.get('mode') === 'regular' ? 'regular' : 'don'"));
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
