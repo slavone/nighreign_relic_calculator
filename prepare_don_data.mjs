@@ -44,10 +44,12 @@ const NO_CURSE_IDS = new Set([
 ]);
 
 // DLC-only effect IDs — not rollable in pre-DLC Deep of Night relics.
-const DLC_EFFECT_IDS = new Set([
-  6623200,  // Greenspill Crystal Tear (DLC XML only)
-  ...Array.from({ length: 33 }, (_, i) => 6630000 + i * 100), // Dormant Power
-]);
+// Dormant Power Helps Discover (6630000–6633100) was already on Deep of Night
+// relics before the DLC; the DLC only added it to the regular relic pool.
+// Greenspill Crystal Tear (6623200) was already in the 1.02 Deep pool; patch
+// 1.03 fixed a bug where the effect did not appear. Scholar/Undertaker
+// abilities are flagged separately from their pre-DLC weight of 0.
+const DLC_EFFECT_IDS = new Set([]);
 
 // Manual name corrections for effects with wrong or missing names in the XML
 const EFFECT_NAME_OVERRIDES = {

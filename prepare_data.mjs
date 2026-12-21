@@ -35,7 +35,7 @@ function charSortKey(effectName) {
 
 // DLC-only effect IDs — not rollable in pre-DLC relics.
 // Scholar/Undertaker abilities and armament sorcery/incantation overrides are DLC XML-only.
-// Dormant Power effects (6630000–6633100) exist in the base XML but were added to the pool in DLC.
+// Dormant Power effects (6630000–6633100) existed on Deep of Night relics before the DLC; the DLC added them to this regular pool.
 const DLC_EFFECT_IDS = new Set([
   7036200, 7036300, 7036400, 7036500,  // Scholar abilities
   7036800, 7036900, 7037000, 7037300,  // Undertaker abilities

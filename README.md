@@ -124,4 +124,5 @@ node tests/effect_multipliers.test.mjs
 node tests/fixed_relics.test.mjs
 node tests/locales.test.mjs
 node tests/daybreak.test.mjs
+node tests/predlc.test.mjs
 ```
