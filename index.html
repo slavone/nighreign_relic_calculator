@@ -723,6 +723,16 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         sorcery: categoryBaseline.sorcery * damageBaseline.universal * damageUniversalSpecialsMultiplier,
         incantation: categoryBaseline.incantation * damageBaseline.universal * damageUniversalSpecialsMultiplier,
       };
+      // A spell cast deals ONE element, the same way a throwing pot does.
+      // The category total above is only the spell layer; each concrete axis
+      // folds that layer into the element's own grand total.
+      const categoryPerAxisTotals = { sorcery: {}, incantation: {} };
+      for (const category of ['sorcery', 'incantation']) {
+        for (const axis of BUILD_AXES) {
+          if (axis === 'universal') continue;
+          categoryPerAxisTotals[category][axis] = damageTotals[axis] * categoryBaseline[category];
+        }
+      }
 
       // Every non-special conditional entry (spell school, single-weapon
       // hit, hit-type bonus) gets its own Totals figure too: its `combined`
@@ -793,8 +803,8 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         negationAxisBreakdown[axis] = baselineRows(b => b.bucket === 'negation' && b.axes && b.axes.length === 1 && b.axes[0] === axis);
       }
       const categoryBaselineBreakdown = {
-        sorcery: baselineRows(b => b.category === 'sorcery'),
-        incantation: baselineRows(b => b.category === 'incantation'),
+        sorcery: baselineRows(b => b.category === 'sorcery' || (b.categories && b.categories.includes('sorcery'))),
+        incantation: baselineRows(b => b.category === 'incantation' || (b.categories && b.categories.includes('incantation'))),
       };
       const resourceBreakdown = {};
       for (const stat of BUILD_RESOURCE_STATS) {
@@ -867,7 +877,7 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         damageAxisBreakdown, negationAxisBreakdown, categoryBaselineBreakdown, resourceBreakdown,
         damageMultiAxisGroups, negationMultiAxisGroups,
         damageSpecials, negationSpecials,
-        damageTotals, negationTotals, categoryTotals,
+        damageTotals, negationTotals, categoryTotals, categoryPerAxisTotals,
         flat,
         other: [...otherByName.values()],
       };
@@ -1108,16 +1118,34 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
       const countSuffix = c.count > 1 ? ` ×${c.count}` : '';
       return `<div class="build-axis-row"><span>${I18N.effectName(c.name)}${countSuffix} <em>(${I18N.condition(c.condition)})</em></span><span>${fmtMul(c.total)}</span></div>`;
     }
-    function renderTotalsSubgroup(titleFn, categoryTotal, rows) {
+    function renderCategoryPerAxisRows(titleFn, perAxisTotal) {
+      // One spell deals one element, so each distinct per-element total gets
+      // its own row — the same grouping throwing pots use when several
+      // affinity elements share a figure.
+      const byVal = new Map();
+      for (const axis of BUILD_AXES) {
+        if (axis === 'universal') continue;
+        const v = perAxisTotal[axis];
+        (byVal.get(v) || byVal.set(v, []).get(v)).push(axis);
+      }
+      return [...byVal.entries()].map(([v, axes]) => {
+        const elem = ` <em>(${axes.map(a => BUILD_AXIS_LABELS[a]()).join(' / ')})</em>`;
+        return `<div class="build-axis-row"><span>${titleFn()}${elem}</span><span>${fmtMul(v)}</span></div>`;
+      }).join('');
+    }
+    function renderTotalsSubgroup(titleFn, categoryTotal, rows, perAxisTotal) {
       // Universal-only specials carry no `total` of their own (folding a
       // special into itself would be meaningless — they only ever show up
       // as a checkbox), so they're filtered out here rather than rendered
       // as a broken row.
       const totaled = rows.filter(c => c.total !== undefined);
+      const hasPerAxis = !!perAxisTotal;
       const hasCategory = categoryTotal !== undefined;
-      if (!hasCategory && totaled.length === 0) return '';
-      const categoryRow = hasCategory
-        ? `<div class="build-axis-row"><span>${titleFn()}</span><span>${fmtMul(categoryTotal)}</span></div>` : '';
+      if (!hasPerAxis && !hasCategory && totaled.length === 0) return '';
+      const categoryRow = hasPerAxis
+        ? renderCategoryPerAxisRows(titleFn, perAxisTotal)
+        : hasCategory
+          ? `<div class="build-axis-row"><span>${titleFn()}</span><span>${fmtMul(categoryTotal)}</span></div>` : '';
       return `<div class="build-subgroup">
         <div class="build-subgroup-title">${titleFn()}</div>
         ${categoryRow}${totaled.map(renderTotalsConditionalRow).join('')}
@@ -1211,8 +1239,8 @@ efSlots([t, …], D) = Σ_d (w_d[t] / W_t) · efSlots(rest, D∖d)        [desir
         + renderInventorySubgroup(BUILD_GROUP_LABELS.status, undefined, dmgTree.status);
       const damageTotalsBody = renderSpecialsCheckboxes(r.damageSpecials)
         + renderTotalsAxisRows(r.damageTotals, r.damageAxisBreakdown, r.damageMultiAxisGroups, [...dmgTree.weapon, ...dmgTree.hitType])
-        + renderTotalsSubgroup(BUILD_CATEGORY_LABELS.sorcery, Math.abs(r.categoryBaseline.sorcery - 1) > 1e-9 ? r.categoryTotals.sorcery : undefined, dmgTree.sorcery)
-        + renderTotalsSubgroup(BUILD_CATEGORY_LABELS.incantation, Math.abs(r.categoryBaseline.incantation - 1) > 1e-9 ? r.categoryTotals.incantation : undefined, dmgTree.incantation)
+        + renderTotalsSubgroup(BUILD_CATEGORY_LABELS.sorcery, Math.abs(r.categoryBaseline.sorcery - 1) > 1e-9 ? r.categoryTotals.sorcery : undefined, dmgTree.sorcery, Math.abs(r.categoryBaseline.sorcery - 1) > 1e-9 ? r.categoryPerAxisTotals.sorcery : undefined)
+        + renderTotalsSubgroup(BUILD_CATEGORY_LABELS.incantation, Math.abs(r.categoryBaseline.incantation - 1) > 1e-9 ? r.categoryTotals.incantation : undefined, dmgTree.incantation, Math.abs(r.categoryBaseline.incantation - 1) > 1e-9 ? r.categoryPerAxisTotals.incantation : undefined)
         + renderTotalsSubgroup(BUILD_GROUP_LABELS.status, undefined, dmgTree.status);
       const damageHasSelections = !!damageInventoryBody;
       const damageHtml = `<div class="build-summary-section">

@@ -244,6 +244,16 @@ function computeBuildTotals(effects, enabledSpecialNames) {
     sorcery: categoryBaseline.sorcery * damageBaseline.universal * damageUniversalSpecialsMultiplier,
     incantation: categoryBaseline.incantation * damageBaseline.universal * damageUniversalSpecialsMultiplier,
   };
+  // A spell cast deals ONE element, the same way a throwing pot does.
+  // The category total above is only the spell layer; each concrete axis
+  // folds that layer into the element's own grand total.
+  const categoryPerAxisTotals = { sorcery: {}, incantation: {} };
+  for (const category of ['sorcery', 'incantation']) {
+    for (const axis of AXES) {
+      if (axis === 'universal') continue;
+      categoryPerAxisTotals[category][axis] = damageTotals[axis] * categoryBaseline[category];
+    }
+  }
 
   // Every non-special conditional entry (spell school, single-weapon hit,
   // hit-type bonus) gets its own Totals figure too: its `combined` (which
@@ -308,8 +318,8 @@ function computeBuildTotals(effects, enabledSpecialNames) {
     negationAxisBreakdown[axis] = baselineRows(b => b.bucket === 'negation' && b.axes && b.axes.length === 1 && b.axes[0] === axis);
   }
   const categoryBaselineBreakdown = {
-    sorcery: baselineRows(b => b.category === 'sorcery'),
-    incantation: baselineRows(b => b.category === 'incantation'),
+    sorcery: baselineRows(b => b.category === 'sorcery' || (b.categories && b.categories.includes('sorcery'))),
+    incantation: baselineRows(b => b.category === 'incantation' || (b.categories && b.categories.includes('incantation'))),
   };
   const resourceBreakdown = {};
   for (const stat of RESOURCE_STATS) {
@@ -378,7 +388,7 @@ function computeBuildTotals(effects, enabledSpecialNames) {
     damageAxisBreakdown, negationAxisBreakdown, categoryBaselineBreakdown, resourceBreakdown,
     damageMultiAxisGroups, negationMultiAxisGroups,
     damageSpecials, negationSpecials,
-    damageTotals, negationTotals, categoryTotals,
+    damageTotals, negationTotals, categoryTotals, categoryPerAxisTotals,
     flat,
     other: [...otherByName.values()],
   };
@@ -1078,6 +1088,64 @@ function test(label, actual, expected, tolerance = 1e-9) {
   test('dual category multiplies sorcery', r.categoryBaseline.sorcery, 1.06);
   test('dual category multiplies incantation', r.categoryBaseline.incantation, 1.06);
   test('dual category does not touch a damage axis', r.damageBaseline.universal, 1);
+  test('dual category lists the effect on the sorcery breakdown', r.categoryBaselineBreakdown.sorcery.length, 1);
+  test('dual category lists the effect on the incantation breakdown', r.categoryBaselineBreakdown.incantation.length, 1);
+  test('dual category sorcery breakdown names the source', r.categoryBaselineBreakdown.sorcery[0].name, 'Improved Sorceries and Incantations');
+  test('dual category incantation breakdown names the source', r.categoryBaselineBreakdown.incantation[0].name, 'Improved Sorceries and Incantations');
+  test('dual category totals include both spell categories', r.categoryTotals.sorcery, 1.06);
+  test('dual category incantation total matches', r.categoryTotals.incantation, 1.06);
+  test('dual category magic cast total is the category alone when no element bonus is active',
+    r.categoryPerAxisTotals.sorcery.magic, 1.06);
+  test('dual category fire cast total matches the category alone',
+    r.categoryPerAxisTotals.incantation.fire, 1.06);
+  test('dual category physical incantation total matches the category alone',
+    r.categoryPerAxisTotals.incantation.physical, 1.06);
+}
+// Spell casts deal one element, same as a throwing pot: the Totals figure
+// for that cast is the element baseline × the spell-category baseline.
+{
+  const dual = { tier: 'baseline', bucket: 'damage', categories: ['sorcery', 'incantation'], value: 1.12 };
+  const affinity = { tier: 'baseline', bucket: 'damage', axes: ['magic', 'fire', 'lightning', 'holy'], value: 1.1 };
+  const magic = { tier: 'baseline', bucket: 'damage', axes: ['magic'], value: 1.12 };
+  const fire = { tier: 'baseline', bucket: 'damage', axes: ['fire'], value: 1.065 };
+  const physical = { tier: 'baseline', bucket: 'damage', axes: ['physical'], value: 1.06 };
+  const r = computeBuildTotals([
+    { name: 'Improved Sorceries and Incantations +2', mul: dual },
+    { name: 'Improved Affinity Attack Power +2', mul: affinity },
+    { name: 'Magic Attack Power Up +4', mul: magic },
+    { name: 'Fire Attack Power Up +2', mul: fire },
+    { name: 'Physical Attack Up +2', mul: physical },
+  ]);
+  test('magic sorcery folds Magic + Affinity + the spell category',
+    r.categoryPerAxisTotals.sorcery.magic, 1.12 * 1.1 * 1.12);
+  test('fire sorcery folds Fire + Affinity + the spell category',
+    r.categoryPerAxisTotals.sorcery.fire, 1.065 * 1.1 * 1.12);
+  test('holy sorcery folds only Affinity + the spell category',
+    r.categoryPerAxisTotals.sorcery.holy, 1.1 * 1.12);
+  test('physical incantation folds Physical + the spell category, not Affinity',
+    r.categoryPerAxisTotals.incantation.physical, 1.06 * 1.12);
+  test('magic incantation matches the magic sorcery total for the dual bonus',
+    r.categoryPerAxisTotals.incantation.magic, 1.12 * 1.1 * 1.12);
+  test('the Magic axis total itself stays the weapon figure, without the spell category',
+    r.damageTotals.magic, 1.12 * 1.1);
+}
+{
+  const sorc = { tier: 'baseline', bucket: 'damage', category: 'sorcery', value: 1.1 };
+  const incant = { tier: 'baseline', bucket: 'damage', category: 'incantation', value: 1.085 };
+  const magic = { tier: 'baseline', bucket: 'damage', axes: ['magic'], value: 1.12 };
+  const r = computeBuildTotals([
+    { name: 'Improved Sorceries +2', mul: sorc },
+    { name: 'Improved Incantations +1', mul: incant },
+    { name: 'Magic Attack Power Up +4', mul: magic },
+  ]);
+  test('vanilla Improved Sorceries magic cast folds Magic Attack',
+    r.categoryPerAxisTotals.sorcery.magic, 1.12 * 1.1);
+  test('vanilla Improved Sorceries fire cast stays the sorcery category alone',
+    r.categoryPerAxisTotals.sorcery.fire, 1.1);
+  test('vanilla Improved Incantations magic cast folds Magic Attack',
+    r.categoryPerAxisTotals.incantation.magic, 1.12 * 1.085);
+  test('vanilla sorcery bonus does not leak into the incantation fire cast',
+    r.categoryPerAxisTotals.incantation.fire, 1.085);
 }
 {
   const objectives = { name: 'Objectives', desc: 'd', mul: { tier: 'baseline', bucket: 'damage', axes: ['universal'], value: 1, additive: true, noStack: true, objectives: [
